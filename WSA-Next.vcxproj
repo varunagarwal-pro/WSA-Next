@@ -109,6 +109,7 @@
     <ClCompile Include="src\host\Arm32.cpp" />
     <ClCompile Include="src\host\DebugMode.cpp" />
     <ClCompile Include="src\host\MemoryReturn.cpp" />
+    <ClCompile Include="src\host\TouchKeyboard.cpp" />
     <ClCompile Include="src\biometrics\ElevationBridge.cpp" />
     <ClCompile Include="src\biometrics\HelloBridge.cpp" />
     <ClCompile Include="src\biometrics\WindowsHello.cpp" />
@@ -245,6 +246,7 @@
     <ClInclude Include="src\host\Arm32.h" />
     <ClInclude Include="src\host\DebugMode.h" />
     <ClInclude Include="src\host\MemoryReturn.h" />
+    <ClInclude Include="src\host\TouchKeyboard.h" />
     <ClInclude Include="src\biometrics\ElevationBridge.h" />
     <ClInclude Include="src\biometrics\ElevationProtocol.h" />
     <ClInclude Include="src\biometrics\HelloBridge.h" />

@@ -3,8 +3,8 @@
 # The keymapper's touchscreen (device/wsa/wsa_x86_64/touch): wsa-touch takes fingers from the
 # keymapper of WSA-Next.exe over vsock (port "WSKM", the Windows host only) and plays them through
 # uinput devices (a touchscreen, and a relative mouse while the host wants one), publishes the app in
-# front on Windows for system_server, and tells the host when an app has pointer capture. Nothing
-# else: no binder, no files.
+# front on Windows for system_server, and tells the host when an app has pointer capture or wants a
+# keyboard on the screen. Nothing else: no binder, no files.
 type wsa_touch, domain, coredomain;
 type wsa_touch_exec, system_file_type, exec_type, file_type;
 init_daemon_domain(wsa_touch)
@@ -25,3 +25,9 @@ get_prop(system_server, wsa_touch_prop)
 system_internal_prop(wsa_mouse_prop)
 set_prop(system_server, wsa_mouse_prop)
 get_prop(wsa_touch, wsa_mouse_prop)
+
+# sys.wsa.keyboard: an app wants a keyboard on the screen (frameworks/base 0026 sets it in
+# system_server's input method service); wsa-touch tells the host, which shows the Windows one.
+system_internal_prop(wsa_keyboard_prop)
+set_prop(system_server, wsa_keyboard_prop)
+get_prop(wsa_touch, wsa_keyboard_prop)

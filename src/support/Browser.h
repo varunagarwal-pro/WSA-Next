@@ -10,4 +10,8 @@ namespace WN {
 // to the front (a click it just handled) - the browser is started by Explorer, not by it.
 void OpenInBrowser(const wchar_t* url);
 
+// Has Explorer open `target` (a page, a file or a program), with the desktop's rights; false when
+// there is no Explorer to ask.
+bool OpenThroughExplorer(const wchar_t* target);
+
 }  // namespace WN

@@ -35,6 +35,12 @@
 //   daemon -> host  kOpCapture   payload: uint8, 1 while an app has pointer capture, 0 otherwise
 //                                (sys.wsa.mouse.capture, frameworks/base 0019); to hosts of version 3
 //                                and later, after the hello answer and at each change.
+//
+// The Windows touch keyboard (#326) has a connection of its own, as the keymapper's exists only while it
+// runs: on vsock port "WSKB" the daemon sends one byte whenever an Android app asks for the keyboard
+// on the screen (kKeyboardShow, also when it asks again) or no longer wants it (kKeyboardHide). The
+// host (src/host/TouchKeyboard.h) sends nothing. system_server says so in sys.wsa.keyboard
+// (frameworks/base 0026).
 #pragma once
 
 #include <stdint.h>
@@ -89,6 +95,10 @@ struct MouseReport {
   uint8_t reserved = 0;
 };
 static_assert(sizeof(MouseReport) == 8);
+
+constexpr uint32_t kKeyboardPort = 0x57534B42;  // "WSKB"
+constexpr uint8_t kKeyboardHide = 0;
+constexpr uint8_t kKeyboardShow = 1;
 
 // A system property's value at most (PROP_VALUE_MAX - 1): the daemon publishes the package in one.
 constexpr uint16_t kMaxPackage = 91;

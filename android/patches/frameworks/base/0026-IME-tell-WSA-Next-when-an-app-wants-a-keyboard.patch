@@ -1,0 +1,87 @@
+Input method: tell WSA-Next when an app wants a keyboard on the screen.
+
+WSA's input method passes on what is typed on Windows and has no keys of its own, so the keyboard on
+the screen is the Windows touch keyboard. WsaClient tells Windows that text can be typed in its
+window, but it never asks for that keyboard: after a mouse click into an Android text field the
+Windows keyboard stayed away, also with "Show the touch keyboard: Always" (#326).
+
+InputMethodManagerService knows when an app asks for a keyboard and when it no longer wants one, and
+ImeVisibilityStateComputer keeps that state. It now also sets sys.wsa.keyboard: the number of the
+request, so that a second click into the same field counts again, or 0. wsa-touch
+(device/wsa/wsa_x86_64/touch) waits for the property and tells WSA-Next.exe, which shows or hides the
+Windows keyboard as the Windows setting says.
+
+diff --git a/services/core/java/com/android/server/inputmethod/ImeVisibilityStateComputer.java b/services/core/java/com/android/server/inputmethod/ImeVisibilityStateComputer.java
+index 281db0a..7149ddb 100644
+--- a/services/core/java/com/android/server/inputmethod/ImeVisibilityStateComputer.java
++++ b/services/core/java/com/android/server/inputmethod/ImeVisibilityStateComputer.java
+@@ -43,6 +43,7 @@ import android.annotation.UserIdInt;
+ import android.content.res.Configuration;
+ import android.os.Binder;
+ import android.os.IBinder;
++import android.os.SystemProperties;
+ import android.util.PrintWriterPrinter;
+ import android.util.Printer;
+ import android.util.Slog;
+@@ -57,6 +58,7 @@ import android.view.inputmethod.InputMethodManager;
+ import com.android.internal.annotations.GuardedBy;
+ import com.android.internal.annotations.VisibleForTesting;
+ import com.android.internal.inputmethod.SoftInputShowHideReason;
++import com.android.server.IoThread;
+ import com.android.server.LocalServices;
+ import com.android.server.wm.WindowManagerInternal;
+ 
+@@ -115,6 +117,14 @@ public final class ImeVisibilityStateComputer {
+     @GuardedBy("ImfLock.class")
+     private boolean mInputShown;
+ 
++    /** WSA-Next: the number of the last request for a keyboard that Windows was told of. */
++    @GuardedBy("ImfLock.class")
++    private int mWsaKeyboardRequests;
++
++    /** WSA-Next: whether Windows was last told that an app wants a keyboard. */
++    @GuardedBy("ImfLock.class")
++    private boolean mWsaKeyboardWanted;
++
+     /**
+      * Set if we called
+      * {@link com.android.server.wm.ImeTargetVisibilityPolicy#showImeScreenshot(IBinder, int)}.
+@@ -333,6 +343,30 @@ public final class ImeVisibilityStateComputer {
+         mRequestedShowExplicitly = false;
+         mShowForced = false;
+         mInputShown = false;
++        tellWindowsAboutKeyboard();
++    }
++
++    /**
++     * WSA-Next: the keyboard on the screen is the Windows one. wsa-touch
++     * (device/wsa/wsa_x86_64/touch) waits for this property and tells WSA-Next.exe, which shows or
++     * hides it: the number of the app's request, so that asking again is a change too, or 0 once no
++     * app wants a keyboard.
++     */
++    @GuardedBy("ImfLock.class")
++    private void tellWindowsAboutKeyboard() {
++        if (!mInputShown && !mWsaKeyboardWanted) {
++            return;
++        }
++        mWsaKeyboardWanted = mInputShown;
++        final int request = mInputShown ? ++mWsaKeyboardRequests : 0;
++        // Setting a property waits for init: not under the input method's lock.
++        IoThread.getHandler().post(() -> {
++            try {
++                SystemProperties.set("sys.wsa.keyboard", Integer.toString(request));
++            } catch (RuntimeException e) {
++                Slog.w(TAG, "Cannot tell Windows about the keyboard", e);
++            }
++        });
+     }
+ 
+     @GuardedBy("ImfLock.class")
+@@ -638,6 +672,7 @@ public final class ImeVisibilityStateComputer {
+     @GuardedBy("ImfLock.class")
+     void setInputShown(boolean inputShown) {
+         mInputShown = inputShown;
++        tellWindowsAboutKeyboard();
+     }
+ 
+     @GuardedBy("ImfLock.class")

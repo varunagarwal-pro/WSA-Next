@@ -219,11 +219,13 @@
     <ClCompile Include="src\host\Arm32.cpp"><Filter>Host</Filter></ClCompile>
     <ClCompile Include="src\host\DebugMode.cpp"><Filter>Host</Filter></ClCompile>
     <ClCompile Include="src\host\MemoryReturn.cpp"><Filter>Host</Filter></ClCompile>
+    <ClCompile Include="src\host\TouchKeyboard.cpp"><Filter>Host</Filter></ClCompile>
     <ClInclude Include="src\host\LastWindow.h"><Filter>Host</Filter></ClInclude>
     <ClInclude Include="src\host\DataSpace.h"><Filter>Host</Filter></ClInclude>
     <ClInclude Include="src\host\Arm32.h"><Filter>Host</Filter></ClInclude>
     <ClInclude Include="src\host\DebugMode.h"><Filter>Host</Filter></ClInclude>
     <ClInclude Include="src\host\MemoryReturn.h"><Filter>Host</Filter></ClInclude>
+    <ClInclude Include="src\host\TouchKeyboard.h"><Filter>Host</Filter></ClInclude>
     <ClCompile Include="src\biometrics\ElevationBridge.cpp"><Filter>Biometrics</Filter></ClCompile>
     <ClCompile Include="src\biometrics\HelloBridge.cpp"><Filter>Biometrics</Filter></ClCompile>
     <ClCompile Include="src\biometrics\WindowsHello.cpp"><Filter>Biometrics</Filter></ClCompile>

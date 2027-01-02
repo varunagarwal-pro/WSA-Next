@@ -19,6 +19,7 @@
 #include "host/MemoryReturn.h"
 #include "host/Registration.h"
 #include "host/Share.h"
+#include "host/TouchKeyboard.h"
 #include "host/Tray.h"
 #include "host/Updates.h"
 #include "apk/AppsInWindows.h"
@@ -389,6 +390,9 @@ int RunBackground() {
     // Room for Android's data on its Windows drive: Android keeps to it, and the user is told before
     // it runs out (host/DataSpace.h).
     std::jthread dataSpace = StartBridge([](std::stop_token stop) { RunDataSpaceWatch(stop); });
+    // The Windows touch keyboard for Android's text fields, when the user wants it always
+    // (host/TouchKeyboard.h).
+    std::jthread touchKeyboard = StartBridge([](std::stop_token stop) { RunTouchKeyboard(stop); });
     // Android apps installed from Windows (a double click on an .apk): this host relays them.
     std::jthread apps = StartBridge([](std::stop_token stop) { Apk::RunRelay(stop); });
     // A newer WSA-Next or Android release: the icon's dot (host/Updates.h).

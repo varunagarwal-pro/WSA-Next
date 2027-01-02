@@ -13,12 +13,10 @@
 #pragma comment(lib, "uuid.lib")
 
 namespace WN {
-namespace {
 using Microsoft::WRL::ComPtr;
 
-// The shell's own ShellExecute, reached through the desktop window's view: Explorer starts the
-// program, with its rights.
-bool OpenThroughExplorer(const wchar_t* url) {
+// The shell's own ShellExecute, reached through the desktop window's view.
+bool OpenThroughExplorer(const wchar_t* target) {
     const HRESULT com = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     bool opened = false;
     {
@@ -41,7 +39,7 @@ bool OpenThroughExplorer(const wchar_t* url) {
             SUCCEEDED(view->GetItemObject(SVGIO_BACKGROUND, IID_PPV_ARGS(background.GetAddressOf()))) &&
             SUCCEEDED(background.As(&folderView)) && SUCCEEDED(folderView->get_Application(application.GetAddressOf())) &&
             SUCCEEDED(application.As(&shell))) {
-            BSTR file = SysAllocString(url);
+            BSTR file = SysAllocString(target);
             VARIANT none{}, show{};
             show.vt = VT_I4;
             show.lVal = SW_SHOWNORMAL;
@@ -55,8 +53,6 @@ bool OpenThroughExplorer(const wchar_t* url) {
     if (SUCCEEDED(com)) CoUninitialize();
     return opened;
 }
-
-}  // namespace
 
 void OpenInBrowser(const wchar_t* url) {
     AllowSetForegroundWindow(ASFW_ANY);  // Explorer's browser window may come to the front

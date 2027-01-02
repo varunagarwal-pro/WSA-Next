@@ -35,11 +35,17 @@
 // tells the host (kOpCapture), which then keeps the Windows cursor in the window and sends the
 // mouse's movement and buttons (kOpMouse). Android hands them to the app as captured pointer
 // events; nothing moves its own pointer, as the host sends nothing without capture.
+//
+// The Windows touch keyboard (#326): WSA's input method has no keys of its own, the keyboard on the
+// screen is the Windows one. system_server sets sys.wsa.keyboard when an app asks for a keyboard
+// and when it no longer wants one (frameworks/base 0026); the daemon tells the host on a second
+// port (kKeyboardPort), which shows or hides the Windows keyboard.
 #define LOG_TAG "wsa-touch"
 
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/socket.h>  // before linux/vm_sockets.h, which needs struct sockaddr
@@ -76,6 +82,9 @@ constexpr uint16_t kMouseProduct = 0x4D53;  // 'M','S'
 constexpr char kTargetProperty[] = "sys.wsa.touch.package";
 // An app has pointer capture: set by system_server (frameworks/base 0019).
 constexpr char kCaptureProperty[] = "sys.wsa.mouse.capture";
+// An app wants a keyboard on the screen: the number of its request, 0 for none. Set by
+// system_server (frameworks/base 0026).
+constexpr char kKeyboardProperty[] = "sys.wsa.keyboard";
 
 void AddEvent(std::vector<input_event>& events, uint16_t type, uint16_t code, int32_t value) {
   input_event e{};
@@ -334,24 +343,26 @@ void SetTarget(const uint8_t* name, size_t size) {
   ALOGI("%s in front", package.c_str());
 }
 
-// Whether an app has pointer capture now (the property; absent means no).
-bool Captured() {
-  const prop_info* info = __system_property_find(kCaptureProperty);
-  if (!info) return false;
-  bool captured = false;
+// A property's number now; 0 while nobody has set it.
+int PropertyNumber(const char* name) {
+  const prop_info* info = __system_property_find(name);
+  if (!info) return 0;
+  int number = 0;
   __system_property_read_callback(
-      info, [](void* cookie, const char*, const char* value, uint32_t) { *static_cast<bool*>(cookie) = strcmp(value, "1") == 0; },
-      &captured);
-  return captured;
+      info, [](void* cookie, const char*, const char* value, uint32_t) { *static_cast<int*>(cookie) = atoi(value); }, &number);
+  return number;
 }
 
-// A byte on `wake` at each change of the pointer capture property, from a thread of its own. Before
+// Whether an app has pointer capture now.
+bool Captured() { return PropertyNumber(kCaptureProperty) == 1; }
+
+// A byte on `wake` at each change of the property `name`, from a thread of its own. Before
 // system_server first sets it, any property's change is a reason to look again for it.
-void WatchCapture(int wake) {
+void WatchProperty(const char* name, int wake) {
   const prop_info* info = nullptr;
   uint32_t serial = 0;
   for (;;) {
-    if (!info) info = __system_property_find(kCaptureProperty);
+    if (!info) info = __system_property_find(name);
     if (!info) {
       const uint32_t area = __system_property_area_serial();
       uint32_t changed = 0;
@@ -450,6 +461,63 @@ bool Serve(Host& host, Touchscreen& screen, Mouse& mouse) {
   }
 }
 
+// The host's second connection, for the Windows touch keyboard.
+struct Keyboard {
+  int fd = -1;
+  int request = 0;  // the property as last seen: what came before the connection is not repeated
+
+  void Connect(int connection) {
+    Close();
+    fd = connection;
+    request = PropertyNumber(kKeyboardProperty);
+  }
+
+  void Close() {
+    if (fd >= 0) close(fd);
+    fd = -1;
+  }
+
+  // Tells the host when an app asked for the keyboard, or no longer wants it, since the last look.
+  void Tell() {
+    if (fd < 0) return;
+    const int now = PropertyNumber(kKeyboardProperty);
+    if (now == request) return;
+    request = now;
+    const uint8_t message = now ? kKeyboardShow : kKeyboardHide;
+    if (!SendAll(fd, &message, 1)) Close();
+  }
+
+  // The host sends nothing: what can be read is the end of the connection.
+  void Drain() {
+    uint8_t drained[16];
+    if (TEMP_FAILURE_RETRY(recv(fd, drained, sizeof drained, 0)) <= 0) Close();
+  }
+};
+
+// A socket that listens on the vsock `port`, or -1.
+int Listen(uint32_t port) {
+  const int listener = socket(AF_VSOCK, SOCK_STREAM | SOCK_CLOEXEC, 0);
+  sockaddr_vm addr{};
+  addr.svm_family = AF_VSOCK;
+  addr.svm_cid = VMADDR_CID_ANY;
+  addr.svm_port = port;
+  if (listener >= 0 && bind(listener, reinterpret_cast<sockaddr*>(&addr), sizeof addr) == 0 && listen(listener, 1) == 0) return listener;
+  ALOGE("Cannot listen on vsock port 0x%x: %s", port, strerror(errno));
+  if (listener >= 0) close(listener);
+  return -1;
+}
+
+// The next connection of the Windows host on `listener`, or -1: nobody else may connect.
+int AcceptHost(int listener) {
+  sockaddr_vm peer{};
+  socklen_t size = sizeof peer;
+  const int fd = accept4(listener, reinterpret_cast<sockaddr*>(&peer), &size, SOCK_CLOEXEC);
+  if (fd < 0 || peer.svm_cid == VMADDR_CID_HOST) return fd;
+  ALOGW("Connection from CID %u refused", peer.svm_cid);
+  close(fd);
+  return -1;
+}
+
 int Run() {
   Touchscreen screen;
   if (!screen.Create()) return 1;
@@ -460,20 +528,16 @@ int Run() {
     ALOGE("Cannot make a pipe: %s", strerror(errno));
     return 1;
   }
-  std::thread(WatchCapture, wake[1]).detach();
+  std::thread(WatchProperty, kCaptureProperty, wake[1]).detach();
+  std::thread(WatchProperty, kKeyboardProperty, wake[1]).detach();
 
-  const int listener = socket(AF_VSOCK, SOCK_STREAM | SOCK_CLOEXEC, 0);
-  sockaddr_vm addr{};
-  addr.svm_family = AF_VSOCK;
-  addr.svm_cid = VMADDR_CID_ANY;
-  addr.svm_port = kPort;
-  if (listener < 0 || bind(listener, reinterpret_cast<sockaddr*>(&addr), sizeof addr) != 0 || listen(listener, 1) != 0) {
-    ALOGE("Cannot listen on vsock port 0x%x: %s", kPort, strerror(errno));
-    return 1;
-  }
+  const int listener = Listen(kPort);
+  if (listener < 0) return 1;
+  const int keyboardListener = Listen(kKeyboardPort);  // -1: the keymapper works without it
   ALOGI("ready");
 
   Host host;
+  Keyboard keyboard;
   const auto drop = [&] {
     close(host.fd);
     host = Host{};
@@ -482,16 +546,17 @@ int Run() {
     mouse.Destroy();  // a mouse only while a host drives it
   };
   for (;;) {
-    pollfd fds[3] = {{listener, POLLIN, 0}, {wake[0], POLLIN, 0}, {host.fd, POLLIN, 0}};
-    if (TEMP_FAILURE_RETRY(poll(fds, host.fd >= 0 ? 3 : 2, -1)) < 0) continue;
+    // poll leaves out the descriptors that are -1.
+    pollfd fds[5] = {{listener, POLLIN, 0}, {wake[0], POLLIN, 0}, {host.fd, POLLIN, 0}, {keyboardListener, POLLIN, 0}, {keyboard.fd, POLLIN, 0}};
+    if (TEMP_FAILURE_RETRY(poll(fds, 5, -1)) < 0) continue;
+    if (fds[4].revents) keyboard.Drain();
+    if (fds[3].revents & POLLIN) {
+      const int fd = AcceptHost(keyboardListener);
+      if (fd >= 0) keyboard.Connect(fd);  // a restarted host: the new connection wins
+    }
     if (fds[0].revents & POLLIN) {
-      sockaddr_vm peer{};
-      socklen_t size = sizeof peer;
-      const int fd = accept4(listener, reinterpret_cast<sockaddr*>(&peer), &size, SOCK_CLOEXEC);
-      if (fd >= 0 && peer.svm_cid != VMADDR_CID_HOST) {
-        ALOGW("Connection from CID %u refused", peer.svm_cid);
-        close(fd);
-      } else if (fd >= 0) {
+      const int fd = AcceptHost(listener);
+      if (fd >= 0) {
         if (host.fd >= 0) drop();  // a restarted host: the new connection wins
         host.fd = fd;
         ALOGI("host connected");
@@ -501,7 +566,8 @@ int Run() {
     if (fds[1].revents & POLLIN) {
       uint8_t drained[16];
       const ssize_t n = TEMP_FAILURE_RETRY(read(wake[0], drained, sizeof drained));
-      (void)n;  // the bytes only wake the loop; the property says what changed
+      (void)n;  // the bytes only wake the loop; the properties say what changed
+      keyboard.Tell();
       if (!SendCapture(host)) {
         drop();
         ALOGI("host disconnected");
