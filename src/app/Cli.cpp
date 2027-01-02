@@ -83,7 +83,7 @@ bool IsHelp(std::wstring_view arg) {
 struct Args {
     std::wstring command;
     std::vector<std::wstring> positional;
-    std::wstring source, dir, usbOp, usbId;
+    std::wstring source, dir, dataDir, usbOp, usbId;
     bool yes = false, filesOnly = false, keepDownloads = false, noProgress = false, all = false, listVms = false,
          helloCheck = false, helloTest = false, fromSetup = false, older = false, nfcList = false,
          noGapps = false, googlePlay = false;
@@ -100,6 +100,7 @@ std::optional<std::wstring> Parse(std::span<wchar_t*> argv, Args& args) {
         };
         if (name == L"--source") { if (auto e = value(args.source)) return e; continue; }
         if (name == L"--dir") { if (auto e = value(args.dir)) return e; continue; }
+        if (name == L"--data-dir") { if (auto e = value(args.dataDir)) return e; continue; }
         if (name == L"--yes" || name == L"-y") { args.yes = true; continue; }
         if (name == L"--files-only") { args.filesOnly = true; continue; }
         if (name == L"--keep-downloads") { args.keepDownloads = true; continue; }
@@ -462,6 +463,7 @@ int Install(Console& con, const Args& args) {
     options.keepDownloads = args.keepDownloads;
     options.allowOlder = args.older;
     options.noGapps = wantNoGapps;
+    if (!args.dataDir.empty()) options.dataFolder = Core::DataMove::Destination(fs::absolute(args.dataDir));
 
     Core::Callbacks cb;
     cb.progress = [&](const Core::Progress& p) {
@@ -1426,6 +1428,9 @@ std::vector<HelpRow> HelpRows() {
         heading(L"Options"),
         command(L"--source <s>", L"local (http://localhost/wsa-next), mirror (kvc.pl), github, or the URL of a manifest.json"),
         command(L"--dir <folder>", std::format(L"install folder (default {})", Core::DefaultFolder().wstring())),
+        command(L"--data-dir <folder>",
+                L"install: where a new Android keeps its data (apps, accounts, files), also on another drive; data that is there already stays "
+                L"where it is (data-folder moves it)"),
         command(L"--files-only", L"install: files only, do not touch the Windows registration"),
         command(L"--keep-downloads", L"install: keep the compressed downloads"),
         command(L"--older",

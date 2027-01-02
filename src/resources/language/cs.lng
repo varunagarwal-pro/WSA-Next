@@ -829,6 +829,12 @@
 15098=Android pak běží v režimu ladění, který root potřebuje, a jednou se kvůli tomu restartuje. Některé aplikace, hlavně bankovní, na takovém Androidu nefungují. Vypnutím roota režim ladění končí, opět s restartem.
 15099=32bitové aplikace ARM
 15100=Některé starší aplikace mají jen 32bitový kód ARM. Když je tato volba zapnutá, Android spouští i svou 32bitovou část a takové aplikace lze nainstalovat a spustit.\n\nProcesor musí umět 32bitový kód: Snapdragon 8cx ho umí, Snapdragon X ne. Android k tomu potřebuje více paměti a jednou se restartuje. Pokud se dvě spuštění po sobě nedokončí, Android se vrátí jen k 64bitovým aplikacím.
+15101=Kam nainstalovat
+15102=Android zabere {}. Jeho data, tedy aplikace, účty a soubory, používáním rostou. Obojí může být na jiném disku. Samotný WSA-Next zůstává v Program Files.
+15103=Android zabere {}. Dřívější aplikace, účty a soubory zůstanou, kde jsou, a budou se dál používat. Samotný WSA-Next zůstává v Program Files.
+15104=Android
+15105=Data Androidu: aplikace, účty, soubory
+15106=Obvyklé místo na disku {}
 17111=Zvětšování datového disku Androidu: WSA se na chvíli zastaví.
 17112=Datový disk Androidu má nyní {}; Android nové místo využije při spuštění.
 17113=Ovladač Vulkan ve WSA je nastaven na {} (VulkanDriver) z Nastavení WSA nebo jiného sestavení WSA, ne z WSA-Next. S grafikou Intel Arc se s ním WSA zavře dřív, než Android nastartuje.

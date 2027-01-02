@@ -1,6 +1,7 @@
 // WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "core/Install.h"
 #include "core/DataLock.h"
+#include "core/DataMove.h"
 #include "core/Update.h"
 #include "install/Package.h"
 #include "install/Setup.h"
@@ -239,7 +240,7 @@ bool Present(const fs::path& folder, const Component& c) {
 std::uint64_t FreeBytes(const fs::path& folder) {
     fs::path probe = folder;
     std::error_code ec;
-    while (!probe.empty() && !fs::exists(probe, ec)) probe = probe.parent_path();
+    while (probe.has_relative_path() && !fs::exists(probe, ec)) probe = probe.parent_path();
     ULARGE_INTEGER free{};
     if (probe.empty() || !GetDiskFreeSpaceExW(probe.c_str(), &free, nullptr, nullptr)) return UINT64_MAX;
     return free.QuadPart;
@@ -342,7 +343,21 @@ bool OnFat(const fs::path& folder) {
            (_wcsicmp(system, L"exFAT") == 0 || _wcsnicmp(system, L"FAT", 3) == 0);
 }
 
+// Downloads and unpacked disks live on the same volume at the same time (briefly).
+Result<> CheckRoom(const fs::path& folder, const Plan& plan) {
+    const std::uint64_t free = FreeBytes(folder), needed = plan.downloadBytes + plan.diskBytes;
+    if (needed > free) return Fail(Text::Format(IDS_NO_SPACE, FormatBytes(needed), FormatBytes(free)));
+    return {};
+}
+
 }  // namespace
+
+Result<> CheckFolder(const fs::path& folder, const Plan& plan) {
+    std::error_code ec;
+    if (!folder.is_absolute() || !fs::exists(folder.root_path(), ec) || OnFat(folder))
+        return Fail(Text::Format(IDS_MOVE_NOT_LOCAL, folder.wstring()));
+    return CheckRoom(folder, plan);
+}
 
 Result<Outcome> Run(const Manifest& manifest, const Options& options, const Callbacks& cb, std::stop_token stop) {
     Outcome outcome;
@@ -384,10 +399,11 @@ Result<Outcome> Run(const Manifest& manifest, const Options& options, const Call
     if (plan.UpToDate()) log(Level::Info, Text::Format(IDS_LOG_UP_TO_DATE, manifest.version));
     else log(Level::Info, Text::Format(IDS_LOG_PLAN, manifest.version, FormatBytes(plan.downloadBytes), FormatBytes(plan.diskBytes)));
 
-    // Downloads and unpacked disks live on the same volume at the same time (briefly).
-    const std::uint64_t free = FreeBytes(folder);
-    if (plan.downloadBytes + plan.diskBytes > free)
-        return Fail(Text::Format(IDS_NO_SPACE, FormatBytes(plan.downloadBytes + plan.diskBytes), FormatBytes(free)));
+    if (auto r = CheckRoom(folder, plan); !r) return std::unexpected(r.error());
+    // A chosen place for the data of a new Android; data that is there already stays where it is.
+    const bool placeData = !options.dataFolder.empty() && options.registerPackage && !DataMove::HasData();
+    if (placeData)
+        if (auto r = DataMove::CheckNew(options.dataFolder, folder); !r) return std::unexpected(r.error());
 
     // WSA registered for another Windows user only. Windows lets one user at a time register an
     // unpacked package, so this account cannot register it. From this folder, the installation
@@ -704,6 +720,10 @@ Result<Outcome> Run(const Manifest& manifest, const Options& options, const Call
         for (const bool on : {true, false})
             if (auto r = Install::SetWebLinks(on); !r) log(Level::Warning, r.error());
     log(Level::Success, Text::Format(IDS_LOG_REGISTERED, manifest.version));
+    if (placeData) {  // before Android's first start, which makes the data
+        if (auto r = DataMove::PlaceNew(options.dataFolder, stop); r) log(Level::Success, Text::Format(IDS_LOG_MOVE_DATA_DONE, options.dataFolder.wstring()));
+        else log(Level::Warning, r.error());  // Android works from its usual place, and its data can move later
+    }
     Install::DefaultWsaSettings();  // a new WSA starts without its diagnostics question
     // The Windows part of WSA-Next's releases brings WsaClient.exe already patched.
     if (system.build >= Config::kPatchFromBuild && !WsaClientPatched(folder)) log(Level::Warning, Text::Format(IDS_LOG_PATCH_NEEDED, system.build));

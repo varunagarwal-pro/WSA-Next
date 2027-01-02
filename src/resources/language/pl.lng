@@ -829,6 +829,12 @@
 15098=Android działa wtedy w trybie debugowania, którego root potrzebuje, i uruchomi się raz ponownie. Niektóre aplikacje, przede wszystkim bankowe, nie działają na takim Androidzie. Wyłączenie roota kończy tryb debugowania, też z ponownym uruchomieniem.
 15099=32-bitowe aplikacje ARM
 15100=Niektóre starsze aplikacje mają tylko 32-bitowy kod ARM. Po włączeniu tej opcji Android uruchamia też swoją 32-bitową część, więc takie aplikacje można zainstalować i uruchomić.\n\nProcesor musi wykonywać kod 32-bitowy: Snapdragon 8cx to potrafi, Snapdragon X nie. Android potrzebuje wtedy więcej pamięci i uruchomi się raz ponownie. Jeśli dwa starty z rzędu się nie powiodą, Android wróci do samych aplikacji 64-bitowych.
+15101=Gdzie zainstalować
+15102=Android zajmie {}. Jego dane, czyli aplikacje, konta i pliki, rosną w miarę używania. Jedno i drugie może trafić na inny dysk. Sam program WSA-Next zostaje w Program Files.
+15103=Android zajmie {}. Wcześniejsze aplikacje, konta i pliki zostają tam, gdzie są, i będą dalej używane. Sam program WSA-Next zostaje w Program Files.
+15104=Android
+15105=Dane Androida: aplikacje, konta, pliki
+15106=Zwykłe miejsce na dysku {}
 17111=Powiększanie dysku danych Androida: WSA zatrzyma się na chwilę.
 17112=Dysk danych Androida ma teraz {}; Android zajmie nowe miejsce przy starcie.
 17113=Sterownik Vulkan w WSA ma wartość {} (VulkanDriver), ustawioną przez Ustawienia WSA albo inną kompilację WSA, nie przez WSA-Next. Na grafice Intel Arc WSA zamyka się z nią, zanim Android wystartuje.

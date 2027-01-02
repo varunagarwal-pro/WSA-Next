@@ -322,14 +322,15 @@ struct Plan {
     bool sameVolume = false;  // a rename, no copy
 };
 
-Result<Plan> Prepare(const fs::path& requested) {
+// `fresh`: a newly registered WSA, whose LocalCache has no disks yet.
+Result<Plan> Prepare(const fs::path& requested, bool fresh = false) {
     const auto place = Current();
     if (!place) return Fail(Text::Get(IDS_MOVE_NO_DATA));
     if (!place->reachable) return Fail(Text::Format(IDS_MOVE_DRIVE_MISSING, place->real.wstring()));
     Plan plan{*place, requested.empty() ? place->cache : Normal(requested), requested.empty()};
     plan.nothing = plan.back ? !place->moved : Same(plan.to, place->real);
     if (plan.nothing) return plan;
-    if (!place->moved && Backup::DataDisks().empty()) return Fail(Text::Get(IDS_MOVE_NO_DATA));
+    if (!fresh && !HasData()) return Fail(Text::Get(IDS_MOVE_NO_DATA));
     if (!plan.back) {
         if (auto r = CheckDestination(plan.to, *place); !r) return std::unexpected(r.error());
     }
@@ -473,9 +474,11 @@ Result<> Check(const fs::path& to) {
     return {};
 }
 
-Result<Moved> Move(const fs::path& requested, const ProgressSink& progress, std::stop_token stop) {
+namespace {
+
+Result<Moved> Run(const fs::path& requested, const ProgressSink& progress, std::stop_token stop, bool fresh) {
     // Everything that can be checked is, before WSA stops.
-    auto plan = Prepare(requested);
+    auto plan = Prepare(requested, fresh);
     if (!plan) return std::unexpected(plan.error());
     const Place& place = plan->place;
     const fs::path& to = plan->to;
@@ -554,6 +557,33 @@ Result<Moved> Move(const fs::path& requested, const ProgressSink& progress, std:
     done = true;
     if (auto r = DeleteTree(*old); !r) moved.leftover = Text::Format(IDS_LOG_MOVE_DATA_LEFT, old->wstring(), r.error());
     return moved;
+}
+
+}  // namespace
+
+Result<Moved> Move(const fs::path& requested, const ProgressSink& progress, std::stop_token stop) {
+    return Run(requested, progress, stop, false);
+}
+
+bool HasData() {
+    const auto place = Current();
+    return place && (place->moved || !Backup::DataDisks().empty());
+}
+
+Result<> CheckNew(const fs::path& to, const fs::path& install) {
+    const fs::path cache = Backup::DataFolder();
+    if (auto r = CheckDestination(Normal(to), Place{cache, cache}); !r) return r;
+    if (Within(to, install) || Within(install, to)) return Fail(Text::Format(IDS_MOVE_INSIDE, to.wstring()));
+    return {};
+}
+
+Result<> PlaceNew(const fs::path& to, std::stop_token stop) {
+    if (HasData()) return {};
+    std::error_code ec;
+    fs::create_directories(Backup::DataFolder(), ec);  // Windows makes it with the package's registration
+    if (ec) return Fail(ErrorText(Backup::DataFolder().wstring(), static_cast<unsigned long>(ec.value())));
+    if (auto moved = Run(to, [](const Progress&) {}, stop, true); !moved) return std::unexpected(moved.error());
+    return {};
 }
 
 Result<> RemoveMoved() {

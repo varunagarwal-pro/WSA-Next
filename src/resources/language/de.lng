@@ -829,6 +829,12 @@
 15098=Android läuft dann in seinem Debug-Modus, den Root braucht, und startet dafür einmal neu. Manche Apps, vor allem Banking-Apps, laufen auf einem solchen Android nicht. Wird Root ausgeschaltet, endet der Debug-Modus, wieder mit einem Neustart.
 15099=32-Bit-ARM-Apps
 15100=Manche älteren Apps enthalten nur 32-Bit-ARM-Code. Ist diese Option eingeschaltet, startet Android auch seinen 32-Bit-Teil, und solche Apps lassen sich installieren und ausführen.\n\nDer Prozessor muss 32-Bit-Code ausführen können: Ein Snapdragon 8cx kann es, ein Snapdragon X nicht. Android braucht dafür mehr Speicher und startet einmal neu. Werden zwei Starts hintereinander nicht fertig, kehrt Android zu reinen 64-Bit-Apps zurück.
+15101=Installationsort
+15102=Android belegt {}. Die Android-Daten, also Ihre Apps, Konten und Dateien, wachsen mit der Nutzung. Beides kann auf ein anderes Laufwerk. WSA-Next selbst bleibt in Program Files.
+15103=Android belegt {}. Ihre bisherigen Apps, Konten und Dateien bleiben, wo sie sind, und werden weiterverwendet. WSA-Next selbst bleibt in Program Files.
+15104=Android
+15105=Android-Daten: Apps, Konten, Dateien
+15106=Üblicher Ort auf {}
 17111=Der Datenträger für Android-Daten wird vergrößert: WSA wird kurz beendet.
 17112=Der Datenträger für Android-Daten hat jetzt {}; Android nutzt den neuen Platz beim Start.
 17113=Der Vulkan-Treiber von WSA steht auf {} (VulkanDriver), gesetzt von den WSA-Einstellungen oder einem anderen WSA-Build, nicht von WSA-Next. Mit Intel-Arc-Grafik schließt sich WSA damit, bevor Android startet.

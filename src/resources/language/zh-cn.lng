@@ -829,6 +829,12 @@
 15098=此时 Android 以 root 所需的调试模式运行，并为此重启一次。部分应用，尤其是银行应用，无法在这样的 Android 上运行。关闭 root 会结束调试模式，同样需要重启。
 15099=32 位 ARM 应用
 15100=一些较旧的应用只有 32 位 ARM 代码。打开此选项后，Android 会同时启动其 32 位部分，这类应用便可以安装和运行。\n\n处理器必须能运行 32 位代码：Snapdragon 8cx 可以，Snapdragon X 不可以。Android 需要更多内存，并会重启一次。如果连续两次启动未能完成，Android 会恢复为仅运行 64 位应用。
+15101=安装位置
+15102=Android 占用 {}。Android 数据（即您的应用、帐户和文件）会随使用而增长。两者都可以放在其他驱动器上。WSA-Next 本身仍在 Program Files 中。
+15103=Android 占用 {}。您以前的应用、帐户和文件保留在原处，并将继续使用。WSA-Next 本身仍在 Program Files 中。
+15104=Android
+15105=Android 数据：应用、帐户、文件
+15106={} 上的默认位置
 17111=正在扩大 Android 数据磁盘：WSA 会短暂停止。
 17112=Android 数据磁盘现在为 {}；Android 会在启动时使用新空间。
 17113=WSA 的 Vulkan 驱动为 {}（VulkanDriver），由 WSA 设置或其他 WSA 版本设置，而非 WSA-Next。在 Intel Arc 显卡上，WSA 会因此在 Android 启动前关闭。

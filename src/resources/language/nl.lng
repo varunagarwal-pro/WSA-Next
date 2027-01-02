@@ -829,6 +829,12 @@
 15098=Android draait dan in zijn foutopsporingsmodus, die root nodig heeft, en start daar één keer opnieuw voor op. Sommige apps, vooral van banken, werken niet op zo’n Android. Root uitzetten beëindigt de foutopsporingsmodus, weer met een herstart.
 15099=32-bits ARM-apps
 15100=Sommige oudere apps hebben alleen 32-bits ARM-code. Als dit aanstaat, start Android ook zijn 32-bits deel, en zijn zulke apps te installeren en uit te voeren.\n\nDe processor moet 32-bits code uitvoeren: een Snapdragon 8cx doet dat, een Snapdragon X niet. Android heeft er meer geheugen voor nodig en start één keer opnieuw op. Als twee starts achter elkaar niet worden voltooid, gaat Android terug naar alleen 64-bits apps.
+15101=Waar installeren
+15102=Android neemt {} in. De Android-gegevens, dus je apps, accounts en bestanden, groeien met het gebruik. Beide kunnen naar een ander station. WSA-Next zelf blijft in Program Files.
+15103=Android neemt {} in. Je eerdere apps, accounts en bestanden blijven waar ze zijn en worden weer gebruikt. WSA-Next zelf blijft in Program Files.
+15104=Android
+15105=Android-gegevens: apps, accounts, bestanden
+15106=De gebruikelijke plaats op {}
 17111=Android-gegevensschijf vergroten: WSA stopt even.
 17112=De Android-gegevensschijf is nu {}; Android neemt de nieuwe ruimte in gebruik bij het starten.
 17113=Het Vulkan-stuurprogramma van WSA staat op {} (VulkanDriver), ingesteld door de WSA-instellingen of een andere WSA-build, niet door WSA-Next. Met Intel Arc-graphics sluit WSA daarmee af voordat Android start.

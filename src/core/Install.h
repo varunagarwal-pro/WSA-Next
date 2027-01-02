@@ -68,12 +68,18 @@ struct Plan {
 Plan MakePlan(const Manifest& manifest, const InstalledState& state, const SystemInfo& system, const std::filesystem::path& folder,
               bool noGapps = false);
 
+// Whether `folder` can take the installation `plan`, checked without changing anything: a full path on
+// a drive Windows registers packages from, with room for the download and the disks.
+Result<> CheckFolder(const std::filesystem::path& folder, const Plan& plan);
+
 struct Options {
     std::filesystem::path folder;
     bool registerPackage = true;   // false: files only (tests, offline preparation)
     bool keepDownloads = false;    // keep the .zst files after unpacking
     bool allowOlder = false;       // install a release older than the installed one (Roll back, --older)
     bool noGapps = false;          // install the Google-free variant when the manifest provides it
+    // Where the data of a new Android goes (core/DataMove.h, PlaceNew); empty: its usual place.
+    std::filesystem::path dataFolder;
     bool automatic = false;        // nobody asked for it now (host/AutoUpdate.h): Android and the window go first
 };
 

@@ -829,6 +829,12 @@
 15098=Android fonctionne alors dans son mode débogage, dont le root a besoin, et redémarre une fois pour cela. Certaines applications, surtout bancaires, ne fonctionnent pas sur un tel Android. Désactiver le root met fin au mode débogage, là encore avec un redémarrage.
 15099=Applications ARM 32 bits
 15100=Certaines applications anciennes ne contiennent que du code ARM 32 bits. Avec cette option, Android démarre aussi sa partie 32 bits, et ces applications peuvent être installées et exécutées.\n\nLe processeur doit exécuter du code 32 bits : un Snapdragon 8cx le fait, un Snapdragon X non. Android a besoin de plus de mémoire et redémarre une fois. Si deux démarrages de suite n’aboutissent pas, Android revient aux seules applications 64 bits.
+15101=Emplacement d’installation
+15102=Android occupe {}. Ses données, c’est-à-dire vos applications, comptes et fichiers, augmentent à l’usage. Les deux peuvent aller sur un autre lecteur. WSA-Next lui-même reste dans Program Files.
+15103=Android occupe {}. Vos applications, comptes et fichiers existants restent où ils sont et seront réutilisés. WSA-Next lui-même reste dans Program Files.
+15104=Android
+15105=Données Android : applications, comptes, fichiers
+15106=Emplacement habituel sur {}
 17111=Agrandissement du disque de données Android : WSA s’arrête un instant.
 17112=Le disque de données Android fait maintenant {} ; Android utilise le nouvel espace au démarrage.
 17113=Le pilote Vulkan de WSA est réglé sur {} (VulkanDriver) par les paramètres de WSA ou une autre version de WSA, pas par WSA-Next. Avec un GPU Intel Arc, WSA se ferme alors avant le démarrage d'Android.

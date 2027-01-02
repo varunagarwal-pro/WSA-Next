@@ -14,6 +14,7 @@ struct DialogField {
     std::wstring value;
     std::wstring cue;           // placeholder text
     const wchar_t* filter = nullptr;  // "Name\0*.ext\0..." for the Browse button; nullptr = no button
+    std::wstring folderTitle;   // not empty: the Browse button picks a folder, in a dialog with this title
 };
 
 // Optional native controls between the standard message and footer. The caller
@@ -54,6 +55,8 @@ struct DialogSpec {
     bool danger = false;              // heading in the critical colour
     int width = 460;                  // DIP
     DialogBody* body = nullptr;
+    // A file or folder was picked for the field `index` and is in `values`: may change any of them.
+    std::function<void(std::size_t index, std::vector<std::wstring>& values)> picked;
     // Returns an error to show (the dialog stays open) or nullopt to accept the values.
     std::function<std::optional<std::wstring>(const std::vector<std::wstring>&)> validate;
 };

@@ -829,6 +829,12 @@
 15098=Android bu durumda root’un ihtiyaç duyduğu hata ayıklama modunda çalışır ve bunun için bir kez yeniden başlar. Bazı uygulamalar, özellikle banka uygulamaları, böyle bir Android’de çalışmaz. Root’u kapatmak, yine bir yeniden başlatmayla, hata ayıklama modunu bitirir.
 15099=32 bit ARM uygulamaları
 15100=Bazı eski uygulamalarda yalnızca 32 bit ARM kodu vardır. Bu açıkken Android kendi 32 bit bölümünü de başlatır; böyle uygulamalar yüklenip çalıştırılabilir.\n\nİşlemcinin 32 bit kod çalıştırması gerekir: Snapdragon 8cx çalıştırır, Snapdragon X çalıştırmaz. Android bunun için daha fazla bellek kullanır ve bir kez yeniden başlar. Art arda iki başlangıç tamamlanmazsa Android yalnızca 64 bit uygulamalara döner.
+15101=Nereye yüklensin
+15102=Android {} yer kaplar. Verileri, yani uygulamalarınız, hesaplarınız ve dosyalarınız kullandıkça büyür. İkisi de başka bir sürücüde olabilir. WSA-Next'in kendisi Program Files'ta kalır.
+15103=Android {} yer kaplar. Önceki uygulamalarınız, hesaplarınız ve dosyalarınız olduğu yerde kalır ve yeniden kullanılır. WSA-Next'in kendisi Program Files'ta kalır.
+15104=Android
+15105=Android verileri: uygulamalar, hesaplar, dosyalar
+15106={} sürücüsündeki olağan yer
 17111=Android veri diski büyütülüyor: WSA kısa bir süre durur.
 17112=Android veri diski artık {}; Android yeni alanı başlarken kullanır.
 17113=WSA'nın Vulkan sürücüsü {} (VulkanDriver) olarak WSA Ayarları veya başka bir WSA derlemesi tarafından ayarlanmış, WSA-Next tarafından değil. Intel Arc grafikte WSA bununla Android başlamadan kapanır.

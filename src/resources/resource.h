@@ -382,6 +382,12 @@
 #define IDS_ELEVATION_DEBUG_TEXT         15098
 #define IDS_ARM32_HEADING                15099
 #define IDS_ARM32_TEXT                   15100
+#define IDS_PLACE_HEADING                15101
+#define IDS_PLACE_TEXT                   15102
+#define IDS_PLACE_TEXT_KEPT              15103
+#define IDS_PLACE_ANDROID                15104
+#define IDS_PLACE_DATA                   15105
+#define IDS_PLACE_USUAL                  15106
 // Installation (core)
 #define IDS_PHASE_CHECKING               16000
 #define IDS_PHASE_DOWNLOAD               16001

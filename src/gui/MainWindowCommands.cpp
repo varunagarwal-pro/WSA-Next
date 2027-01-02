@@ -317,11 +317,12 @@ void MainWindow::StartInstall() {
         !Confirm(m_hwnd, Text::Format(IDS_VARIANT_SWITCH_HEADING, noGapps ? L"NoGApps" : L"Google Play"),
                  Text::Get(noGapps ? IDS_VARIANT_TO_NOGAPPS : IDS_VARIANT_TO_GAPPS), Text::Get(IDS_VARIANT_SWITCH_OK)))
         return;
+    Core::Options options;
+    if (m_state.components.empty() && !AskPlaces(options.dataFolder)) return;
     m_removing = false;
     BeginWork();
 
     HWND hwnd = m_hwnd;
-    Core::Options options;
     options.folder = m_folder;
     options.allowOlder = older;
     options.noGapps = noGapps;
@@ -346,6 +347,73 @@ void MainWindow::StartInstall() {
         if (SUCCEEDED(com)) CoUninitialize();
         PostOwned(hwnd, WM_APP_DONE, std::move(done));
     });
+}
+
+namespace {
+
+// The install folder for a chosen one: itself while it is new, empty or already WSA-Next's, otherwise
+// a new folder of WSA-Next's inside it (on a drive always).
+std::filesystem::path InstallFolderIn(const std::filesystem::path& chosen) {
+    std::error_code ec;
+    const std::filesystem::path folder = chosen.has_filename() ? chosen : chosen.parent_path();  // "D:\Games\"
+    if (!folder.has_relative_path()) return chosen / Config::kInstallFolder;
+    if (_wcsicmp(folder.filename().c_str(), Config::kInstallFolder) == 0 || std::filesystem::exists(folder / Config::kStateFile, ec) ||
+        !std::filesystem::exists(folder, ec) || std::filesystem::is_empty(folder, ec))
+        return folder;
+    return folder / Config::kInstallFolder;
+}
+
+}  // namespace
+
+// The first installation shows where Android and its data go, and lets both go to another drive in
+// one step (#321). False when the person cancels, or chose a folder with an installed Android, which
+// the window then shows.
+bool MainWindow::AskPlaces(std::filesystem::path& data) {
+    const bool newData = !Core::DataMove::HasData();
+    DialogSpec spec;
+    spec.heading = Text::Get(IDS_PLACE_HEADING);
+    spec.message = Text::Format(newData ? IDS_PLACE_TEXT : IDS_PLACE_TEXT_KEPT, FormatBytes(m_plan.diskBytes));
+    spec.width = 540;
+    spec.ok = Text::Get(IDS_BTN_INSTALL);
+    spec.fields.push_back({.label = Text::Get(IDS_PLACE_ANDROID), .value = m_folder.wstring(), .folderTitle = Text::Get(IDS_FOLDER_PICK)});
+    const std::filesystem::path usual = Core::Backup::DataFolder();
+    const auto folderOf = [&](const std::wstring& value) {
+        return _wcsicmp(value.c_str(), m_folder.c_str()) == 0 ? m_folder : InstallFolderIn(value);
+    };
+    // Android goes to another drive than Windows: its data, which grows, there too.
+    const auto dataFor = [&](const std::filesystem::path& folder) {
+        const bool away = _wcsicmp(folder.root_name().c_str(), usual.root_name().c_str()) != 0;
+        return away ? Core::DataMove::Destination(folder.parent_path() / Core::DataMove::kFolderName).wstring() : std::wstring();
+    };
+    std::wstring suggested = dataFor(m_folder);  // what the first field puts into the second
+    if (newData)
+        spec.fields.push_back({.label = Text::Get(IDS_PLACE_DATA),
+                               .value = m_newData.empty() ? suggested : m_newData.wstring(),
+                               .cue = Text::Format(IDS_PLACE_USUAL, usual.root_name().wstring()),
+                               .folderTitle = Text::Get(IDS_MOVE_DATA_PICK)});
+    spec.picked = [&](std::size_t index, std::vector<std::wstring>& values) {
+        if (index == 1) {
+            values[1] = Core::DataMove::Destination(values[1]).wstring();
+            return;
+        }
+        const std::filesystem::path folder = folderOf(values[0]);
+        values[0] = folder.wstring();
+        if (!newData || values[1] != suggested) return;
+        values[1] = suggested = dataFor(folder);
+    };
+    spec.validate = [&](const std::vector<std::wstring>& values) -> std::optional<std::wstring> {
+        const std::filesystem::path folder = folderOf(values[0]);
+        if (auto r = Core::CheckFolder(folder, m_plan); !r) return r.error();
+        if (newData && !values[1].empty())
+            if (auto r = Core::DataMove::CheckNew(Core::DataMove::Destination(values[1]), folder); !r) return r.error();
+        return std::nullopt;
+    };
+    const DialogResult answer = RunDialog(m_hwnd, spec);
+    if (answer.button != 1) return false;
+    if (newData) m_newData = answer.values[1].empty() ? std::filesystem::path{} : Core::DataMove::Destination(answer.values[1]);
+    data = m_newData;
+    SetFolder(folderOf(answer.values[0]));
+    return m_state.components.empty();
 }
 
 // WSA-Next's own update: WSA-Next Setup of the newer version, downloaded and checked here, then
@@ -1779,10 +1847,11 @@ void MainWindow::ChangeFolder() {
     if (FAILED(dialog->GetResult(item.GetAddressOf())) || FAILED(item->GetDisplayName(SIGDN_FILESYSPATH, &path))) return;
     std::filesystem::path chosen = path;
     CoTaskMemFree(path);
-    // A new, empty folder for WSA-Next inside the chosen one, unless it already is one.
-    if (!std::filesystem::exists(chosen / Config::kStateFile, ec) && !std::filesystem::is_empty(chosen, ec))
-        chosen /= Config::kInstallFolder;
-    m_folder = chosen;
+    SetFolder(InstallFolderIn(chosen));
+}
+
+void MainWindow::SetFolder(const std::filesystem::path& folder) {
+    m_folder = folder;
     Settings::Write(L"InstallFolder", m_folder.wstring());
     m_state = Core::ReadState(m_folder);
     UpdatePlan();

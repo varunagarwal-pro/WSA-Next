@@ -829,6 +829,12 @@
 15098=Android kemudian berjalan dalam mode debug, yang diperlukan root, dan dimulai ulang sekali untuk itu. Beberapa aplikasi, terutama aplikasi bank, tidak berjalan di Android seperti itu. Mematikan root mengakhiri mode debug, juga dengan mulai ulang.
 15099=Aplikasi ARM 32-bit
 15100=Beberapa aplikasi lama hanya memiliki kode ARM 32-bit. Jika opsi ini aktif, Android juga memulai bagian 32-bit miliknya, sehingga aplikasi seperti itu bisa dipasang dan dijalankan.\n\nProsesor harus bisa menjalankan kode 32-bit: Snapdragon 8cx bisa, Snapdragon X tidak. Android membutuhkan lebih banyak memori dan dimulai ulang sekali. Jika dua kali mulai berturut-turut tidak selesai, Android kembali ke aplikasi 64-bit saja.
+15101=Lokasi instalasi
+15102=Android memakai {}. Datanya, yaitu aplikasi, akun, dan file Anda, bertambah seiring pemakaian. Keduanya bisa ditaruh di drive lain. WSA-Next sendiri tetap di Program Files.
+15103=Android memakai {}. Aplikasi, akun, dan file Anda yang sudah ada tetap di tempatnya dan akan dipakai lagi. WSA-Next sendiri tetap di Program Files.
+15104=Android
+15105=Data Android: aplikasi, akun, file
+15106=Tempat biasa di {}
 17111=Memperbesar disk data Android: WSA berhenti sebentar.
 17112=Disk data Android sekarang {}; Android memakai ruang baru saat dimulai.
 17113=Driver Vulkan WSA bernilai {} (VulkanDriver), diatur oleh Pengaturan WSA atau build WSA lain, bukan WSA-Next. Dengan grafis Intel Arc, WSA tertutup karenanya sebelum Android mulai.

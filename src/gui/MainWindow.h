@@ -104,6 +104,7 @@ private:
     // Commands (MainWindowCommands.cpp)
     void OnCommand(UINT id, UINT code, HWND control);
     void StartInstall();
+    bool AskPlaces(std::filesystem::path& data);  // the first installation: where Android and its data go
     void OnInstallDone(bool ok, bool canceled, bool restart, const std::wstring& error);
     void Uninstall();
     void OnUninstallDone(bool ok, bool everything, bool restart, std::size_t leftovers, const std::wstring& error);
@@ -165,6 +166,7 @@ private:
     void SetSource(const std::wstring& key);
     void EditCustomSource();
     void ChangeFolder();
+    void SetFolder(const std::filesystem::path& folder);
     void Launch();
     void RestoreRegistration();  // Windows refuses to start WSA (#246): registers it again, then Launch
     void OnRegistrationRestored(bool ok, const std::wstring& error);
@@ -235,6 +237,7 @@ private:
     std::optional<Core::Manifest> m_manifest;
     std::wstring m_manifestError;
     std::filesystem::path m_folder;
+    std::filesystem::path m_newData;  // where a new Android's data goes, as chosen before its first installation
     Core::InstalledState m_state;
     Core::Plan m_plan;
     std::optional<bool> m_variantChoice;  // NoGApps (true) or Google Play chosen and not installed yet

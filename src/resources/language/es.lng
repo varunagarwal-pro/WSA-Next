@@ -829,6 +829,12 @@
 15098=Android funciona entonces en su modo de depuración, que el root necesita, y se reinicia una vez para ello. Algunas aplicaciones, sobre todo las de bancos, no funcionan en un Android así. Al desactivar el root termina el modo de depuración, también con un reinicio.
 15099=Aplicaciones ARM de 32 bits
 15100=Algunas aplicaciones antiguas solo tienen código ARM de 32 bits. Con esta opción activada, Android inicia también su parte de 32 bits, y esas aplicaciones se pueden instalar y ejecutar.\n\nEl procesador tiene que ejecutar código de 32 bits: un Snapdragon 8cx lo hace, un Snapdragon X no. Android necesita más memoria y se reinicia una vez. Si dos inicios seguidos no terminan, Android vuelve a usar solo aplicaciones de 64 bits.
+15101=Dónde instalar
+15102=Android ocupa {}. Sus datos, es decir, tus aplicaciones, cuentas y archivos, crecen con el uso. Ambos pueden ir a otra unidad. WSA-Next se queda en Program Files.
+15103=Android ocupa {}. Tus aplicaciones, cuentas y archivos anteriores se quedan donde están y se volverán a usar. WSA-Next se queda en Program Files.
+15104=Android
+15105=Datos de Android: aplicaciones, cuentas, archivos
+15106=El lugar habitual en {}
 17111=Ampliando el disco de datos de Android: WSA se detiene un momento.
 17112=El disco de datos de Android tiene ahora {}; Android usa el espacio nuevo al iniciarse.
 17113=El controlador Vulkan de WSA está en {} (VulkanDriver), puesto por la configuración de WSA u otra compilación de WSA, no por WSA-Next. Con gráficos Intel Arc, WSA se cierra con él antes de que Android arranque.

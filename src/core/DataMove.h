@@ -58,6 +58,15 @@ struct Moved {
 // leaves it where it was; the old copy is deleted last.
 Result<Moved> Move(const std::filesystem::path& to, const ProgressSink& progress, std::stop_token stop);
 
+// --- Before Android's first start (#321) ----------------------------------------------------------
+// This user has Android data, here or where it was moved: a new installation keeps to it.
+[[nodiscard]] bool HasData();
+// The same checks as Check for a new Android without data yet, whose own files go to `install`.
+Result<> CheckNew(const std::filesystem::path& to, const std::filesystem::path& install);
+// The data of a newly registered WSA goes to `to` from its first start on: LocalCache becomes the
+// link right away. Nothing to do when there is data already.
+Result<> PlaceNew(const std::filesystem::path& to, std::stop_token stop);
+
 // Uninstall with Android's data: deletes moved data and its link (removing the package takes
 // LocalCache's own folder). Nothing to do while the data was not moved.
 Result<> RemoveMoved();

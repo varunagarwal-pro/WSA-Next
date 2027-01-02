@@ -829,6 +829,12 @@
 15098=Khi đó Android chạy trong chế độ gỡ lỗi mà root cần, và khởi động lại một lần để áp dụng. Một số ứng dụng, nhất là của ngân hàng, không chạy trên Android như vậy. Tắt root sẽ kết thúc chế độ gỡ lỗi, cũng với một lần khởi động lại.
 15099=Ứng dụng ARM 32 bit
 15100=Một số ứng dụng cũ chỉ có mã ARM 32 bit. Khi bật tùy chọn này, Android khởi động cả phần 32 bit của mình, nên có thể cài đặt và chạy những ứng dụng đó.\n\nBộ xử lý phải chạy được mã 32 bit: Snapdragon 8cx chạy được, Snapdragon X thì không. Android cần thêm bộ nhớ và sẽ khởi động lại một lần. Nếu hai lần khởi động liên tiếp không hoàn tất, Android quay về chỉ dùng ứng dụng 64 bit.
+15101=Nơi cài đặt
+15102=Android chiếm {}. Dữ liệu của Android, tức là ứng dụng, tài khoản và tệp của bạn, tăng dần khi sử dụng. Cả hai đều có thể đặt ở ổ đĩa khác. Bản thân WSA-Next vẫn nằm trong Program Files.
+15103=Android chiếm {}. Ứng dụng, tài khoản và tệp có từ trước vẫn ở nguyên chỗ cũ và sẽ được dùng tiếp. Bản thân WSA-Next vẫn nằm trong Program Files.
+15104=Android
+15105=Dữ liệu Android: ứng dụng, tài khoản, tệp
+15106=Vị trí thông thường trên {}
 17111=Đang mở rộng ổ dữ liệu Android: WSA dừng một lát.
 17112=Ổ dữ liệu Android giờ là {}; Android dùng dung lượng mới khi khởi động.
 17113=Trình điều khiển Vulkan của WSA đang là {} (VulkanDriver), do Cài đặt WSA hoặc một bản dựng WSA khác đặt, không phải WSA-Next. Với đồ họa Intel Arc, WSA sẽ đóng trước khi Android khởi động.

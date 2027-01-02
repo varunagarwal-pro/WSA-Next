@@ -39,12 +39,13 @@ Gdi<HFONT> MakeGdiFont(const Fonts& f, const wchar_t* family, float pixels) {
                                   OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, family));
 }
 
-std::optional<std::wstring> BrowseFile(HWND owner, const wchar_t* filter, const std::wstring& current) {
+// A file of the field's types, or a folder.
+std::optional<std::wstring> Browse(HWND owner, const DialogField& field, const std::wstring& current) {
     ComPtr<IFileOpenDialog> dialog;
     if (FAILED(CoCreateInstance(CLSID_FileOpenDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(dialog.GetAddressOf()))))
         return std::nullopt;
     std::vector<COMDLG_FILTERSPEC> specs;
-    for (const wchar_t* p = filter; p && *p;) {
+    for (const wchar_t* p = field.filter; p && *p;) {
         const wchar_t* name = p;
         p += wcslen(p) + 1;
         const wchar_t* pattern = p;
@@ -54,10 +55,13 @@ std::optional<std::wstring> BrowseFile(HWND owner, const wchar_t* filter, const 
     if (!specs.empty()) dialog->SetFileTypes(static_cast<UINT>(specs.size()), specs.data());
     DWORD options = 0;
     dialog->GetOptions(&options);
-    dialog->SetOptions(options | FOS_FILEMUSTEXIST | FOS_FORCEFILESYSTEM);
+    const bool folders = !field.folderTitle.empty();
+    dialog->SetOptions(options | (folders ? FOS_PICKFOLDERS | FOS_PATHMUSTEXIST : FOS_FILEMUSTEXIST) | FOS_FORCEFILESYSTEM);
+    if (folders) dialog->SetTitle(field.folderTitle.c_str());
     if (!current.empty() && current.find(L"://") == std::wstring::npos) {
         ComPtr<IShellItem> folder;
-        const std::wstring dir = current.substr(0, current.find_last_of(L"\\/"));
+        std::wstring dir = current.substr(0, current.find_last_of(L"\\/"));
+        if (dir.ends_with(L':')) dir += L'\\';
         if (SUCCEEDED(SHCreateItemFromParsingName(dir.c_str(), nullptr, IID_PPV_ARGS(folder.GetAddressOf()))))
             dialog->SetFolder(folder.Get());
     }
@@ -150,7 +154,7 @@ private:
             Access::NameControl(edit, field.label);  // the label above it is drawn
             m_edits.push_back(edit);
             HWND browse = nullptr;
-            if (field.filter) {
+            if (field.filter || !field.folderTitle.empty()) {
                 browse = CreateButton(m_hwnd, static_cast<int>(kBrowseBase + i), Text::Get(IDS_BROWSE).c_str());
                 m_looks[browse] = {ButtonKind::Icon, Icon::Folder, false};
             }
@@ -238,8 +242,9 @@ private:
             m_noteRect = {pad, y, width - pad, y + f.F(42)};
             y += f.F(42);
         }
-        m_errorRect = {pad, y, width - pad, y + f.F(20)};
-        y += f.F(24);
+        const float errorHeight = m_error.empty() ? f.F(20) : std::max(f.F(20), TextHeight(f, Font::Caption, m_error, inner));
+        m_errorRect = {pad, y, width - pad, y + errorHeight};
+        y += errorHeight + f.F(4);
         // Footer with the buttons, right-aligned, all the same width.
         const float footer = f.F(72);
         m_footer = {0, y, width, y + footer};
@@ -258,7 +263,7 @@ private:
         GetWindowRect(m_owner, &owner);
         const int w = rc.right - rc.left, h = rc.bottom - rc.top;
         SetWindowPos(m_hwnd, nullptr, owner.left + (owner.right - owner.left - w) / 2, owner.top + (owner.bottom - owner.top - h) / 3, w,
-                     h, SWP_NOZORDER | SWP_NOACTIVATE);
+                     h, SWP_NOZORDER | SWP_NOACTIVATE | (IsWindowVisible(m_hwnd) ? SWP_NOMOVE : 0u));  // it stays where it was put
     }
 
     void PaintSurface() {
@@ -288,7 +293,7 @@ private:
                 }
                 if (const auto* body = m_spec.body; body && !body->note.empty())
                     c.Paragraph(body->note, m_noteRect, Font::Body, body->caution ? Color::Caution : Color::Text2);
-                if (!m_error.empty()) c.Text(m_error, m_errorRect, Font::Caption, Color::Critical);
+                if (!m_error.empty()) c.Paragraph(m_error, m_errorRect, Font::Caption, Color::Critical);
                 c.Fill(m_footer, Color::Footer);
                 c.Line({m_footer.left, m_footer.top + 0.5f}, {m_footer.right, m_footer.top + 0.5f}, Color::FooterLine);
             },
@@ -308,7 +313,7 @@ private:
             });
     }
 
-    void Finish(int button) {
+    std::vector<std::wstring> Values() const {
         std::vector<std::wstring> values;
         for (HWND e : m_edits) {
             const int n = GetWindowTextLengthW(e);
@@ -320,12 +325,24 @@ private:
             const auto last = v.find_last_not_of(L" \t\"");
             values.push_back(first == std::wstring::npos ? std::wstring() : v.substr(first, last - first + 1));
         }
+        return values;
+    }
+
+    // The error line above the buttons; it takes the lines its text needs.
+    void ShowError(std::wstring text) {
+        if (text.empty() && m_error.empty()) return;
+        m_error = std::move(text);
+        Layout();
+        InvalidateRect(m_hwnd, nullptr, FALSE);
+        m_access.ChildrenChanged();
+        if (!m_error.empty()) m_access.Announce(m_error, Access::Speech::Important);
+    }
+
+    void Finish(int button) {
+        std::vector<std::wstring> values = Values();
         if (button == 1 && m_spec.validate) {
             if (auto error = m_spec.validate(values)) {
-                m_error = *error;
-                InvalidateRect(m_hwnd, nullptr, FALSE);
-                m_access.ChildrenChanged();
-                m_access.Announce(m_error, Access::Speech::Important);
+                ShowError(std::move(*error));
                 return;
             }
         }
@@ -427,9 +444,13 @@ private:
             }
             if (id >= kBrowseBase && id < kBrowseBase + 100) {
                 const std::size_t i = static_cast<std::size_t>(id - kBrowseBase);
-                wchar_t current[4096]{};
-                GetWindowTextW(m_edits[i], current, 4096);
-                if (auto path = BrowseFile(m_hwnd, m_spec.fields[i].filter, current)) SetWindowTextW(m_edits[i], path->c_str());
+                std::vector<std::wstring> values = Values();
+                auto path = Browse(m_hwnd, m_spec.fields[i], values[i]);
+                if (!path) return 0;
+                values[i] = std::move(*path);
+                if (m_spec.picked) m_spec.picked(i, values);
+                for (std::size_t n = 0; n < m_edits.size(); ++n) SetWindowTextW(m_edits[n], values[n].c_str());
+                ShowError({});
                 return 0;
             }
             if (id == IDOK) Finish(1);

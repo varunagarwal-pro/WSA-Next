@@ -378,6 +378,12 @@ BEGIN
     IDS_ELEVATION_DEBUG_TEXT         "Android then runs in its debug mode, which root needs, and restarts once for it. Some apps, banks above all, do not run on such an Android. Turning root off ends the debug mode, with a restart again."
     IDS_ARM32_HEADING                "32-bit ARM apps"
     IDS_ARM32_TEXT                   "Some older apps have 32-bit ARM code only. With this on, Android starts its 32-bit part as well, and such apps can be installed and run.\n\nThe processor has to run 32-bit code: a Snapdragon 8cx does, a Snapdragon X does not. Android needs more memory for it and restarts once. If two starts in a row do not finish, Android goes back to 64-bit apps only."
+    IDS_PLACE_HEADING                "Where to install"
+    IDS_PLACE_TEXT                   "Android takes {}. Its data, your apps, accounts and files, grows as you use it. Both can go to another drive. WSA-Next itself stays in Program Files."
+    IDS_PLACE_TEXT_KEPT              "Android takes {}. Your apps, accounts and files from before stay where they are and will be used again. WSA-Next itself stays in Program Files."
+    IDS_PLACE_ANDROID                "Android"
+    IDS_PLACE_DATA                   "Android's data: apps, accounts, files"
+    IDS_PLACE_USUAL                  "The usual place on {}"
     // Installation
     IDS_PHASE_CHECKING               "Checking Windows"
     IDS_PHASE_DOWNLOAD               "Downloading {}"

@@ -223,22 +223,31 @@ Result<RemovalOutcome> Uninstall(const fs::path& requested, Removal mode, const 
 
     // 2. The package. WSA is shut down first: its disks are about to go.
     const fs::path data = Install::PackageDataFolder();
+    // Android's data on another drive (core/DataMove.h) goes with the rest: removing the package or its
+    // data folder takes LocalCache's own folder, not where its link leads.
+    const auto removeMoved = [&] {
+        const auto place = DataMove::Current();
+        if (!place || !place->moved) return;
+        const std::uint64_t size = place->reachable ? DataMove::Size(*place) : 0;
+        if (auto r = DataMove::RemoveMoved(); !r) warn(r.error());
+        else if (place->reachable) log(Level::Success, Text::Format(IDS_LOG_PACKAGE_DATA, place->real.wstring(), FormatBytes(size)));
+    };
     if (ours) {
         phase(IDS_PHASE_UNREGISTER);
         // The VM's end is awaited (it holds the disks), then WsaClient's (it holds the DLLs).
         info(Text::Get(IDS_LOG_SHUTDOWN));
         (void)Install::Stop();
         Install::ReleaseFolder(folder);
-        // Android's data moved to another drive (core/DataMove.h) goes with the rest: removing the
-        // package takes LocalCache's own folder, not where its link leads.
-        if (everything) {
-            if (auto r = DataMove::RemoveMoved(); !r) warn(r.error());
-        }
+        if (everything) removeMoved();
         if (auto r = Install::Unregister(*package, !everything); !r) return Fail(r.error());
         if (everything) {
             log(Level::Success, Text::Get(IDS_LOG_UNREGISTERED_ALL));
         } else {
-            log(Level::Success, Text::Format(IDS_LOG_UNREGISTERED_KEEP, data.wstring(), FormatBytes(Install::FolderSize(data))));
+            // On another drive since DataMove: that is the folder to name.
+            const auto place = DataMove::Current();
+            const bool moved = place && place->moved && place->reachable;
+            log(Level::Success, Text::Format(IDS_LOG_UNREGISTERED_KEEP, (moved ? place->real : data).wstring(),
+                                             FormatBytes(moved ? DataMove::Size(*place) : Install::FolderSize(data))));
         }
     }
 
@@ -279,7 +288,9 @@ Result<RemovalOutcome> Uninstall(const fs::path& requested, Removal mode, const 
     if (foreign) {
         log(Level::Warning, Text::Get(IDS_LOG_TRACES_KEPT));
     } else {
-        // This user's Android data is this user's own, also when another user's WSA stays.
+        // This user's Android data is this user's own, also when another user's WSA stays. Data kept by
+        // an earlier removal may still be on another drive.
+        if (!ours) removeMoved();
         if (!data.empty() && fs::exists(data, ec)) {
             const std::uint64_t size = Install::FolderSize(data);
             if (auto r = Install::DeleteWithRetry(data)) log(Level::Success, Text::Format(IDS_LOG_PACKAGE_DATA, data.wstring(), FormatBytes(size)));
