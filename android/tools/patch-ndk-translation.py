@@ -226,6 +226,14 @@
 #    translation cache end: translated code reaches the stubs of the translator's entry points,
 #    which are in the first block between 1 and 2 GB, with a 32-bit displacement.
 #
+# 17. A seccomp filter of ARM64 code is refused instead of ending the app (#338)
+#
+#    PrctlForGuest (0x4443a0) took the constant of every jump in a PR_SET_SECCOMP filter for an ARM64
+#    system call number, also AUDIT_ARCH_AARCH64 of the architecture check most filters begin with,
+#    and aborted the app. A null filter was a SIGSEGV. Filters of translated code cannot work, the
+#    kernel sees x86-64 calls, so it now answers ENOSYS in place of that loop (0x4443c7), as the
+#    kernel does in apps with frameworks/base 0004.
+#
 # Usage: patch-ndk-translation.py <libndk_translation.so>
 #   a translator with some of the patches (the original, or one from an older build) gets the ones
 #   it is missing, a fully patched one is left as it is, anything else is an error
@@ -254,7 +262,8 @@ BYTE_SWAPS = "159da94de7295f94"      # patches 1 to 12
 MISSING_INSNS = "df66e65d1b9c0b48"   # patches 1 to 13
 FAULT_SIGNALS = "9cdce286c9b97394"   # patches 1 to 14
 FAULT_RECOVERY = "732b73005f75d6ad"  # patches 1 to 15
-PATCHED = "7e8c5b6ee3df3f87"
+CODE_SPACE = "7e8c5b6ee3df3f87"      # patches 1 to 16 (WSA-Next 0.6.6 - 0.6.7.1)
+PATCHED = "fd023da0090ced7c"
 
 
 def expect(data, off, blob, what):
@@ -429,14 +438,18 @@ def patch_code_space(data):
     write(data, "16-code-space.S", {0x4500A7: "488d3d12f4c5ff"})
 
 
+def patch_guest_seccomp(data):
+    write(data, "17-guest-seccomp.S", {0x4443C7: "410fb7076685c0744731dbeb17"})
+
+
 STAGES = (ORIGINAL, LINKER_ONLY, LINKER_VA_LIST, LINKER_VA_JVM, LINKER_VA_JVM_FPSIMD, LINKER_VA_JVM_FPSIMD_MAPS,
           LINKER_VA_JVM_FPSIMD_MAPS_SP, LINKER_VA_JVM_FPSIMD_MAPS_SP_AUXV, NATIVE_BRIDGE, HOST_RESTORER, FOLDER_PATHS,
           THREAD_FILES, BYTE_SWAPS, MISSING_INSNS, FAULT_SIGNALS, FAULT_RECOVERY,
-          PATCHED)
+          CODE_SPACE, PATCHED)
 PATCHES = (patch_linker, patch_va_list_and_gencode, patch_null_env, patch_signal_fpsimd,
            patch_maps_linker, patch_guest_sp, patch_auxv, patch_native_bridge, patch_host_restorer,
            patch_folder_paths, patch_thread_files, patch_byte_swaps, patch_missing_insns,
-           patch_fault_signals, patch_fault_recovery, patch_code_space)
+           patch_fault_signals, patch_fault_recovery, patch_code_space, patch_guest_seccomp)
 
 
 def main(path):
@@ -463,7 +476,7 @@ def main(path):
           "files opened through their folder, CPU features and maps of a thread (#288), "
           "clean results of byte swaps, fixed-point fcvtz, frecpe, frecpx, dc zva and tpidrro_el0, "
           "SIGTRAP and full signal details, faults of SIMD loads and stores for the app's handler, "
-          "room for translated code below 3 GB (#323)")
+          "room for translated code below 3 GB (#323), refused seccomp filters (#338)")
 
 
 if __name__ == "__main__":
