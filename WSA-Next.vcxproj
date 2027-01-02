@@ -92,6 +92,7 @@
     <ClCompile Include="src\app\Console.cpp" />
     <ClCompile Include="src\app\SetupActions.cpp" />
     <ClCompile Include="src\install\Setup.cpp" />
+    <ClCompile Include="src\install\ShareTarget.cpp" />
     <ClCompile Include="src\install\Thumbnails.cpp" />
     <ClCompile Include="src\host\Registration.cpp" />
     <ClCompile Include="src\host\Identity.cpp" />
@@ -131,6 +132,7 @@
     <ClCompile Include="src\bluetooth\Hci.cpp" />
     <ClCompile Include="src\host\AdbRelay.cpp" />
     <ClCompile Include="src\host\Guest.cpp" />
+    <ClCompile Include="src\keymap\FullScreenButton.cpp" />
     <ClCompile Include="src\keymap\GameWindow.cpp" />
     <ClCompile Include="src\keymap\Mapper.cpp" />
     <ClCompile Include="src\keymap\Overlay.cpp" />
@@ -229,6 +231,7 @@
     <ClInclude Include="src\app\Console.h" />
     <ClInclude Include="src\app\SetupActions.h" />
     <ClInclude Include="src\install\Setup.h" />
+    <ClInclude Include="src\install\ShareTarget.h" />
     <ClInclude Include="src\install\Thumbnails.h" />
     <ClInclude Include="src\host\Registration.h" />
     <ClInclude Include="src\host\Identity.h" />
@@ -273,6 +276,7 @@
     <ClInclude Include="src\bluetooth\Hci.h" />
     <ClInclude Include="src\host\AdbRelay.h" />
     <ClInclude Include="src\host\Guest.h" />
+    <ClInclude Include="src\keymap\FullScreenButton.h" />
     <ClInclude Include="src\keymap\GameWindow.h" />
     <ClInclude Include="src\keymap\Mapper.h" />
     <ClInclude Include="src\keymap\Overlay.h" />

@@ -463,6 +463,8 @@
 19142=Text je příliš dlouhý: aplikace pro Android může dostat najednou 64 KB.
 19143=Nainstalovaný Android zatím text z Windows nepřijímá. Aktualizujte ho ve WSA-Next.
 19144={} nepřijímá text od jiných aplikací a tento odkaz neotevírá.
+19147=Aplikace pro Android přijímají z Windows soubory, obrázky, odkazy a text. Nic z toho nebylo sdíleno.
+19148=Celá obrazovka (F11)
 19145=Tato aplikace má jen 32bitový kód ARM. Zapněte Android > Výkon a grafika > 32bitové aplikace ARM a nainstalujte ji znovu.
 19200=Aplikace pro Android
 19201=Nainstalované vámi
@@ -580,9 +582,11 @@
 11117=Režim ladění (adb root)
 11118=Pamatovat kameru při návratu do hry
 11119=32bitové aplikace ARM
+11120=Tlačítko celé obrazovky na oknech Androidu
+11121=Aplikace pro Android v okně Sdílet systému Windows
 11076=Aplikace pro Android
 15049=Klávesnice a myš ve hrách
-15050=Otevřete hru a stiskněte Ctrl+Shift+K: nad hrou se otevře editor mapování kláves. Přidejte tlačítka, přejetí, joystick a kameru, přetáhněte je na ovládací prvky hry a každému přiřaďte klávesu. Směr přejetí nastavíte tažením za hrot jeho šipky. Kolečko myši mění vybraný prvek: délku klepnutí tlačítka nebo podržení po dobu stisku klávesy, dobu přejetí, velikost joysticku a rychlost kamery. Enter uloží, Esc zruší.\n\nDoladění u vybraného prvku nastaví jeho jemnější hodnoty. Pro kameru je tam i Omezení otáčení kamery: ve výchozím stavu vypnuté, pro hry, které se při rychlém pohybu myši otočí méně (v Evil Lands asi 2.6).\n\nKombinace: podržte Ctrl nebo Shift a stiskněte klávesu. Ctrl+Q tak může klepat na jedno tlačítko a Q na jiné.\n\nVíce lidí u jedné klávesnice: přidejte joystick pro každého hráče, nejvýše čtyři. První má W, A, S, D, další šipky, I, J, K, L a numerickou klávesnici se zapnutým Num Lock. Vyberte joystick a stiskněte čtyři klávesy, tím změníte ty jeho.\n\nVe hře:\nF12 zapíná a vypíná mapování kláves.\nKlávesa kamery (zobrazená v jejím rohu) zapíná a vypíná kameru: myš pak otáčí pohledem.\nPodržte Alt, když chcete kurzor při zapnuté kameře.\nLevé tlačítko myši klepne tam, kam ukazuje kurzor.\n\nHry MOBA: + MOBA nechá pravé tlačítko myši vést vašeho hrdinu ke kurzoru (podržené jde za kurzorem, kliknutí ho tam pošle) a ukáže postavu, kterou přetáhnete na svého hrdinu. + Schopnost patří na tlačítko schopnosti: její klávesa míří od hrdiny ke kurzoru a sešle ji po puštění. Joystick přidaný tlačítkem + MOBA nemá klávesy, takže písmena zůstanou volná pro předměty a kouzla; vyberte ho a stiskněte čtyři klávesy, abyste přidali nahoru, doleva, dolů a doprava. Zelený ovál kolem hrdiny je dosah schopnosti: pokud nesedí s kruhem, který hra kreslí, když schopnost držíte, přetáhněte zelenou tečku oválu na bok kruhu a bílou na jeho horní okraj. Pak schopnost dopadne pod kurzor.\n\nKaždá hra má vlastní mapování kláves ve složce s mapováním. Mapování od někoho jiného přidáte v této nabídce (Importovat mapování kláves).\n\nDvě další klávesy fungují nad každým oknem Androidu, s mapováním kláves i bez něj: Ctrl+Shift+S uloží snímek obrazovky aplikace ve vlastním rozlišení Androidu (do Obrázky\\Snímky obrazovky) a Ctrl+Shift+M ve Windows vypne a zapne zvuk WSA. V této nabídce změníte obě klávesy i složku.\n\nMyš pro hry, které zachytávají kurzor (tato nabídka, ve výchozím stavu vypnuto): Android dostane vlastní myš. Když hra požádá o kurzor, jako to dělají střílečky s ovládáním myší a vzdálené plochy, Windows drží kurzor v okně hry a myš jde do hry jako myš, ne jako dotyk. Podržením levého Altu kurzor na chvíli získáte zpět; Alt+Tab a klávesa Windows fungují jako vždy. Dokud je kamera mapy kláves zapnutá, myš otáčí kamerou; stiskněte klávesu kamery a hra dostane myš zpět.\n\nPamatovat kameru při návratu do hry (tato nabídka, ve výchozím stavu vypnuto): kamera se vypne, kdykoli se do popředí dostane jiné okno, abyste měli kurzor pro nabídky hry, a řádek nahoře ve hře uvádí klávesu, která ji znovu zapne. S touto volbou je kamera taková, jakou jste ji nechali. Znovu spuštěná hra začíná vždy s vypnutou kamerou.
+15050=Otevřete hru a stiskněte Ctrl+Shift+K: nad hrou se otevře editor mapování kláves. Přidejte tlačítka, přejetí, joystick a kameru, přetáhněte je na ovládací prvky hry a každému přiřaďte klávesu. Směr přejetí nastavíte tažením za hrot jeho šipky. Kolečko myši mění vybraný prvek: délku klepnutí tlačítka nebo podržení po dobu stisku klávesy, dobu přejetí, velikost joysticku a rychlost kamery. Enter uloží, Esc zruší.\n\nDoladění u vybraného prvku nastaví jeho jemnější hodnoty. Pro kameru je tam i Omezení otáčení kamery: ve výchozím stavu vypnuté, pro hry, které se při rychlém pohybu myši otočí méně (v Evil Lands asi 2.6).\n\nKombinace: podržte Ctrl nebo Shift a stiskněte klávesu. Ctrl+Q tak může klepat na jedno tlačítko a Q na jiné.\n\nKolečko myši: vyberte tlačítko nebo přejetí bez klávesy a otočte kolečkem; pokud už klávesu má, držte přitom Shift. Každý zub kolečka je pak jeden dotyk, například další zbraň. Ve hře s kamerou to funguje, když je kamera zapnutá.\n\nVíce lidí u jedné klávesnice: přidejte joystick pro každého hráče, nejvýše čtyři. První má W, A, S, D, další šipky, I, J, K, L a numerickou klávesnici se zapnutým Num Lock. Vyberte joystick a stiskněte čtyři klávesy, tím změníte ty jeho.\n\nVe hře:\nF12 zapíná a vypíná mapování kláves.\nKlávesa kamery (zobrazená v jejím rohu) zapíná a vypíná kameru: myš pak otáčí pohledem.\nPodržte Alt, když chcete kurzor při zapnuté kameře.\nLevé tlačítko myši klepne tam, kam ukazuje kurzor.\n\nHry MOBA: + MOBA nechá pravé tlačítko myši vést vašeho hrdinu ke kurzoru (podržené jde za kurzorem, kliknutí ho tam pošle) a ukáže postavu, kterou přetáhnete na svého hrdinu. + Schopnost patří na tlačítko schopnosti: její klávesa míří od hrdiny ke kurzoru a sešle ji po puštění. Joystick přidaný tlačítkem + MOBA nemá klávesy, takže písmena zůstanou volná pro předměty a kouzla; vyberte ho a stiskněte čtyři klávesy, abyste přidali nahoru, doleva, dolů a doprava. Zelený ovál kolem hrdiny je dosah schopnosti: pokud nesedí s kruhem, který hra kreslí, když schopnost držíte, přetáhněte zelenou tečku oválu na bok kruhu a bílou na jeho horní okraj. Pak schopnost dopadne pod kurzor.\n\nStřílečky: + Střelba patří na tlačítko střelby ve hře a přidá kameru, pokud tam není. Dokud držíte její klávesu, zpočátku levé tlačítko myši, otáčí kamerou tentýž prst, jako palec na telefonu. Hodí se do her, kde kamera stojí, když držíte běžné tlačítko.\n\nKaždá hra má vlastní mapování kláves ve složce s mapováním. Mapování od někoho jiného přidáte v této nabídce (Importovat mapování kláves).\n\nVíce mapování pro jednu hru: + Mapování zkopíruje to na obrazovce, nejvýše do čtyř, a tlačítko s číslem přejde na další. Ve hře je vybíráte pomocí Ctrl+Shift+1 až Ctrl+Shift+4 a WSA-Next si volbu pamatuje.\n\nDvě další klávesy fungují nad každým oknem Androidu, s mapováním kláves i bez něj: Ctrl+Shift+S uloží snímek obrazovky aplikace ve vlastním rozlišení Androidu (do Obrázky\\Snímky obrazovky) a Ctrl+Shift+M ve Windows vypne a zapne zvuk WSA. V této nabídce změníte obě klávesy i složku.\n\nMyš pro hry, které zachytávají kurzor (tato nabídka, ve výchozím stavu vypnuto): Android dostane vlastní myš. Když hra požádá o kurzor, jako to dělají střílečky s ovládáním myší a vzdálené plochy, Windows drží kurzor v okně hry a myš jde do hry jako myš, ne jako dotyk. Podržením levého Altu kurzor na chvíli získáte zpět; Alt+Tab a klávesa Windows fungují jako vždy. Dokud je kamera mapy kláves zapnutá, myš otáčí kamerou; stiskněte klávesu kamery a hra dostane myš zpět.\n\nPamatovat kameru při návratu do hry (tato nabídka, ve výchozím stavu vypnuto): kamera se vypne, kdykoli se do popředí dostane jiné okno, abyste měli kurzor pro nabídky hry, a řádek nahoře ve hře uvádí klávesu, která ji znovu zapne. S touto volbou je kamera taková, jakou jste ji nechali. Znovu spuštěná hra začíná vždy s vypnutou kamerou.
 15051=Importovat mapování kláves
 15052=Mapování kláves
 15053=Nahradit mapování kláves?
@@ -656,6 +660,17 @@
 19445=Přesuňte páčku na dotykovou páčku hry. Pro přiřazení tlačítka vyberte klepnutí a stiskněte tlačítko gamepadu.
 19446=Omezení otáčení kamery (obrazovky za sekundu)
 19447=Kamera vypnutá: zapnete ji klávesou {}
+19448=Střelba
+19449=Stiskněte jeho klávesu nebo klikněte tlačítkem myši. Dokud ji držíte, myš otáčí kamerou tímtéž prstem. Kolečkem změníte rychlost ({}).
+19450=Pro hry, kde kamera stojí, když držíte běžné tlačítko. Potřebuje kameru.
+19451=Stiskněte jeho klávesu, klikněte na něj tlačítkem myši, nebo mu otočením kolečka přiřaďte kolečko myši.
+19452=Každý zub kolečka je jeden dotyk. Otočením na druhou stranu změníte směr, nebo místo toho stiskněte klávesu.
+19453=Podržte Shift a otočte kolečkem, tím mu přiřadíte kolečko myši.
+19454=Mapování {}
+19455=Mapování
+19456=Odstranit mapování {}
+19457=Ve hře mapování přepíná {}. Po uložení platí to, které je na obrazovce.
+19458=Rychlost v porovnání s kamerou
 
 # Android's Files app
 11081=Soubory Androidu…
@@ -835,6 +850,7 @@
 15104=Android
 15105=Data Androidu: aplikace, účty, soubory
 15106=Obvyklé místo na disku {}
+15107=Ponechat obě
 17111=Zvětšování datového disku Androidu: WSA se na chvíli zastaví.
 17112=Datový disk Androidu má nyní {}; Android nové místo využije při spuštění.
 17113=Ovladač Vulkan ve WSA je nastaven na {} (VulkanDriver) z Nastavení WSA nebo jiného sestavení WSA, ne z WSA-Next. S grafikou Intel Arc se s ním WSA zavře dřív, než Android nastartuje.
@@ -858,6 +874,10 @@
 17131=32bitové aplikace ARM jsou vypnuté od příštího spuštění Androidu; dokud je toto okno otevřené, běžící Android se restartuje sám.
 17132=Tento procesor neumí 32bitový kód ARM, proto jsou 32bitové aplikace ARM opět vypnuté. 64bitové aplikace fungují jako dříve.
 17133=Android dvakrát po sobě nedokončil spuštění s 32bitovými aplikacemi ARM, proto jsou opět vypnuté. Chcete-li to zkusit znovu, zapněte je ještě jednou.
+17134=Okna Androidu mají vedle tlačítka pro minimalizaci tlačítko celé obrazovky. Totéž udělá klávesa F11.
+17135=Okna Androidu nemají tlačítko celé obrazovky. Klávesa F11 je na celou obrazovku přepne i nadále.
+17136=Okno Sdílet systému Windows teď nabízí „{}“: soubory, obrázky, odkazy a text jdou do aplikace, kterou vyberete.
+17137=Okno Sdílet systému Windows už aplikace pro Android nenabízí.
 18067=Zatím neexistuje datový disk Androidu: nejprve jednou spusťte Android.
 18068=Datový disk Androidu může mít nejvýše {}.
 18069=Datový disk Androidu už má {} a nejde zmenšit: zvolte větší velikost.

@@ -32,6 +32,7 @@
 #include "core/Release.h"
 #include "install/Package.h"
 #include "install/Privacy.h"
+#include "install/ShareTarget.h"
 #include "install/Traces.h"
 #include "bluetooth/Bridge.h"
 #include "bluetooth/Log.h"
@@ -93,6 +94,8 @@ constexpr wchar_t kScreenshotKeySetting[] = L"ScreenshotKey";
 constexpr wchar_t kMuteKeySetting[] = L"MuteKey";
 constexpr wchar_t kNativeMouseSetting[] = L"NativeMouse";
 constexpr wchar_t kKeepCameraSetting[] = L"KeepCamera";
+constexpr wchar_t kFullScreenButtonSetting[] = L"FullScreenButton";
+constexpr wchar_t kWindowsShareSetting[] = L"WindowsShare";
 constexpr wchar_t kScreenshotFolderSetting[] = L"ScreenshotFolder";
 constexpr wchar_t kAndroidDriveSetting[] = L"AndroidDrive";
 constexpr wchar_t kAndroidDriveUnc[] = L"unc";  // its value for the path without a letter
@@ -433,6 +436,8 @@ int RunBackground() {
     // own copy meanwhile; the bridge hands it the new one at the next connection.
     std::jthread refetch;
     bool refetched = false;
+    std::optional<bool> windowsShare;  // as the entry in Windows' Share window was last asked for
+    std::jthread shareTarget;
     for (;;) {
         if (!refetched && ElevationEnabled() && (MagiskEnabled() || KernelSuEnabled())) {
             refetched = true;
@@ -449,13 +454,20 @@ int RunBackground() {
         follow(nfc, NfcEnabled(), [reader](std::stop_token stop) { Nfc::RunBridge(stop, reader); });
         follow(lastWindow, StopWithLastWindowEnabled(), [](std::stop_token stop) { RunLastWindowWatch(stop); });
         follow(memoryReturn, ReturnMemoryEnabled(), [](std::stop_token stop) { RunMemoryReturn(stop); });
-        // The keymapper also for the screenshot and mute keys alone, and for Android's mouse; started
-        // anew when key maps are turned on or off, told when the keys or the mouse change.
+        // Android apps in Windows' Share window: only the installed program, which stays where it is.
+        if (const bool wanted = WindowsShareEnabled(); installedCopy && wanted != windowsShare) {
+            windowsShare = wanted;
+            shareTarget = std::jthread([wanted] {
+                if (auto r = Install::KeepShareTarget(wanted, Core::HostFolder()); !r) Bt::Log("windows share: {}", ToUtf8(r.error()));
+            });
+        }
+        // The keymapper also for the screenshot and mute keys alone, for Android's mouse and for the full
+        // screen button; started anew when key maps are turned on or off, told when the others change.
         if (const bool mapping = KeymapperEnabled(); mapping != keymapperMapping) {
             follow(keymapper, false, [](std::stop_token) {});
             keymapperMapping = mapping;
         }
-        follow(keymapper, keymapperMapping || !ScreenshotKey().empty() || !MuteKey().empty() || NativeMouseEnabled(),
+        follow(keymapper, keymapperMapping || !ScreenshotKey().empty() || !MuteKey().empty() || NativeMouseEnabled() || FullScreenButtonEnabled(),
                [mapping = keymapperMapping](std::stop_token stop) { Keymap::RunKeymapper(stop, mapping); });
         if (keymapper.joinable()) Keymap::NotifyKeysChanged(GetThreadId(keymapper.native_handle()));
         // Switching between drive letter and UNC must finish the old mapping first. While a program has
@@ -552,6 +564,7 @@ int RunBackground() {
         Text::UseSaved();
         if (keymapper.joinable() && Text::Current() != oldLanguage)
             Keymap::NotifyLanguageChanged(GetThreadId(keymapper.native_handle()));
+        if (Text::Current() != oldLanguage) windowsShare.reset();  // its name is in the user's language
     }
     Bt::Log("host: stopping");
     // All are asked first and waited for after that: a bridge whose connection attempt is under way
@@ -977,6 +990,28 @@ bool KeepCameraEnabled() { return Settings::ReadDword(kKeepCameraSetting, 0) != 
 void SetKeepCamera(bool enabled) {
     Settings::WriteDword(kKeepCameraSetting, enabled ? 1 : 0);
     if (Running()) Signal(kReloadEvent);
+}
+
+bool FullScreenButtonEnabled() { return Settings::ReadDword(kFullScreenButtonSetting, 1) != 0; }
+
+Result<> SetFullScreenButton(bool enabled) {
+    Settings::WriteDword(kFullScreenButtonSetting, enabled ? 1 : 0);
+    if (Running()) {
+        Signal(kReloadEvent);
+        return {};
+    }
+    return enabled ? Start() : Result<>{};
+}
+
+bool WindowsShareEnabled() { return Settings::ReadDword(kWindowsShareSetting, 1) != 0; }
+
+Result<> SetWindowsShare(bool enabled) {
+    Settings::WriteDword(kWindowsShareSetting, enabled ? 1 : 0);
+    if (Running()) {
+        Signal(kReloadEvent);
+        return {};
+    }
+    return Install::KeepShareTarget(enabled, Core::HostFolder());
 }
 
 namespace {

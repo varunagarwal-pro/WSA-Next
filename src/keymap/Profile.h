@@ -8,10 +8,18 @@
 //       { "type": "look", "x": 0.65, "y": 0.45, "sensitivity": 1.0 },
 //       { "type": "tap", "key": "Space", "x": 0.92, "y": 0.80 },
 //       { "type": "tap", "key": "F", "x": 0.20, "y": 0.80, "duration": 50 },
+//       { "type": "tap", "key": "WheelUp", "x": 0.60, "y": 0.90 },
+//       { "type": "fire", "key": "LButton", "x": 0.85, "y": 0.60, "sensitivity": 1.0 },
 //       { "type": "swipe", "key": "E", "x": 0.50, "y": 0.70, "toX": 0.50, "toY": 0.35, "duration": 120 } ] }
 //
 // A tap's, a swipe's or a skill's key can be a combination with Ctrl, Shift or both (#155):
 // "Ctrl+Q", "Shift+1", "Ctrl+Shift+E". While Ctrl is held, Q is Ctrl+Q's when there is one.
+//
+// A tap's or a swipe's key can be the mouse wheel, "WheelUp" and "WheelDown": one touch for each
+// notch (D#223). A fire control (D#134) holds the game's fire button while its key is down, and the
+// mouse then turns the camera with that finger, as a thumb does on a phone: many shooters turn no
+// camera for a second finger while the first rests on the button. It needs the camera ("look");
+// its sensitivity is a factor of the camera's.
 //
 // MOBA games (#148) add the hero, where the game keeps the player's character on screen, a mouse
 // button that walks the hero to the cursor, and skills aimed with the mouse. Their joystick has no
@@ -53,11 +61,19 @@ enum class ControlKind {
     Joystick,  // four keys move a finger around a centre (diagonals with two keys)
     Look,      // the mouse drags a finger (camera); the cursor is captured meanwhile
     Skill,     // a key holds a skill's button and drags it from the hero toward the cursor; the release casts
+    Fire,      // a key or mouse button holds the fire button, and the mouse drags that finger (camera)
     PadLeft,   // the gamepad's left analog stick drives a touch joystick
     PadRight,  // the gamepad's right analog stick drives a second touch joystick
 };
 
 inline constexpr bool AnalogStick(ControlKind kind) noexcept { return kind == ControlKind::PadLeft || kind == ControlKind::PadRight; }
+
+// The mouse wheel's two directions, as keys of their own (after the gamepad's buttons, keymap/Pad.h).
+// A notch is a press and its release at once.
+inline constexpr unsigned kWheelUp = 320, kWheelDown = 321;
+inline constexpr bool WheelKey(unsigned key) noexcept { return key == kWheelUp || key == kWheelDown; }
+constexpr double kDefaultFireSensitivity = 1.0;
+constexpr int kWheelTapMs = 30;  // how long a notch touches a button without a duration of its own
 
 // The look control's key until the player picks another: the key left of 1 on most keyboards.
 constexpr unsigned kCameraKey = 0xC0;  // VK_OEM_3
@@ -96,13 +112,17 @@ struct Control {
     double radius = kDefaultJoystickRadius;       // joystick; skill: how far its finger drags at most
     double sprintRadius = 0;                     // joystick keys with Left Shift held (0: disabled)
     double range = kDefaultSkillRange;            // skill: the cursor this far from the hero drags it all the way
-    double sensitivity = kDefaultLookSensitivity;  // look: finger speed relative to the mouse
+    double sensitivity = kDefaultLookSensitivity;  // look: finger speed relative to the mouse; fire: relative to the look's
     double lookLimit = 0;                         // look: at most this many game heights a second (0: no limit)
     int durationMs = 0;                           // tap: 0 = hold while key down, >0 = short press ms; swipe: gesture duration ms
 };
 
+// A game can have this many key maps (D#223), to change between while it runs.
+constexpr int kMaxMaps = 4;
+
 struct Profile {
     std::wstring package;
+    int number = 1;              // which of the game's key maps, from 1: its file (ProfileFolder)
     unsigned toggle = 0x7B;      // VK_F12: turns the key map on and off for the game
     unsigned freeCursor = 0xA4;  // VK_LMENU: held, frees the cursor while the mouse looks around
     bool hints = true;           // the controls are drawn over the game
@@ -117,20 +137,38 @@ struct Profile {
     bool Walks() const noexcept;  // a joystick walks the hero to the cursor
 };
 
-// A tap's, a swipe's or a skill's key: these take combinations with Ctrl and Shift.
+// A control with one key (a tap, a swipe, a skill, a fire button): these take combinations with Ctrl
+// and Shift.
 bool Keyed(const Control& control) noexcept;
 // A joystick that has keys (a MOBA one may walk with the mouse only).
 bool HasKeys(const Control& joystick) noexcept;
 
-// %LOCALAPPDATA%\WSA-Next\keymaps
+// %LOCALAPPDATA%\WSA-Next\keymaps: <package>.json, and <package>-2.json to -4.json for a game with
+// several key maps (a package name has no '-').
 std::filesystem::path ProfileFolder();
 
 Result<Profile> ParseProfile(std::string_view utf8);
 std::string WriteProfile(const Profile& profile);
 
-// The package's profile; an error when there is none or it cannot be read (the message says which).
-Result<Profile> LoadProfile(std::wstring_view package);
+// The package's key map `number`; an error when there is none or it cannot be read (the message says which).
+Result<Profile> LoadProfile(std::wstring_view package, int number = 1);
 Result<> SaveProfile(const Profile& profile);
+// The numbers of the key maps the package has files for, in order.
+std::vector<int> ProfileNumbers(std::wstring_view package);
+// The one that plays: the last one chosen in the game or saved in the editor, if it is still there.
+int ActiveProfile(std::wstring_view package);
+void SetActiveProfile(std::wstring_view package, int number);
+
+// A game's key maps together, as the editor has them.
+struct KeyMaps {
+    std::vector<Profile> maps;  // never empty: a game without one has an empty key map here
+    std::size_t shown = 0;      // the one that plays
+};
+// Reads all there are; what cannot be read is logged and left out.
+KeyMaps LoadProfiles(std::wstring_view package);
+// Writes those that changed, numbered from 1 in their order. A file left over (its key map was
+// deleted) becomes a .bak.
+Result<> SaveProfiles(KeyMaps& maps);
 
 // Key names as profiles write them ("W", "Space", "LButton", "F12", "LAlt"); 0 / empty when unknown.
 unsigned KeyFromName(std::wstring_view name);

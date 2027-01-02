@@ -463,6 +463,8 @@
 19142=De tekst is te lang: een Android-app kan 64 KB tegelijk krijgen.
 19143=De geïnstalleerde Android neemt nog geen tekst van Windows aan. Werk hem bij met WSA-Next.
 19144={} neemt geen tekst van andere apps aan en opent deze link niet.
+19147=Android-apps nemen van Windows bestanden, afbeeldingen, links en tekst aan. Niets daarvan is gedeeld.
+19148=Volledig scherm (F11)
 19145=Deze app heeft alleen 32-bits ARM-code. Zet Android > Prestaties en graphics > 32-bits ARM-apps aan en installeer de app opnieuw.
 19200=Android-apps
 19201=Door jou geïnstalleerd
@@ -580,9 +582,11 @@
 11117=Foutopsporingsmodus (adb root)
 11118=Camera onthouden als je terugkeert naar een game
 11119=32-bits ARM-apps
+11120=Knop voor volledig scherm op Android-vensters
+11121=Android-apps in het venster Delen van Windows
 11076=Android-app
 15049=Toetsenbord en muis in games
-15050=Open een game en druk op Ctrl+Shift+K: de editor van de toetstoewijzing opent boven de game. Voeg knoppen, veegbewegingen, een joystick en een camera toe, sleep ze op de bediening van de game en druk voor elk een toets. Sleep de pijlpunt van een veegbeweging om die te richten. Het muiswiel wijzigt het geselecteerde element: de tikduur van een knop of vasthouden zolang de toets is ingedrukt, de duur van een veegbeweging, de grootte van de joystick en de snelheid van de camera. Enter slaat op, Esc annuleert.\n\nAfstellen, met een element geselecteerd, stelt de fijnere waarden in. Voor de camera staat daar ook Draaigrens van de camera: standaard uit, voor games die minder draaien als de muis snel beweegt (in Evil Lands ongeveer 2.6).\n\nCombinaties: houd Ctrl of Shift ingedrukt terwijl je een toets indrukt; zo tikt Ctrl+Q op de ene knop en Q op een andere.\n\nMeerdere mensen aan één toetsenbord: voeg voor elke speler een joystick toe, hoogstens vier. De eerste heeft W, A, S, D, de volgende de pijltoetsen, I, J, K, L en het numerieke toetsenblok met Num Lock aan. Selecteer er een en druk op vier toetsen om de toetsen te wijzigen.\n\nIn de game:\nF12 zet de toetstoewijzing aan en uit.\nDe toets van de camera (in de hoek ervan) zet de camera aan en uit: dan draait de muis het beeld.\nHoud Alt ingedrukt voor de cursor terwijl de camera aan staat.\nDe linkermuisknop tikt waar de cursor wijst.\n\nMOBA-games: + MOBA laat de rechtermuisknop je held naar de cursor lopen (ingedrukt volgt hij de cursor, een klik stuurt hem erheen) en toont een figuur die je op je held sleept. + Vaardigheid komt op de knop van een vaardigheid: de toets mikt van de held naar de cursor en gebruikt hem bij loslaten. De joystick die + MOBA toevoegt heeft geen toetsen, zodat je letters vrij blijven voor items en spreuken; kies hem en druk vier toetsen om omhoog, links, omlaag en rechts toe te voegen. Het groene ovaal rond de held is het bereik van een vaardigheid: past het niet op de cirkel die het spel tekent terwijl je de vaardigheid vasthoudt, sleep dan de groene stip van het ovaal naar de zijkant van de cirkel en de witte naar de bovenkant. Dan landt de vaardigheid onder de cursor.\n\nElke game heeft een eigen toetstoewijzing in de map met toetstoewijzingen. Een toewijzing van iemand anders komt binnen via dit menu (Een toetstoewijzing importeren).\n\nNog twee toetsen werken boven elk Android-venster, met of zonder toetstoewijzing: Ctrl+Shift+S slaat een schermafbeelding van de app op in de eigen resolutie van Android (in Afbeeldingen\\Schermafbeeldingen), en Ctrl+Shift+M zet het geluid van WSA in Windows uit en aan. In dit menu verander je beide toetsen en de map.\n\nMuis voor games die de cursor vangen (dit menu, standaard uit): Android krijgt een eigen muis. Als een game om de cursor vraagt, zoals shooters met muisbesturing en externe bureaubladen doen, houdt Windows de cursor in het venster van de game en gaat de muis als muis naar de game, niet als aanraking. Houd linker-Alt ingedrukt om de cursor even terug te krijgen; Alt+Tab en de Windows-toets werken zoals altijd. Zolang de camera van een toetsindeling aan staat, draait de muis de camera; druk op de cameratoets en het spel krijgt de muis terug.\n\nCamera onthouden als je terugkeert naar een game (dit menu, standaard uit): de camera gaat uit zodra een ander venster naar voren komt, zodat je de cursor hebt voor de menu’s van de game, en een regel boven in de game noemt de toets die hem weer aanzet. Met deze optie is de camera zoals je hem achterliet. Een game die je opnieuw start, begint altijd met de camera uit.
+15050=Open een game en druk op Ctrl+Shift+K: de editor van de toetstoewijzing opent boven de game. Voeg knoppen, veegbewegingen, een joystick en een camera toe, sleep ze op de bediening van de game en druk voor elk een toets. Sleep de pijlpunt van een veegbeweging om die te richten. Het muiswiel wijzigt het geselecteerde element: de tikduur van een knop of vasthouden zolang de toets is ingedrukt, de duur van een veegbeweging, de grootte van de joystick en de snelheid van de camera. Enter slaat op, Esc annuleert.\n\nAfstellen, met een element geselecteerd, stelt de fijnere waarden in. Voor de camera staat daar ook Draaigrens van de camera: standaard uit, voor games die minder draaien als de muis snel beweegt (in Evil Lands ongeveer 2.6).\n\nCombinaties: houd Ctrl of Shift ingedrukt terwijl je een toets indrukt; zo tikt Ctrl+Q op de ene knop en Q op een andere.\n\nMuiswiel: kies een knop of een veegbeweging zonder toets en scrol, of houd Shift ingedrukt bij het scrollen als er al een toets is. Elke klik van het wiel is dan één aanraking, bijvoorbeeld het volgende wapen. In een game met camera werkt dit zolang de camera aan is.\n\nMeerdere mensen aan één toetsenbord: voeg voor elke speler een joystick toe, hoogstens vier. De eerste heeft W, A, S, D, de volgende de pijltoetsen, I, J, K, L en het numerieke toetsenblok met Num Lock aan. Selecteer er een en druk op vier toetsen om de toetsen te wijzigen.\n\nIn de game:\nF12 zet de toetstoewijzing aan en uit.\nDe toets van de camera (in de hoek ervan) zet de camera aan en uit: dan draait de muis het beeld.\nHoud Alt ingedrukt voor de cursor terwijl de camera aan staat.\nDe linkermuisknop tikt waar de cursor wijst.\n\nMOBA-games: + MOBA laat de rechtermuisknop je held naar de cursor lopen (ingedrukt volgt hij de cursor, een klik stuurt hem erheen) en toont een figuur die je op je held sleept. + Vaardigheid komt op de knop van een vaardigheid: de toets mikt van de held naar de cursor en gebruikt hem bij loslaten. De joystick die + MOBA toevoegt heeft geen toetsen, zodat je letters vrij blijven voor items en spreuken; kies hem en druk vier toetsen om omhoog, links, omlaag en rechts toe te voegen. Het groene ovaal rond de held is het bereik van een vaardigheid: past het niet op de cirkel die het spel tekent terwijl je de vaardigheid vasthoudt, sleep dan de groene stip van het ovaal naar de zijkant van de cirkel en de witte naar de bovenkant. Dan landt de vaardigheid onder de cursor.\n\nShooters: + Vuur komt op de vuurknop van de game en voegt de camera toe als die er niet is. Zolang de toets ervan is ingedrukt, eerst de linkermuisknop, draait dezelfde vinger de camera, zoals een duim op een telefoon. Handig in games waarvan de camera stilstaat terwijl een gewone knop wordt ingedrukt.\n\nElke game heeft een eigen toetstoewijzing in de map met toetstoewijzingen. Een toewijzing van iemand anders komt binnen via dit menu (Een toetstoewijzing importeren).\n\nMeerdere toetstoewijzingen voor één game: + Toetstoewijzing kopieert die op het scherm, tot vier, en de knop met het nummer gaat naar de volgende. In de game kies je er een met Ctrl+Shift+1 tot Ctrl+Shift+4, en WSA-Next onthoudt je keuze.\n\nNog twee toetsen werken boven elk Android-venster, met of zonder toetstoewijzing: Ctrl+Shift+S slaat een schermafbeelding van de app op in de eigen resolutie van Android (in Afbeeldingen\\Schermafbeeldingen), en Ctrl+Shift+M zet het geluid van WSA in Windows uit en aan. In dit menu verander je beide toetsen en de map.\n\nMuis voor games die de cursor vangen (dit menu, standaard uit): Android krijgt een eigen muis. Als een game om de cursor vraagt, zoals shooters met muisbesturing en externe bureaubladen doen, houdt Windows de cursor in het venster van de game en gaat de muis als muis naar de game, niet als aanraking. Houd linker-Alt ingedrukt om de cursor even terug te krijgen; Alt+Tab en de Windows-toets werken zoals altijd. Zolang de camera van een toetsindeling aan staat, draait de muis de camera; druk op de cameratoets en het spel krijgt de muis terug.\n\nCamera onthouden als je terugkeert naar een game (dit menu, standaard uit): de camera gaat uit zodra een ander venster naar voren komt, zodat je de cursor hebt voor de menu’s van de game, en een regel boven in de game noemt de toets die hem weer aanzet. Met deze optie is de camera zoals je hem achterliet. Een game die je opnieuw start, begint altijd met de camera uit.
 15051=Een toetstoewijzing importeren
 15052=Toetstoewijzingen
 15053=Toetstoewijzing vervangen?
@@ -656,6 +660,17 @@
 19445=Plaats de stick op de aanraakstick in het spel. Kies een tik en druk op een knop van de gamepad om die toe te wijzen.
 19446=Draaigrens van de camera (schermen per seconde)
 19447=Camera uit: druk op {} om hem aan te zetten
+19448=Vuur
+19449=Druk op de toets of klik met een muisknop. Zolang je die ingedrukt houdt, draait de muis de camera met dezelfde vinger. Scrol om de snelheid te wijzigen ({}).
+19450=Voor games waarvan de camera stilstaat terwijl een gewone knop wordt ingedrukt. Hiervoor is de Camera nodig.
+19451=Druk op de toets, klik erop met een muisknop of scrol om het muiswiel toe te wijzen.
+19452=Elke klik van het wiel is één aanraking. Scrol de andere kant op om de richting te wijzigen, of druk in plaats daarvan op een toets.
+19453=Houd Shift ingedrukt en scrol om het muiswiel toe te wijzen.
+19454=Toetstoewijzing {}
+19455=Toetstoewijzing
+19456=Toetstoewijzing {} verwijderen
+19457=In de game wisselt {} van toetstoewijzing. Na het opslaan geldt die op het scherm.
+19458=Snelheid vergeleken met de camera
 
 # Android's Files app
 11081=Android-bestanden…
@@ -835,6 +850,7 @@
 15104=Android
 15105=Android-gegevens: apps, accounts, bestanden
 15106=De gebruikelijke plaats op {}
+15107=Beide behouden
 17111=Android-gegevensschijf vergroten: WSA stopt even.
 17112=De Android-gegevensschijf is nu {}; Android neemt de nieuwe ruimte in gebruik bij het starten.
 17113=Het Vulkan-stuurprogramma van WSA staat op {} (VulkanDriver), ingesteld door de WSA-instellingen of een andere WSA-build, niet door WSA-Next. Met Intel Arc-graphics sluit WSA daarmee af voordat Android start.
@@ -858,6 +874,10 @@
 17131=32-bits ARM-apps staan uit vanaf de volgende start van Android; zolang dit venster open is, start een actief Android vanzelf opnieuw op.
 17132=Deze processor voert geen 32-bits ARM-code uit, dus 32-bits ARM-apps staan weer uit. 64-bits apps werken zoals voorheen.
 17133=Android heeft twee starts achter elkaar met 32-bits ARM-apps niet voltooid, dus ze staan weer uit. Zet ze nog een keer aan om het opnieuw te proberen.
+17134=Android-vensters hebben naast de knop Minimaliseren een knop voor volledig scherm. F11 doet hetzelfde.
+17135=Android-vensters hebben geen knop voor volledig scherm. F11 werkt nog steeds.
+17136=Het venster Delen van Windows biedt nu "{}" aan: bestanden, afbeeldingen, links en tekst gaan naar een app die u kiest.
+17137=Het venster Delen van Windows biedt geen Android-apps meer aan.
 18067=Er is nog geen Android-gegevensschijf: start Android eerst één keer.
 18068=De Android-gegevensschijf kan hoogstens {} zijn.
 18069=De Android-gegevensschijf is al {} en kan niet kleiner worden: kies een grotere grootte.

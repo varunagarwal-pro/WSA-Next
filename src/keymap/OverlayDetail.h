@@ -31,7 +31,11 @@ constexpr D2D1_COLOR_F kButtonOff = Ui::Rgb(0x2C2C2C, 0.55f);
 constexpr D2D1_COLOR_F kSave = Ui::Rgb(0x1F8F55);
 
 enum class Mode { Hidden, Play, Edit };
-enum class Action { AddTap, AddSwipe, AddJoystick, AddLook, AddMoba, AddSkill, AddPad, Tune, Hints, Delete, Cancel, Save };
+enum class Action { AddTap, AddSwipe, AddJoystick, AddLook, AddFire, AddMoba, AddSkill, AddPad, Tune, Hints, Delete,
+                    NextMap, AddMap, DeleteMap, Cancel, Save };
+
+constexpr UINT_PTR kNoticeTimer = 1;
+constexpr UINT kNoticeMs = 2000;
 
 constexpr double kMinEditorRadius = 0.03;
 constexpr double kMinEditorSensitivity = 0.1, kMaxEditorSensitivity = 20.0;
@@ -117,7 +121,7 @@ struct ToolButton {
 };
 
 inline bool MouseKey(unsigned key) noexcept {
-    return key == VK_LBUTTON || key == VK_RBUTTON || key == VK_MBUTTON || key == VK_XBUTTON1 || key == VK_XBUTTON2;
+    return key == VK_LBUTTON || key == VK_RBUTTON || key == VK_MBUTTON || key == VK_XBUTTON1 || key == VK_XBUTTON2 || WheelKey(key);
 }
 
 }  // namespace WN::Keymap::OverlayDetail
@@ -134,7 +138,7 @@ struct Overlay::Impl {
     using TuningPanel = OverlayDetail::TuningPanel;
     using ToolButton = OverlayDetail::ToolButton;
 
-    std::function<void(std::optional<Profile>)> done;
+    std::function<void(std::optional<KeyMaps>)> done;
     HWND hwnd = nullptr;
     ComPtr<ID2D1Factory> d2d;
     ComPtr<ID2D1DCRenderTarget> target;
@@ -153,8 +157,10 @@ struct Overlay::Impl {
     Profile play;
     bool enabled = true, looking = false;
     POINT hold{};
+    std::wstring notice;  // shown until its timer ends
     // The editor.
-    std::optional<Profile> edit;
+    std::optional<Profile> edit;  // the draft of the key map on the screen, maps.shown
+    KeyMaps maps;                 // all of the game's; the one on the screen is written back by StoreMap
     int selected = -1;
     int assign = -1;  // the joystick key asked for: 0 up, 1 left, 2 down, 3 right; -1 none
     int dragging = -1;
@@ -192,7 +198,7 @@ struct Overlay::Impl {
     };
 
     // Overlay.cpp
-    explicit Impl(std::function<void(std::optional<Profile>)> onDone);
+    explicit Impl(std::function<void(std::optional<KeyMaps>)> onDone);
     ~Impl();
     bool Window();
 
@@ -218,6 +224,7 @@ struct Overlay::Impl {
     void DrawEditor(Canvas& c);
     void DrawPlay(Canvas& c);
     void DrawCameraOff(Canvas& c);
+    void DrawLine(Canvas& c, const std::wstring& text);
     bool Surface(int width, int height);
     void SetTransparent(bool on);
     void Render();
@@ -234,6 +241,8 @@ struct Overlay::Impl {
     Hit HitControl(D2D1_POINT_2F p);
     Point FreeSpot(Point from) const;
     Control NextJoystick() const;
+    void ShowMap(std::size_t index);
+    void StoreMap();
     void Do(Action action);
     void Bind(unsigned key, unsigned mods = 0);
     void Finish(bool save);

@@ -385,6 +385,8 @@ int Status(Console& con, const Args& args) {
     con.Line(std::format(L"Stop with last window     {}", Host::StopWithLastWindowEnabled() ? L"on" : L"off"));
     con.Line(std::format(L"Mouse for games           {}", Host::NativeMouseEnabled() ? L"on (Android's own mouse while a game captures the cursor)" : L"off"));
     con.Line(std::format(L"Camera in key maps        {}", Host::KeepCameraEnabled() ? L"as you left it when you return to a game" : L"off when you return to a game"));
+    con.Line(std::format(L"Full screen button        {}", Host::FullScreenButtonEnabled() ? L"on" : L"off"));
+    con.Line(std::format(L"Windows' Share window     {}", Host::WindowsShareEnabled() ? L"offers Android apps" : L"without Android apps"));
     con.Line(std::format(L"Memory back to Windows    {}", Host::ReturnMemoryEnabled() ? L"on (when no Android window is left on the screen, or Windows is short of memory)" : L"off"));
     {
         const std::wstring shot = Host::ScreenshotKey(), mute = Host::MuteKey();
@@ -1267,6 +1269,11 @@ std::vector<HelpRow> HelpRows() {
                 L"capture, like shooters and remote desktops), Windows holds the cursor in the game's window and the "
                 L"mouse's movement, buttons and wheel go to the game as a mouse instead of as touches; hold Left Alt "
                 L"to get the cursor back for a moment"),
+        command(L"fullscreen-button [on|off]",
+                L"a full screen button on the title bar of Android windows, beside the minimize button (on by default); F11 does the same"),
+        command(L"windows-share [on|off]",
+                L"\"Android app\" in Windows' own Share window (on by default): files, pictures, links and text shared there go to an "
+                L"Android app you choose, as with share"),
         command(L"keep-camera [on|off]",
                 L"when you return to a game, its key map's camera is as you left it (off by default: the camera is off "
                 L"after every return, so you have the cursor for the game's menus); a game you start again always "
@@ -1674,6 +1681,29 @@ int Run(int argc, wchar_t** argv) {
         }
         Host::SetKeepCamera(value == L"on");
         con.Status(Level::Success, Text::Get(value == L"on" ? IDS_LOG_KEEP_CAMERA_ON : IDS_LOG_KEEP_CAMERA_OFF));
+        return kOk;
+    }
+    if (args.command == L"fullscreen-button" || args.command == L"windows-share") {
+        // keymap/FullScreenButton.h, install/ShareTarget.h
+        const bool share = args.command == L"windows-share";
+        if (args.positional.empty()) {
+            con.Line(std::format(L"{}  {}", share ? L"Android apps in Windows' Share window" : L"Full screen button",
+                                 (share ? Host::WindowsShareEnabled() : Host::FullScreenButtonEnabled()) ? L"on" : L"off"));
+            return kOk;
+        }
+        const std::wstring value = Lower(args.positional[0]);
+        if (value != L"on" && value != L"off") {
+            con.Err(std::format(L"{}: on or off\n", args.command));
+            return kUsage;
+        }
+        const bool on = value == L"on";
+        if (auto r = share ? Host::SetWindowsShare(on) : Host::SetFullScreenButton(on); !r) {
+            con.Status(Level::Error, r.error());
+            return kFailed;
+        }
+        if (!share) con.Status(Level::Success, Text::Get(on ? IDS_LOG_FULLSCREEN_BUTTON_ON : IDS_LOG_FULLSCREEN_BUTTON_OFF));
+        else if (on) con.Status(Level::Success, Text::Format(IDS_LOG_WINDOWS_SHARE_ON, Text::Get(IDS_SENDTO_ANDROID_APP)));
+        else con.Status(Level::Success, Text::Get(IDS_LOG_WINDOWS_SHARE_OFF));
         return kOk;
     }
     if (args.command == L"return-memory") {

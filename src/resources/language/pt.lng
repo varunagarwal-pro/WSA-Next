@@ -463,6 +463,8 @@
 19142=O texto é longo demais: um app Android pode receber 64 KB de uma vez.
 19143=O Android instalado ainda não aceita texto do Windows. Atualize-o com o WSA-Next.
 19144={} não aceita texto de outros apps e não abre este link.
+19147=Os apps Android aceitam do Windows arquivos, imagens, links e texto. Nada disso foi compartilhado.
+19148=Tela cheia (F11)
 19145=Este app tem apenas código ARM de 32 bits. Ative Android > Desempenho e gráficos > Apps ARM de 32 bits e instale-o novamente.
 19200=Apps Android
 19201=Instalados por você
@@ -580,9 +582,11 @@
 11117=Modo de depuração (adb root)
 11118=Lembrar a câmera ao voltar para um jogo
 11119=Apps ARM de 32 bits
+11120=Botão de tela cheia nas janelas do Android
+11121=Apps Android na janela Compartilhar do Windows
 11076=Aplicativo Android
 15049=Teclado e mouse em jogos
-15050=Abra um jogo e pressione Ctrl+Shift+K: o editor do mapeamento de teclas abre sobre ele. Adicione botões, deslizes, um joystick e uma câmera, arraste-os sobre os controles do jogo e pressione uma tecla para cada um. Arraste a ponta da seta de um deslize para apontá-lo. A roda do mouse muda o controle selecionado: a duração do toque de um botão ou manter enquanto a tecla estiver pressionada, a duração de um deslize, o tamanho do joystick e a velocidade da câmera. Enter salva, Esc cancela.\n\nAjuste fino, com um controle selecionado, define seus valores mais precisos. Para a câmera há também Limite de giro da câmera: desligado por padrão, para jogos que giram menos quando o mouse se move rápido (cerca de 2.6 em Evil Lands).\n\nCombinações: segure Ctrl ou Shift ao pressionar uma tecla; assim Ctrl+Q pode tocar um botão e Q outro.\n\nVárias pessoas em um só teclado: adicione um joystick para cada jogador, até quatro. O primeiro tem W, A, S, D; os seguintes, as setas, I, J, K, L e o teclado numérico com Num Lock ativado. Selecione um e pressione quatro teclas para trocar as dele.\n\nNo jogo:\nF12 liga e desliga o mapeamento de teclas.\nA tecla da câmera (no canto dela) liga e desliga a câmera: então o mouse gira a visão.\nSegure Alt para ter o cursor com a câmera ligada.\nO botão esquerdo do mouse toca onde o cursor aponta.\n\nJogos MOBA: + MOBA faz o botão direito do mouse levar seu herói até o cursor (segurado, segue o cursor, um clique o envia para lá) e mostra uma figura para arrastar até seu herói. + Habilidade vai no botão de uma habilidade: a tecla mira do herói até o cursor e lança ao soltar. O joystick adicionado por + MOBA não tem teclas, então as letras ficam livres para itens e feitiços; selecione-o e pressione quatro teclas para adicionar cima, esquerda, baixo e direita. O oval verde ao redor do herói é o alcance de uma habilidade: se ele não coincidir com o círculo que o jogo desenha enquanto você segura a habilidade, arraste o ponto verde do oval até a lateral do círculo e o branco até o topo. Assim a habilidade cai sob o cursor.\n\nCada jogo tem seu próprio mapeamento de teclas na pasta de mapeamentos. Um mapeamento de outra pessoa entra por este menu (Importar um mapeamento de teclas).\n\nMais duas teclas funcionam sobre qualquer janela do Android, com ou sem mapeamento de teclas: Ctrl+Shift+S salva uma captura de tela do app na resolução do próprio Android (em Imagens\\Capturas de tela) e Ctrl+Shift+M desliga e liga o som do WSA no Windows. Neste menu você muda as duas teclas e a pasta.\n\nMouse para jogos que capturam o cursor (este menu, desligado por padrão): o Android ganha um mouse próprio. Quando um jogo pede o cursor, como fazem os jogos de tiro com controle por mouse e as áreas de trabalho remotas, o Windows prende o cursor na janela do jogo e o mouse vai para o jogo como mouse, não como toques. Segure o Alt esquerdo para recuperar o cursor por um momento; Alt+Tab e a tecla Windows funcionam como sempre. Enquanto a câmera de um mapa de teclas está ligada, o mouse gira a câmera; pressione a tecla da câmera e o jogo recebe o mouse de volta.\n\nLembrar a câmera ao voltar para um jogo (este menu, desligado por padrão): a câmera desliga quando outra janela vem para a frente, para que você tenha o cursor nos menus do jogo, e uma linha no alto do jogo mostra a tecla que a liga de novo. Com esta opção, a câmera está como você a deixou. Um jogo iniciado de novo sempre começa com a câmera desligada.
+15050=Abra um jogo e pressione Ctrl+Shift+K: o editor do mapeamento de teclas abre sobre ele. Adicione botões, deslizes, um joystick e uma câmera, arraste-os sobre os controles do jogo e pressione uma tecla para cada um. Arraste a ponta da seta de um deslize para apontá-lo. A roda do mouse muda o controle selecionado: a duração do toque de um botão ou manter enquanto a tecla estiver pressionada, a duração de um deslize, o tamanho do joystick e a velocidade da câmera. Enter salva, Esc cancela.\n\nAjuste fino, com um controle selecionado, define seus valores mais precisos. Para a câmera há também Limite de giro da câmera: desligado por padrão, para jogos que giram menos quando o mouse se move rápido (cerca de 2.6 em Evil Lands).\n\nCombinações: segure Ctrl ou Shift ao pressionar uma tecla; assim Ctrl+Q pode tocar um botão e Q outro.\n\nRoda do mouse: escolha um botão ou um deslize sem tecla e role, ou segure Shift ao rolar se ele já tiver uma. Cada passo da roda é então um toque, por exemplo a próxima arma. Em um jogo com câmera, isso funciona enquanto a câmera está ligada.\n\nVárias pessoas em um só teclado: adicione um joystick para cada jogador, até quatro. O primeiro tem W, A, S, D; os seguintes, as setas, I, J, K, L e o teclado numérico com Num Lock ativado. Selecione um e pressione quatro teclas para trocar as dele.\n\nNo jogo:\nF12 liga e desliga o mapeamento de teclas.\nA tecla da câmera (no canto dela) liga e desliga a câmera: então o mouse gira a visão.\nSegure Alt para ter o cursor com a câmera ligada.\nO botão esquerdo do mouse toca onde o cursor aponta.\n\nJogos MOBA: + MOBA faz o botão direito do mouse levar seu herói até o cursor (segurado, segue o cursor, um clique o envia para lá) e mostra uma figura para arrastar até seu herói. + Habilidade vai no botão de uma habilidade: a tecla mira do herói até o cursor e lança ao soltar. O joystick adicionado por + MOBA não tem teclas, então as letras ficam livres para itens e feitiços; selecione-o e pressione quatro teclas para adicionar cima, esquerda, baixo e direita. O oval verde ao redor do herói é o alcance de uma habilidade: se ele não coincidir com o círculo que o jogo desenha enquanto você segura a habilidade, arraste o ponto verde do oval até a lateral do círculo e o branco até o topo. Assim a habilidade cai sob o cursor.\n\nJogos de tiro: + Tiro vai sobre o botão de tiro do jogo e adiciona a câmera se não houver uma. Enquanto a tecla dele está pressionada, no início o botão esquerdo do mouse, o mesmo dedo gira a câmera, como o polegar no celular. Use em jogos em que a câmera fica parada enquanto um botão comum é mantido.\n\nCada jogo tem seu próprio mapeamento de teclas na pasta de mapeamentos. Um mapeamento de outra pessoa entra por este menu (Importar um mapeamento de teclas).\n\nVários mapeamentos para um jogo: + Mapeamento faz uma cópia do que está na tela, até quatro, e o botão com o número passa para o próximo. No jogo, Ctrl+Shift+1 a Ctrl+Shift+4 escolhem um, e o WSA-Next se lembra dele.\n\nMais duas teclas funcionam sobre qualquer janela do Android, com ou sem mapeamento de teclas: Ctrl+Shift+S salva uma captura de tela do app na resolução do próprio Android (em Imagens\\Capturas de tela) e Ctrl+Shift+M desliga e liga o som do WSA no Windows. Neste menu você muda as duas teclas e a pasta.\n\nMouse para jogos que capturam o cursor (este menu, desligado por padrão): o Android ganha um mouse próprio. Quando um jogo pede o cursor, como fazem os jogos de tiro com controle por mouse e as áreas de trabalho remotas, o Windows prende o cursor na janela do jogo e o mouse vai para o jogo como mouse, não como toques. Segure o Alt esquerdo para recuperar o cursor por um momento; Alt+Tab e a tecla Windows funcionam como sempre. Enquanto a câmera de um mapa de teclas está ligada, o mouse gira a câmera; pressione a tecla da câmera e o jogo recebe o mouse de volta.\n\nLembrar a câmera ao voltar para um jogo (este menu, desligado por padrão): a câmera desliga quando outra janela vem para a frente, para que você tenha o cursor nos menus do jogo, e uma linha no alto do jogo mostra a tecla que a liga de novo. Com esta opção, a câmera está como você a deixou. Um jogo iniciado de novo sempre começa com a câmera desligada.
 15051=Importar um mapeamento de teclas
 15052=Mapeamentos de teclas
 15053=Substituir o mapeamento de teclas?
@@ -656,6 +660,17 @@
 19445=Coloque o analógico sobre o controle de toque do jogo. Para associar um botão, selecione um toque e pressione o botão do controle.
 19446=Limite de giro da câmera (telas por segundo)
 19447=Câmera desligada: pressione {} para ligá-la
+19448=Tiro
+19449=Pressione a tecla dele ou clique com um botão do mouse. Enquanto estiver pressionada, o mouse gira a câmera com esse mesmo dedo. Role para mudar a velocidade ({}).
+19450=Para jogos em que a câmera fica parada enquanto um botão comum é mantido. Precisa da câmera.
+19451=Pressione a tecla dele, clique nele com um botão do mouse ou role para atribuir a roda do mouse.
+19452=Cada passo da roda toca nele uma vez. Role para o outro lado para mudar a direção, ou pressione uma tecla no lugar.
+19453=Segure Shift e role para atribuir a roda do mouse.
+19454=Mapeamento {}
+19455=Mapeamento
+19456=Excluir o mapeamento {}
+19457=No jogo, {} troca o mapeamento. Ao salvar, fica ativo o que está na tela.
+19458=Velocidade em relação à câmera
 
 # Android's Files app
 11081=Arquivos do Android…
@@ -835,6 +850,7 @@
 15104=Android
 15105=Dados do Android: apps, contas, arquivos
 15106=O lugar de costume em {}
+15107=Manter os dois
 17111=Aumentando o disco de dados do Android: o WSA para por um momento.
 17112=O disco de dados do Android agora tem {}; o Android usa o espaço novo ao iniciar.
 17113=O controlador Vulkan do WSA está definido como {} (VulkanDriver) pelas definições do WSA ou por outra versão do WSA, não pelo WSA-Next. Com gráficos Intel Arc, o WSA fecha antes de o Android iniciar.
@@ -858,6 +874,10 @@
 17131=Os apps ARM de 32 bits estão desativados a partir da próxima inicialização do Android; enquanto esta janela estiver aberta, um Android em execução reinicia sozinho.
 17132=Este processador não executa código ARM de 32 bits, por isso os apps ARM de 32 bits foram desativados de novo. Os apps de 64 bits funcionam como antes.
 17133=O Android não terminou duas inicializações seguidas com os apps ARM de 32 bits, por isso eles foram desativados de novo. Ative-os mais uma vez para tentar novamente.
+17134=As janelas do Android têm um botão de tela cheia ao lado do botão de minimizar. F11 faz o mesmo.
+17135=As janelas do Android não têm botão de tela cheia. F11 continua a colocá-las em tela cheia.
+17136=A janela Compartilhar do Windows agora oferece "{}": arquivos, imagens, links e texto vão para o app que você escolher.
+17137=A janela Compartilhar do Windows não oferece mais apps Android.
 18067=Ainda não há disco de dados do Android: inicie o Android uma vez primeiro.
 18068=O disco de dados do Android pode ter no máximo {}.
 18069=O disco de dados do Android já tem {} e não pode ser reduzido: escolha um tamanho maior.

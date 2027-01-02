@@ -12,6 +12,7 @@
 #include "host/Host.h"
 #include "install/Package.h"
 #include "install/Setup.h"
+#include "install/ShareTarget.h"
 #include "install/Thumbnails.h"
 #include "install/Traces.h"
 #include "support/Config.h"
@@ -266,6 +267,8 @@ Result<RemovalOutcome> Uninstall(const fs::path& requested, Removal mode, const 
     }
     // Explorer's app icons (install/Thumbnails.h), when this program registered them: the DLL is
     // released before it goes. Setup's registration is Windows Installer's.
+    if (auto r = Install::KeepShareTarget(false, {}); !r) warn(r.error());  // "Android app" in Windows' Share window
+    if (!other) Install::RemoveSharePicture(HostFolder());
     if (!setupOwnsProgram && !other) Install::UnregisterThumbnails(HostFolder() / Install::kThumbnailDll);
     if (!other) RemoveFolder(folder, state, cb, outcome, setupOwnsProgram);
     if (!setupOwnsProgram && !other) RemoveHostCopy(folder, cb, outcome);

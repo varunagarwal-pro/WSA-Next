@@ -152,6 +152,19 @@ void MainWindow::OnCommand(UINT id, UINT /*code*/, HWND control) {
         Log(Level::Success, Text::Get(on ? IDS_LOG_KEEP_CAMERA_ON : IDS_LOG_KEEP_CAMERA_OFF));
         break;
     }
+    case CmdFullScreenButton: {
+        const bool on = !Host::FullScreenButtonEnabled();
+        if (auto r = Host::SetFullScreenButton(on); !r) Log(Level::Error, r.error());
+        else Log(Level::Success, Text::Get(on ? IDS_LOG_FULLSCREEN_BUTTON_ON : IDS_LOG_FULLSCREEN_BUTTON_OFF));
+        break;
+    }
+    case CmdWindowsShare: {
+        const bool on = !Host::WindowsShareEnabled();
+        if (auto r = Host::SetWindowsShare(on); !r) Log(Level::Error, r.error());
+        else if (on) Log(Level::Success, Text::Format(IDS_LOG_WINDOWS_SHARE_ON, Text::Get(IDS_SENDTO_ANDROID_APP)));
+        else Log(Level::Success, Text::Get(IDS_LOG_WINDOWS_SHARE_OFF));
+        break;
+    }
     case CmdAndroidDrive:
     case CmdAndroidUnc: {
         const auto drive = id == CmdAndroidUnc ? Host::AndroidDriveMode::Unc : Host::AndroidDriveMode::Letter;
@@ -1087,11 +1100,22 @@ void MainWindow::ImportKeymap() {
         Log(Level::Error, Text::Format(IDS_LOG_KEYMAP_BAD, file.filename().wstring(), profile.error()));
         return;
     }
-    if (Keymap::LoadProfile(profile->package) &&
-        !Confirm(m_hwnd, Text::Get(IDS_KEYMAP_REPLACE_HEADING), Text::Format(IDS_KEYMAP_REPLACE_TEXT, profile->package),
-                 Text::Get(IDS_KEYMAP_REPLACE_OK)))
-        return;
-    if (auto r = Keymap::SaveProfile(*profile); !r) Log(Level::Error, r.error());
+    // A game can have several: the imported one replaces the one that plays, or comes next to them.
+    if (const auto numbers = Keymap::ProfileNumbers(profile->package); !numbers.empty()) {
+        Ui::DialogSpec spec;
+        spec.heading = Text::Get(IDS_KEYMAP_REPLACE_HEADING);
+        spec.message = Text::Format(IDS_KEYMAP_REPLACE_TEXT, profile->package);
+        spec.ok = Text::Get(IDS_KEYMAP_REPLACE_OK);
+        if (numbers.size() < static_cast<std::size_t>(Keymap::kMaxMaps)) spec.extra = Text::Get(IDS_KEYMAP_KEEP_BOTH);
+        const int button = Ui::RunDialog(m_hwnd, spec).button;
+        if (!button) return;
+        profile->number = Keymap::ActiveProfile(profile->package);
+        if (button == 2)
+            for (profile->number = 1; std::ranges::contains(numbers, profile->number);) ++profile->number;
+    }
+    const auto saved = Keymap::SaveProfile(*profile);
+    if (saved) Keymap::SetActiveProfile(profile->package, profile->number);
+    if (!saved) Log(Level::Error, saved.error());
     else Log(Level::Success, Text::Format(IDS_LOG_KEYMAP_IMPORTED, profile->package));
 }
 

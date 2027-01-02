@@ -40,7 +40,7 @@ LRESULT CALLBACK OverlayProc(HWND window, UINT message, WPARAM wp, LPARAM lp);
 
 }  // namespace
 
-Overlay::Impl::Impl(std::function<void(std::optional<Profile>)> onDone) : done(std::move(onDone)) {
+Overlay::Impl::Impl(std::function<void(std::optional<KeyMaps>)> onDone) : done(std::move(onDone)) {
     static const bool registered = [] {
         WNDCLASSEXW wc{sizeof wc};
         wc.lpfnWndProc = OverlayProc;
@@ -94,7 +94,7 @@ LRESULT CALLBACK OverlayProc(HWND window, UINT message, WPARAM wp, LPARAM lp) {
 
 }  // namespace
 
-Overlay::Overlay(std::function<void(std::optional<Profile>)> done) : m(std::make_unique<Impl>(std::move(done))) {}
+Overlay::Overlay(std::function<void(std::optional<KeyMaps>)> done) : m(std::make_unique<Impl>(std::move(done))) {}
 
 Overlay::~Overlay() = default;
 
@@ -126,13 +126,17 @@ void Overlay::Hide() {
     if (m->hwnd && IsWindowVisible(m->hwnd)) ShowWindow(m->hwnd, SW_HIDE);
 }
 
-void Overlay::Edit(const GameWindow& game, Profile profile) {
-    m->StopSliderDrag();
-    m->tuning.reset();
-    profile.package = game.package;
-    m->edit = std::move(profile);
-    m->selected = m->assign = m->dragging = -1;
-    m->draggingEnd = m->heroChosen = m->draggingHero = m->draggingRange = m->draggingSlant = false;
+void Overlay::Notice(std::wstring text) {
+    if (m->mode != Mode::Play || !m->hwnd) return;
+    m->notice = std::move(text);
+    SetTimer(m->hwnd, kNoticeTimer, kNoticeMs, nullptr);
+    m->Render();
+}
+
+void Overlay::Edit(const GameWindow& game, KeyMaps maps) {
+    m->maps = std::move(maps);
+    for (Profile& profile : m->maps.maps) profile.package = game.package;
+    m->ShowMap(m->maps.shown);
     m->game = game;
     m->mode = Mode::Edit;
     m->looking = false;
@@ -179,7 +183,7 @@ void Overlay::EditorPad(unsigned key) {
     if (Keyed(m->edit->controls[static_cast<std::size_t>(m->selected)])) m->Bind(key);
 }
 
-bool Overlay::EditorWheel(POINT screen, int delta) {
+bool Overlay::EditorWheel(POINT screen, int delta, unsigned mods) {
     if (!m->edit || m->mode != Mode::Edit || !PtInRect(&m->game.content, screen)) return false;
     if (m->tuning) {
         auto& panel = *m->tuning;
@@ -201,12 +205,19 @@ bool Overlay::EditorWheel(POINT screen, int delta) {
         m->Render();
     } else if (m->selected >= 0) {
         Control& ctl = m->edit->controls[static_cast<std::size_t>(m->selected)];
+        // A button or a swipe with no key yet takes the wheel as its key, one with the wheel its other
+        // direction; with a key, Shift says that the wheel is meant. Otherwise it sets the length.
+        if ((ctl.kind == ControlKind::Tap || ctl.kind == ControlKind::Swipe) &&
+            (!ctl.key || WheelKey(ctl.key) || (mods & kShift))) {
+            if (delta) m->Bind(delta > 0 ? kWheelUp : kWheelDown);
+            return true;
+        }
         if (ctl.kind == ControlKind::Tap) ctl.durationMs = StepDurationMs(ctl.durationMs, delta > 0, true);
         if (ctl.kind == ControlKind::Swipe)
             ctl.durationMs = StepDurationMs(ctl.durationMs > 0 ? ctl.durationMs : kDefaultSwipeMs, delta > 0, false);
         if (ctl.kind == ControlKind::Joystick || ctl.kind == ControlKind::Skill || AnalogStick(ctl.kind))
             ctl.radius = std::clamp(ctl.radius * step, kMinEditorRadius, kMaxDragRadius);
-        if (ctl.kind == ControlKind::Look) ctl.sensitivity = std::clamp(ctl.sensitivity * step, kMinEditorSensitivity, kMaxEditorSensitivity);
+        if (ctl.kind == ControlKind::Look || ctl.kind == ControlKind::Fire) ctl.sensitivity = std::clamp(ctl.sensitivity * step, kMinEditorSensitivity, kMaxEditorSensitivity);
         m->Render();
     }
     return true;

@@ -1,6 +1,7 @@
 // WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "gui/ShareMenu.h"
 #include "apk/Transfer.h"
+#include "bluetooth/Log.h"
 #include "gui/AppsPanel.h"
 #include "install/Package.h"
 #include "install/Traces.h"
@@ -8,14 +9,27 @@
 #include "support/Text.h"
 #include <Windows.h>
 #include <ShlObj.h>
+#include <shcore.h>
 #include <wincodec.h>
 #include <wrl/client.h>
+#include <winrt/Windows.ApplicationModel.h>
+#include <winrt/Windows.ApplicationModel.Activation.h>
+#include <winrt/Windows.ApplicationModel.DataTransfer.h>
+#include <winrt/Windows.ApplicationModel.DataTransfer.ShareTarget.h>
+#include <winrt/Windows.Foundation.h>
+#include <winrt/Windows.Foundation.Collections.h>
+#include <winrt/Windows.Storage.h>
+#include <winrt/Windows.Storage.Streams.h>
 #include <algorithm>
+#include <chrono>
 #include <cstring>
 #include <filesystem>
+#include <format>
 #include <optional>
 #include <string>
+#include <thread>
 #include <vector>
+#pragma comment(lib, "shcore.lib")
 
 namespace WN::Ui {
 namespace fs = std::filesystem;
@@ -114,6 +128,13 @@ std::optional<std::wstring> PickApp() {
     return chosen > 0 && static_cast<std::size_t>(chosen) <= apps.size() ? apps[static_cast<std::size_t>(chosen) - 1].package : std::wstring();
 }
 
+std::wstring WithoutBlanks(const std::wstring& text) {
+    constexpr wchar_t kBlanks[] = L" \t\r\n";
+    const std::size_t first = text.find_first_not_of(kBlanks);
+    if (first == std::wstring::npos) return {};
+    return text.substr(first, text.find_last_not_of(kBlanks) - first + 1);
+}
+
 // The text on the Windows clipboard without the blanks around it, empty without any.
 std::wstring ClipboardText() {
     std::wstring text;
@@ -125,13 +146,147 @@ std::wstring ClipboardText() {
         }
     }
     CloseClipboard();
-    constexpr wchar_t kBlanks[] = L" \t\r\n";
-    const std::size_t first = text.find_first_not_of(kBlanks);
-    if (first == std::wstring::npos) return {};
-    return text.substr(first, text.find_last_not_of(kBlanks) - first + 1);
+    return WithoutBlanks(text);
+}
+
+using namespace winrt::Windows::ApplicationModel::DataTransfer;
+
+// What another app shared, in files and text WsaClient and Android can take.
+struct Shared {
+    ShareTarget::ShareOperation operation{nullptr};  // told when everything is handed over
+    std::vector<fs::path> files;
+    std::wstring text;
+    std::wstring error;
+};
+
+// Copies of what has no file of its own, or only one its app may delete as soon as it has shared it.
+// Android reads a shared file when its app asks for it, so they stay for a day.
+fs::path CopiesFolder() {
+    const fs::path data = Bt::LogFolder();  // %LOCALAPPDATA%\WSA-Next
+    if (data.empty()) return {};
+    const fs::path folder = data / L"Shared";
+    std::error_code ec;
+    for (fs::directory_iterator it(folder, ec), end; !ec && it != end; it.increment(ec)) {
+        std::error_code ignored;
+        if (fs::file_time_type::clock::now() - it->last_write_time(ignored) > std::chrono::hours(24)) fs::remove_all(it->path(), ignored);
+    }
+    FILETIME now{};
+    GetSystemTimeAsFileTime(&now);
+    const fs::path own = folder / std::format(L"{:08X}{:08X}", now.dwHighDateTime, now.dwLowDateTime);
+    ec.clear();
+    fs::create_directories(own, ec);
+    return ec ? fs::path() : own;
+}
+
+bool Temporary(const std::wstring& path) {
+    std::wstring lower = path;
+    CharLowerBuffW(lower.data(), static_cast<DWORD>(lower.size()));
+    return lower.contains(L"\\appdata\\local\\temp\\") || lower.contains(L"\\tempstate\\") || lower.contains(L"\\ac\\temp\\");
+}
+
+// A picture without a file (a screenshot, an image copied out of a page) as a PNG file.
+HRESULT SavePicture(const winrt::Windows::Storage::Streams::IRandomAccessStream& picture, const fs::path& path) {
+    ComPtr<IStream> in;
+    ComPtr<IWICImagingFactory> wic;
+    ComPtr<IWICBitmapDecoder> decoder;
+    ComPtr<IWICBitmapFrameDecode> source;
+    ComPtr<IWICStream> out;
+    ComPtr<IWICBitmapEncoder> encoder;
+    ComPtr<IWICBitmapFrameEncode> frame;
+    HRESULT hr = CreateStreamOverRandomAccessStream(static_cast<::IUnknown*>(winrt::get_abi(picture)), IID_PPV_ARGS(in.GetAddressOf()));
+    if (SUCCEEDED(hr)) hr = CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(wic.GetAddressOf()));
+    if (SUCCEEDED(hr)) hr = wic->CreateDecoderFromStream(in.Get(), nullptr, WICDecodeMetadataCacheOnDemand, decoder.GetAddressOf());
+    if (SUCCEEDED(hr)) hr = decoder->GetFrame(0, source.GetAddressOf());
+    if (SUCCEEDED(hr)) hr = wic->CreateStream(out.GetAddressOf());
+    if (SUCCEEDED(hr)) hr = out->InitializeFromFilename(path.c_str(), GENERIC_WRITE);
+    if (SUCCEEDED(hr)) hr = wic->CreateEncoder(GUID_ContainerFormatPng, nullptr, encoder.GetAddressOf());
+    if (SUCCEEDED(hr)) hr = encoder->Initialize(out.Get(), WICBitmapEncoderNoCache);
+    if (SUCCEEDED(hr)) hr = encoder->CreateNewFrame(frame.GetAddressOf(), nullptr);
+    if (SUCCEEDED(hr)) hr = frame->Initialize(nullptr);
+    if (SUCCEEDED(hr)) hr = frame->WriteSource(source.Get(), nullptr);
+    if (SUCCEEDED(hr)) hr = frame->Commit();
+    if (SUCCEEDED(hr)) hr = encoder->Commit();
+    return hr;
+}
+
+// Files before a picture, a picture before text: an app that shares several means the first, and the
+// rest stands in for it where it is not taken. A link and a text belong together.
+void Read(Shared& shared) {
+    namespace Storage = winrt::Windows::Storage;
+    const auto arguments = winrt::Windows::ApplicationModel::AppInstance::GetActivatedEventArgs()
+                               .try_as<winrt::Windows::ApplicationModel::Activation::ShareTargetActivatedEventArgs>();
+    if (!arguments) return;
+    shared.operation = arguments.ShareOperation();
+    shared.operation.ReportStarted();
+    const DataPackageView data = shared.operation.Data();
+    if (data.Contains(StandardDataFormats::StorageItems())) {
+        Storage::StorageFolder copies{nullptr};
+        for (const auto& item : data.GetStorageItemsAsync().get()) {
+            const auto file = item.try_as<Storage::StorageFile>();
+            if (!file) continue;  // a folder: Android's apps take files
+            const std::wstring path(file.Path());
+            std::error_code ec;
+            if (!path.empty() && !Temporary(path) && fs::is_regular_file(path, ec)) {
+                shared.files.emplace_back(path);
+                continue;
+            }
+            if (!copies) copies = Storage::StorageFolder::GetFolderFromPathAsync(CopiesFolder().wstring()).get();
+            const auto copy = file.CopyAsync(copies, file.Name(), Storage::NameCollisionOption::GenerateUniqueName).get();
+            shared.files.emplace_back(std::wstring(copy.Path()));
+        }
+    }
+    if (shared.files.empty() && data.Contains(StandardDataFormats::Bitmap())) {
+        SYSTEMTIME now{};
+        GetLocalTime(&now);
+        const fs::path picture = CopiesFolder() / std::format(L"{:04}-{:02}-{:02} {:02}.{:02}.{:02}.png", now.wYear, now.wMonth, now.wDay,
+                                                              now.wHour, now.wMinute, now.wSecond);
+        winrt::check_hresult(SavePicture(data.GetBitmapAsync().get().OpenReadAsync().get(), picture));
+        shared.files.push_back(picture);
+    }
+    if (shared.files.empty()) {
+        if (data.Contains(StandardDataFormats::Text())) shared.text = WithoutBlanks(std::wstring(data.GetTextAsync().get()));
+        if (data.Contains(StandardDataFormats::WebLink())) {
+            const std::wstring link(data.GetWebLinkAsync().get().RawUri());
+            if (!shared.text.contains(link)) shared.text += (shared.text.empty() ? L"" : L"\n") + link;
+        }
+    }
+    shared.operation.ReportDataRetrieved();
+}
+
+int HandOver(const std::wstring& package, const std::wstring& text, const std::vector<fs::path>& files) {
+    if (!files.empty()) {
+        if (auto r = Install::ShareWithAndroidApp(package, files); !r) return Failed(r.error());
+        return 0;
+    }
+    if (!Install::AndroidPackageName(package)) return Failed(Text::Get(IDS_UNKNOWN_ERROR));
+    if (auto r = Apk::ShareText(package, text, {}); !r) return Failed(r.error());
+    return 0;
 }
 
 }  // namespace
+
+int ShareFromWindows() {
+    Shared shared;
+    // Windows' asynchronous calls may be waited for only outside a window's apartment.
+    std::thread([&] {
+        winrt::init_apartment(winrt::apartment_type::multi_threaded);
+        try {
+            Read(shared);
+        } catch (const winrt::hresult_error& e) {
+            shared.error = ErrorText(Text::Get(IDS_SENDTO_ANDROID_APP), static_cast<unsigned long>(e.code()));
+        }
+    }).join();
+    int result = 2;
+    if (!shared.error.empty()) result = Failed(shared.error);
+    else if (shared.files.empty() && shared.text.empty()) result = Failed(Text::Get(IDS_SHARE_NOTHING));
+    else if (const auto picked = PickApp(); !picked) result = 1;
+    else if (!picked->empty()) result = HandOver(*picked, shared.text, shared.files);
+    try {
+        if (shared.operation) shared.operation.ReportCompleted();
+    } catch (const winrt::hresult_error&) {  // the app that shared has closed
+    }
+    return result;
+}
 
 int ShareWithAndroid(int argc, wchar_t** argv) {
     std::wstring package;
@@ -160,13 +315,7 @@ int ShareWithAndroid(int argc, wchar_t** argv) {
         if (picked->empty()) return 2;
         package = *picked;
     }
-    if (text) {
-        if (!Install::AndroidPackageName(package)) return Failed(Text::Get(IDS_UNKNOWN_ERROR));
-        if (auto r = Apk::ShareText(package, *text, {}); !r) return Failed(r.error());
-        return 0;
-    }
-    if (auto r = Install::ShareWithAndroidApp(package, files); !r) return Failed(r.error());
-    return 0;
+    return HandOver(package, text.value_or(std::wstring()), files);
 }
 
 }  // namespace WN::Ui

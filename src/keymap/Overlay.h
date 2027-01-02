@@ -21,8 +21,8 @@ namespace WN::Keymap {
 
 class Overlay {
 public:
-    // `done` runs when the editor closes: the profile to save, or nullopt when it was canceled.
-    explicit Overlay(std::function<void(std::optional<Profile>)> done);
+    // `done` runs when the editor closes: the key maps to save, or nullopt when it was canceled.
+    explicit Overlay(std::function<void(std::optional<KeyMaps>)> done);
     ~Overlay();
     Overlay(const Overlay&) = delete;
     Overlay& operator=(const Overlay&) = delete;
@@ -33,8 +33,11 @@ public:
     void Play(const GameWindow& game, const Profile& profile, bool enabled, bool looking, POINT hold, int aiming, bool cameraOff);
     void Hide();
 
-    // The editor for `profile` over `game`; Follow moves it with the game (or shows it again).
-    void Edit(const GameWindow& game, Profile profile);
+    // A line at the top of the game for a moment, in play (which key map plays now).
+    void Notice(std::wstring text);
+
+    // The editor for the key maps of `game` over it; Follow moves it with the game (or shows it again).
+    void Edit(const GameWindow& game, KeyMaps maps);
     void Follow(const GameWindow& game);
     void RefreshLabels();
     [[nodiscard]] bool Editing() const noexcept;
@@ -44,7 +47,7 @@ public:
     // The editor's keyboard and wheel, from the session's hooks; true when taken.
     bool EditorKey(unsigned key, bool down, unsigned mods = 0);
     void EditorPad(unsigned key);
-    bool EditorWheel(POINT screen, int delta);
+    bool EditorWheel(POINT screen, int delta, unsigned mods = 0);
 
     struct Impl;
 

@@ -463,6 +463,8 @@
 19142=Teks terlalu panjang: aplikasi Android dapat menerima 64 KB sekaligus.
 19143=Android yang terpasang belum menerima teks dari Windows. Perbarui dengan WSA-Next.
 19144={} tidak menerima teks dari aplikasi lain dan tidak membuka tautan ini.
+19147=Aplikasi Android dapat menerima file, gambar, tautan, dan teks dari Windows. Tidak satu pun dari itu yang dibagikan.
+19148=Layar penuh (F11)
 19145=Aplikasi ini hanya memiliki kode ARM 32-bit. Aktifkan Android > Performa dan grafis > Aplikasi ARM 32-bit, lalu pasang lagi.
 19200=Aplikasi Android
 19201=Dipasang oleh Anda
@@ -580,9 +582,11 @@
 11117=Mode debug (adb root)
 11118=Ingat kamera saat kembali ke game
 11119=Aplikasi ARM 32-bit
+11120=Tombol layar penuh di jendela Android
+11121=Aplikasi Android di jendela Bagikan Windows
 11076=Aplikasi Android
 15049=Keyboard dan mouse di game
-15050=Buka game dan tekan Ctrl+Shift+K: editor pemetaan tombol terbuka di atasnya. Tambahkan tombol, usapan, joystick, dan kamera, seret ke kontrol game, lalu tekan satu tombol keyboard untuk masing-masing. Seret ujung panah usapan untuk mengarahkannya. Roda mouse mengubah kontrol yang dipilih: lama ketukan tombol atau tahan selama tombol keyboard ditekan, durasi usapan, ukuran joystick, dan kecepatan kamera. Enter menyimpan, Esc membatalkan.\n\nPenyetelan, dengan kontrol terpilih, mengatur nilai yang lebih halus. Untuk kamera ada juga Batas putaran kamera: mati secara bawaan, untuk game yang berputar lebih sedikit saat mouse bergerak cepat (sekitar 2.6 di Evil Lands).\n\nKombinasi: tahan Ctrl atau Shift sambil menekan tombol keyboard, sehingga Ctrl+Q dapat mengetuk satu tombol dan Q tombol lain.\n\nBeberapa orang di satu keyboard: tambahkan joystick untuk setiap pemain, paling banyak empat. Yang pertama memakai W, A, S, D, berikutnya tombol panah, I, J, K, L, dan keypad angka dengan Num Lock aktif. Pilih salah satu lalu tekan empat tombol untuk mengganti tombolnya.\n\nDi dalam game:\nF12 menyalakan dan mematikan pemetaan tombol.\nTombol kamera (terlihat di sudutnya) menyalakan dan mematikan kamera: lalu mouse memutar pandangan.\nTahan Alt untuk mendapatkan kursor saat kamera menyala.\nTombol kiri mouse menyentuh tempat yang ditunjuk kursor.\n\nGame MOBA: + MOBA membuat tombol kanan mouse menjalankan hero Anda ke kursor (tahan untuk mengikuti kursor, klik untuk berjalan ke sana) dan menampilkan figur yang Anda seret ke hero. + Skill dipasang di tombol skill: tombolnya membidik dari hero ke kursor dan melepaskan skill saat dilepas. Joystick yang ditambahkan + MOBA tidak punya tombol keyboard, jadi huruf tetap bebas untuk item dan spell; pilih joystick itu lalu tekan empat tombol keyboard untuk menambahkan atas, kiri, bawah, dan kanan. Oval hijau di sekitar hero adalah jangkauan skill: jika tidak pas dengan lingkaran yang digambar game saat Anda menahan skill, seret titik hijau oval ke sisi lingkaran dan titik putih ke bagian atasnya. Dengan begitu skill jatuh tepat di bawah kursor.\n\nSetiap game punya pemetaan tombolnya sendiri di folder pemetaan tombol. Pemetaan dari orang lain ditambahkan lewat menu ini (Impor pemetaan tombol).\n\nDua tombol lagi bekerja di atas setiap jendela Android, dengan atau tanpa pemetaan tombol: Ctrl+Shift+S menyimpan tangkapan layar aplikasi dengan resolusi Android sendiri (di Pictures\\Screenshots), dan Ctrl+Shift+M mematikan dan menyalakan suara WSA di Windows. Kedua tombol dan foldernya diubah di menu ini.\n\nMouse untuk game yang menangkap kursor (menu ini, mati secara default): Android mendapat mouse sendiri. Saat game meminta kursor, seperti game tembak-tembakan dengan kontrol mouse dan desktop jarak jauh, Windows menahan kursor di jendela game dan mouse masuk ke game sebagai mouse, bukan sentuhan. Tahan Alt kiri untuk mendapatkan kursor kembali sejenak; Alt+Tab dan tombol Windows berfungsi seperti biasa. Selama kamera peta tombol aktif, mouse memutar kamera; tekan tombol kamera dan game mendapatkan mouse kembali.\n\nIngat kamera saat kembali ke game (menu ini, mati secara default): kamera mati setiap kali jendela lain muncul di depan, supaya kursor bebas untuk menu game, dan satu baris di bagian atas game menyebutkan tombol yang menyalakannya lagi. Dengan opsi ini, kamera seperti saat Anda tinggalkan. Game yang dimulai ulang selalu diawali dengan kamera mati.
+15050=Buka game dan tekan Ctrl+Shift+K: editor pemetaan tombol terbuka di atasnya. Tambahkan tombol, usapan, joystick, dan kamera, seret ke kontrol game, lalu tekan satu tombol keyboard untuk masing-masing. Seret ujung panah usapan untuk mengarahkannya. Roda mouse mengubah kontrol yang dipilih: lama ketukan tombol atau tahan selama tombol keyboard ditekan, durasi usapan, ukuran joystick, dan kecepatan kamera. Enter menyimpan, Esc membatalkan.\n\nPenyetelan, dengan kontrol terpilih, mengatur nilai yang lebih halus. Untuk kamera ada juga Batas putaran kamera: mati secara bawaan, untuk game yang berputar lebih sedikit saat mouse bergerak cepat (sekitar 2.6 di Evil Lands).\n\nKombinasi: tahan Ctrl atau Shift sambil menekan tombol keyboard, sehingga Ctrl+Q dapat mengetuk satu tombol dan Q tombol lain.\n\nRoda mouse: pilih tombol atau usapan yang belum punya tombol keyboard lalu gulir, atau tahan Shift sambil menggulir jika sudah punya. Setiap langkah roda lalu menjadi satu sentuhan, misalnya senjata berikutnya. Di game dengan kamera, ini bekerja selama kamera menyala.\n\nBeberapa orang di satu keyboard: tambahkan joystick untuk setiap pemain, paling banyak empat. Yang pertama memakai W, A, S, D, berikutnya tombol panah, I, J, K, L, dan keypad angka dengan Num Lock aktif. Pilih salah satu lalu tekan empat tombol untuk mengganti tombolnya.\n\nDi dalam game:\nF12 menyalakan dan mematikan pemetaan tombol.\nTombol kamera (terlihat di sudutnya) menyalakan dan mematikan kamera: lalu mouse memutar pandangan.\nTahan Alt untuk mendapatkan kursor saat kamera menyala.\nTombol kiri mouse menyentuh tempat yang ditunjuk kursor.\n\nGame MOBA: + MOBA membuat tombol kanan mouse menjalankan hero Anda ke kursor (tahan untuk mengikuti kursor, klik untuk berjalan ke sana) dan menampilkan figur yang Anda seret ke hero. + Skill dipasang di tombol skill: tombolnya membidik dari hero ke kursor dan melepaskan skill saat dilepas. Joystick yang ditambahkan + MOBA tidak punya tombol keyboard, jadi huruf tetap bebas untuk item dan spell; pilih joystick itu lalu tekan empat tombol keyboard untuk menambahkan atas, kiri, bawah, dan kanan. Oval hijau di sekitar hero adalah jangkauan skill: jika tidak pas dengan lingkaran yang digambar game saat Anda menahan skill, seret titik hijau oval ke sisi lingkaran dan titik putih ke bagian atasnya. Dengan begitu skill jatuh tepat di bawah kursor.\n\nGame tembak-menembak: + Tembak ditaruh di tombol tembak game dan menambahkan kamera jika belum ada. Selama tombolnya ditahan, awalnya tombol kiri mouse, jari yang sama memutar kamera, seperti ibu jari di ponsel. Gunakan di game yang kameranya diam selama tombol biasa ditahan.\n\nSetiap game punya pemetaan tombolnya sendiri di folder pemetaan tombol. Pemetaan dari orang lain ditambahkan lewat menu ini (Impor pemetaan tombol).\n\nBeberapa pemetaan untuk satu game: + Pemetaan membuat salinan dari yang tampil di layar, hingga empat, dan tombol dengan nomornya berpindah ke berikutnya. Di dalam game, Ctrl+Shift+1 sampai Ctrl+Shift+4 memilih salah satunya, dan WSA-Next mengingatnya.\n\nDua tombol lagi bekerja di atas setiap jendela Android, dengan atau tanpa pemetaan tombol: Ctrl+Shift+S menyimpan tangkapan layar aplikasi dengan resolusi Android sendiri (di Pictures\\Screenshots), dan Ctrl+Shift+M mematikan dan menyalakan suara WSA di Windows. Kedua tombol dan foldernya diubah di menu ini.\n\nMouse untuk game yang menangkap kursor (menu ini, mati secara default): Android mendapat mouse sendiri. Saat game meminta kursor, seperti game tembak-tembakan dengan kontrol mouse dan desktop jarak jauh, Windows menahan kursor di jendela game dan mouse masuk ke game sebagai mouse, bukan sentuhan. Tahan Alt kiri untuk mendapatkan kursor kembali sejenak; Alt+Tab dan tombol Windows berfungsi seperti biasa. Selama kamera peta tombol aktif, mouse memutar kamera; tekan tombol kamera dan game mendapatkan mouse kembali.\n\nIngat kamera saat kembali ke game (menu ini, mati secara default): kamera mati setiap kali jendela lain muncul di depan, supaya kursor bebas untuk menu game, dan satu baris di bagian atas game menyebutkan tombol yang menyalakannya lagi. Dengan opsi ini, kamera seperti saat Anda tinggalkan. Game yang dimulai ulang selalu diawali dengan kamera mati.
 15051=Impor pemetaan tombol
 15052=Pemetaan tombol
 15053=Ganti pemetaan tombol?
@@ -656,6 +660,17 @@
 19445=Letakkan stik di atas stik sentuh gim. Pilih ketukan dan tekan tombol gamepad untuk menetapkannya.
 19446=Batas putaran kamera (layar per detik)
 19447=Kamera mati: tekan {} untuk menyalakannya
+19448=Tembak
+19449=Tekan tombolnya, atau klik dengan tombol mouse. Selama ditahan, mouse memutar kamera dengan jari yang sama. Gulir untuk mengubah kecepatan ({}).
+19450=Untuk game yang kameranya diam selama tombol biasa ditahan. Kamera diperlukan.
+19451=Tekan tombolnya, klik dengan tombol mouse, atau gulir untuk memberinya roda mouse.
+19452=Setiap langkah roda menyentuhnya satu kali. Gulir ke arah lain untuk mengganti arah, atau tekan sebuah tombol sebagai gantinya.
+19453=Tahan Shift dan gulir untuk memberinya roda mouse.
+19454=Pemetaan {}
+19455=Pemetaan
+19456=Hapus pemetaan {}
+19457=Di dalam game, {} mengganti pemetaan. Saat disimpan, yang tampil di layar yang dipakai.
+19458=Kecepatan dibanding kamera
 
 # Android's Files app
 11081=File Android…
@@ -835,6 +850,7 @@
 15104=Android
 15105=Data Android: aplikasi, akun, file
 15106=Tempat biasa di {}
+15107=Simpan keduanya
 17111=Memperbesar disk data Android: WSA berhenti sebentar.
 17112=Disk data Android sekarang {}; Android memakai ruang baru saat dimulai.
 17113=Driver Vulkan WSA bernilai {} (VulkanDriver), diatur oleh Pengaturan WSA atau build WSA lain, bukan WSA-Next. Dengan grafis Intel Arc, WSA tertutup karenanya sebelum Android mulai.
@@ -858,6 +874,10 @@
 17131=Aplikasi ARM 32-bit nonaktif sejak Android mulai berikutnya; selama jendela ini terbuka, Android yang sedang berjalan dimulai ulang dengan sendirinya.
 17132=Prosesor ini tidak menjalankan kode ARM 32-bit, jadi aplikasi ARM 32-bit dinonaktifkan lagi. Aplikasi 64-bit berjalan seperti sebelumnya.
 17133=Android dua kali berturut-turut tidak selesai memulai dengan aplikasi ARM 32-bit, jadi aplikasi itu dinonaktifkan lagi. Aktifkan sekali lagi untuk mencoba kembali.
+17134=Jendela Android punya tombol layar penuh di sebelah tombol perkecil. F11 melakukan hal yang sama.
+17135=Jendela Android tidak punya tombol layar penuh. F11 tetap membuatnya layar penuh.
+17136=Jendela Bagikan Windows kini menawarkan "{}": file, gambar, tautan, dan teks dikirim ke aplikasi yang Anda pilih.
+17137=Jendela Bagikan Windows tidak lagi menawarkan aplikasi Android.
 18067=Belum ada disk data Android: jalankan Android sekali terlebih dahulu.
 18068=Disk data Android paling besar {}.
 18069=Disk data Android sudah {} dan tidak bisa diperkecil: pilih ukuran yang lebih besar.

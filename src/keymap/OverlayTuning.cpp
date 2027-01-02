@@ -53,6 +53,11 @@ void Overlay::Impl::OpenTuning() {
             rows.push_back({IDS_KM_TUNE_TURN_LIMIT, &ctl.lookLimit, 0, kMaxLookLimit, 0.1, 0, Unit::TurnLimit, true});
             rows.back().off = &kMinLookLimit;
             break;
+        case ControlKind::Fire:
+            name = IDS_KM_FIRE;
+            rows.push_back({IDS_KM_TUNE_FIRE, &ctl.sensitivity, kMinEditorSensitivity, kMaxEditorSensitivity, 0.05,
+                            kDefaultFireSensitivity, Unit::Multiplier, true});
+            break;
         case ControlKind::Skill:
             name = IDS_KM_SKILL;
             radius(IDS_KM_TUNE_DRAG, kDefaultSkillRadius);

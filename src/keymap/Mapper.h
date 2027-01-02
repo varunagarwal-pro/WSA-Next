@@ -20,6 +20,10 @@
 // way at the skill's range); the release casts. A press shorter than a frame still aims before it
 // lifts, so a short press casts at the cursor at once.
 //
+// A fire control (D#134) is a tap whose finger takes the mouse motion while it is down and the camera
+// is on. The look finger is up meanwhile, so the game sees one thumb that fires and turns. That finger
+// can go to the edges of the game; there it is lifted and put back on the button, as the look's is.
+//
 // Combinations (#155): a tap, a swipe or a skill can be Ctrl+Q while another is Q. A press goes
 // to the bindings with the most of the held modifiers: with Ctrl down, Q is Ctrl+Q's alone (the
 // joystick does not move either when Q is one of its keys). A key with no binding for what is
@@ -48,6 +52,10 @@ public:
     // The session tracks Left Shift separately from chord modifiers; this never takes the key.
     void SprintHeld(bool held) noexcept { m_sprintHeld = held; }
     void Gamepad(const PadState& state);
+    // A notch of the mouse wheel; true when a control has it (the game must not scroll then).
+    bool Wheel(bool up);
+    // A control would take a notch that way now: the session collects the parts of one for it.
+    bool TakesWheel(bool up) const noexcept;
     // Mouse movement in physical pixels; used while Looking().
     void Move(int dx, int dy);
     // The free cursor's left button over the game: a finger where it points (`at` from 0 to 1
@@ -96,6 +104,7 @@ private:
         bool arrived = false;  // swipe reached swipeEnd; lift on the next frame
         bool aim = false;      // a skill: the target follows the cursor
         bool aimed = false;    // the skill's aim went out since it came down: it may lift
+        int again = 0;         // wheel notches that came while it was down: a touch for each of them
         Point anchor, target, sent, swipeEnd;
         std::uint64_t startedAt = 0;
         std::uint64_t durationMs = 0;
@@ -118,6 +127,11 @@ private:
     const Control* LookControl() const noexcept;
     Stick* StickOf(int control) noexcept;
     void UpdateJoystick(const Stick& stick, const Control& control);
+    // The fire control whose finger takes the mouse motion now, -1 when none.
+    int Firing() const noexcept;
+    // The waiting mouse motion, as far as a dragged finger can go in this frame, within `reach`
+    // pixels from its start `at` (0: to the edges of the game).
+    void Drag(const Point& at, const Control& look, double reach, double elapsed, double width, double height);
     // A point's offset from the hero on the ground, in pixels, the depth stretched back by the
     // profile's perspective; `length` is its distance.
     struct Ground {
@@ -140,8 +154,10 @@ private:
     bool m_cameraHeld = false;  // that key is down (its auto-repeat does not toggle again)
     bool m_lookWaits = false;   // the look finger comes down with the mouse's first move (KeepCamera)
     bool m_sprintHeld = false;
-    double m_lookX = 0, m_lookY = 0;      // mouse motion the look finger has not made yet, physical pixels
-    double m_lookAtX = 0, m_lookAtY = 0;  // the look finger's offset from its start, physical pixels
+    // The look finger's, or the fire finger's while it has the mouse:
+    double m_lookX = 0, m_lookY = 0;      // mouse motion it has not made yet, physical pixels
+    double m_lookAtX = 0, m_lookAtY = 0;  // its offset from its start, physical pixels
+    int m_fire = -1;                      // the fire control those are for (-1: the look)
     bool m_lookEdge = false;              // it reached the edge of its reach: lift it in the next frame
     LONGLONG m_lookTime = 0;              // QueryPerformanceCounter of its last step; 0: it has not moved yet
     Point m_cursor{0.5, 0.5};             // over the game, 0 to 1

@@ -10,6 +10,7 @@
 #include "gui/ShareMenu.h"
 #include "gui/MainWindow.h"
 #include "install/Package.h"
+#include "install/ShareTarget.h"
 #include "support/Common.h"
 #include "support/Config.h"
 #include "support/Text.h"
@@ -111,6 +112,13 @@ int WINAPI wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE, _In_ LPWSTR, _I
     // console; the exit code is the result.
     if (argv && argc == 4 && _wcsicmp(argv.get()[1], L"hello-verify") == 0) return WN::Bio::RunVerifyHelper(argv.get()[2], argv.get()[3]);
     if (argv && argc > 1) return WN::Cli::Run(argc, argv.get());
+    // "Android app" chosen in Windows' own Share window (D#120): no arguments, but the identity of the
+    // small package that is that entry.
+    if (WN::Install::StartedByWindowsShare()) {
+        WN::Text::UseSaved();
+        const ComApartment com;
+        return WN::Ui::ShareFromWindows();
+    }
 
     WN::Text::UseSaved();  // Windows language unless the user picked one
     // An administrator's window is elevated (UAC asks). A standard user's runs with that user's own

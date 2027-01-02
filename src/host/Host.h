@@ -146,6 +146,16 @@ Result<> SetNativeMouse(bool enabled);
 [[nodiscard]] bool KeepCameraEnabled();
 void SetKeepCamera(bool enabled);
 
+// A full screen button on the title bar of the Android app in front (D#151, setting
+// "FullScreenButton", on by default; keymap/FullScreenButton.h). Applied to the running host.
+[[nodiscard]] bool FullScreenButtonEnabled();
+Result<> SetFullScreenButton(bool enabled);
+
+// "Android app" in Windows' own Share window (D#120, setting "WindowsShare", on by default;
+// install/ShareTarget.h). The background host makes the entry for its user.
+[[nodiscard]] bool WindowsShareEnabled();
+Result<> SetWindowsShare(bool enabled);
+
 // Two keys over the Android app in front (D#216, keymap/Shortcuts.h), with the keymapper on or off:
 // a screenshot of the app (setting "ScreenshotKey", Ctrl+Shift+S by default) and WSA's sound off
 // and on in Windows ("MuteKey", Ctrl+Shift+M). A key is named as key maps name it, alone or with

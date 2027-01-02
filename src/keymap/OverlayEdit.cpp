@@ -44,7 +44,7 @@ Overlay::Impl::Hit Overlay::Impl::HitControl(D2D1_POINT_2F p) {
         const Control& ctl = edit->controls[static_cast<std::size_t>(i)];
         const D2D1_POINT_2F at = Pos(ctl.at);
         const float dx = p.x - at.x, dy = p.y - at.y;
-        if (ctl.kind == ControlKind::Tap || ctl.kind == ControlKind::Swipe || ctl.kind == ControlKind::Skill) {
+        if (Keyed(ctl)) {
             const D2D1_RECT_F r = TapRect(canvas, ctl);
             if (p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom) return {i, false};
         } else {
@@ -102,10 +102,54 @@ Control Overlay::Impl::NextJoystick() const {
     return c;
 }
 
+// Another of the game's key maps on the screen (the draft of the last one is kept by StoreMap).
+void Overlay::Impl::ShowMap(std::size_t index) {
+    StopSliderDrag();
+    tuning.reset();
+    maps.shown = std::min(index, maps.maps.size() - 1);
+    edit = maps.maps[maps.shown];
+    selected = assign = dragging = -1;
+    draggingEnd = heroChosen = draggingHero = draggingRange = draggingSlant = false;
+}
+
+void Overlay::Impl::StoreMap() { maps.maps[maps.shown] = *edit; }
+
 void Overlay::Impl::Do(Action action) {
     Profile& p = *edit;
     Control c;
     switch (action) {
+    case Action::NextMap:
+        StoreMap();
+        ShowMap((maps.shown + 1) % maps.maps.size());
+        Render();
+        return;
+    case Action::AddMap:  // a copy of this one: two modes of a game share most of their buttons
+        if (maps.maps.size() >= static_cast<std::size_t>(kMaxMaps)) return;
+        StoreMap();
+        maps.maps.push_back(*edit);
+        ShowMap(maps.maps.size() - 1);
+        Render();
+        return;
+    case Action::DeleteMap:
+        if (maps.maps.size() < 2) return;
+        maps.maps.erase(maps.maps.begin() + static_cast<std::ptrdiff_t>(maps.shown));
+        ShowMap(maps.shown);
+        Render();
+        return;
+    case Action::AddFire:
+        if (!p.Looks()) {  // it drags with the camera's motion
+            Control look;
+            look.kind = ControlKind::Look;
+            look.key = kCameraKey;
+            look.at = FreeSpot({0.65, 0.45});
+            p.controls.push_back(look);
+        }
+        c.kind = ControlKind::Fire;
+        c.at = FreeSpot({0.85, 0.62});
+        c.sensitivity = kDefaultFireSensitivity;
+        // The left mouse button, as shooters have it, unless another control does.
+        if (std::ranges::none_of(p.controls, [](const Control& x) { return UsesKey(x, VK_LBUTTON); })) c.key = VK_LBUTTON;
+        break;
     case Action::AddTap:
         c.at = FreeSpot({0.5, 0.5});
         break;
@@ -233,14 +277,24 @@ void Overlay::Impl::Finish(bool save) {
     if (!edit) return;
     StopSliderDrag();
     tuning.reset();
-    std::optional<Profile> result;
+    std::optional<KeyMaps> result;
     if (save) {
-        std::erase_if(edit->controls, [](const Control& c) {
-            return (Keyed(c) && !c.key) || (c.kind == ControlKind::Joystick && !HasKeys(c) && !c.walk);
-        });  // never given a key (a joystick with no keys whose walk button was turned off)
-        result = std::move(*edit);
+        StoreMap();
+        for (Profile& p : maps.maps) {
+            std::erase_if(p.controls, [](const Control& c) {
+                return (Keyed(c) && !c.key) || (c.kind == ControlKind::Joystick && !HasKeys(c) && !c.walk);
+            });  // never given a key (a joystick with no keys whose walk button was turned off)
+        }
+        // An empty key map next to others is none.
+        for (std::size_t i = maps.maps.size(); i-- > 0 && maps.maps.size() > 1;) {
+            if (!maps.maps[i].controls.empty()) continue;
+            maps.maps.erase(maps.maps.begin() + static_cast<std::ptrdiff_t>(i));
+            if (maps.shown > i || maps.shown == maps.maps.size()) --maps.shown;
+        }
+        result = std::move(maps);
     }
     edit.reset();
+    maps = {};
     selected = assign = dragging = -1;
     draggingEnd = heroChosen = draggingHero = draggingRange = draggingSlant = false;
     if (GetCapture() == hwnd) ReleaseCapture();
@@ -258,6 +312,13 @@ bool Overlay::Impl::OnMessage(UINT message, WPARAM wp, LPARAM lp, LRESULT& resul
         SetCursor(mode == Mode::Play && looking ? nullptr
                                                 : LoadCursorW(nullptr, dragging >= 0 || draggingHero || draggingRange || draggingSlant ? IDC_SIZEALL : IDC_ARROW));
         result = TRUE;
+        return true;
+    case WM_TIMER:
+        if (wp != kNoticeTimer) break;
+        KillTimer(hwnd, kNoticeTimer);
+        notice.clear();
+        if (mode == Mode::Play) Render();
+        result = 0;
         return true;
     case WM_MOUSEWHEEL:
     case WM_MOUSEHWHEEL:  // the game's, in play (the hook gives the editor its own)
@@ -378,7 +439,7 @@ bool Overlay::Impl::OnMessage(UINT message, WPARAM wp, LPARAM lp, LRESULT& resul
         // A click on a chosen button or swipe start gives it the left mouse button.
         if (click && wasSelected && !wasEnd) {
             const ControlKind kind = edit->controls[static_cast<std::size_t>(selected)].kind;
-            if (kind == ControlKind::Tap || kind == ControlKind::Swipe) {
+            if (kind == ControlKind::Tap || kind == ControlKind::Swipe || kind == ControlKind::Fire) {
                 Bind(VK_LBUTTON);
                 return true;
             }

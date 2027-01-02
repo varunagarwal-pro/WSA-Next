@@ -24,6 +24,8 @@ constexpr double kLookLongestStep = 0.05;  // seconds
 // The cursor this close to the hero (a fraction of the game's height) gives no direction: the hero
 // stands while the walk button is held there, and a click there walks nowhere.
 constexpr double kWalkDeadZone = 0.02;
+// Wheel notches that wait for their touch: a fast spin does not keep tapping long after it ended.
+constexpr int kMostNotches = 4;
 
 // Seconds in a QueryPerformanceCounter span.
 double Seconds(LONGLONG span) noexcept {
@@ -36,7 +38,7 @@ double Seconds(LONGLONG span) noexcept {
 }
 
 bool Mouse(unsigned key) noexcept {
-    return key == VK_LBUTTON || key == VK_RBUTTON || key == VK_MBUTTON || key == VK_XBUTTON1 || key == VK_XBUTTON2;
+    return key == VK_LBUTTON || key == VK_RBUTTON || key == VK_MBUTTON || key == VK_XBUTTON1 || key == VK_XBUTTON2 || WheelKey(key);
 }
 
 // A position on Android's display (0..65535 across it) from physical pixels.
@@ -225,9 +227,15 @@ bool Mapper::Button(unsigned key, bool down, unsigned mods) {
             taken = true;
         } else if (c.kind == ControlKind::Tap && mine(c, idx)) {
             taken = true;
-            if (c.durationMs > 0) {
+            const int duration = WheelKey(key) && c.durationMs <= 0 ? kWheelTapMs : c.durationMs;
+            if (duration > 0) {
                 if (down && !m_controlHeld[idx]) {
                     Finger* f = TapFinger(i);
+                    if (f && WheelKey(key)) {  // the last notch's touch is not over: this one waits for it
+                        f->again = std::min(f->again + 1, kMostNotches);
+                        m_controlHeld[idx] = true;
+                        continue;
+                    }
                     if (!f) {
                         f = FreeTapFinger();
                         if (!f) {
@@ -242,7 +250,7 @@ bool Mapper::Button(unsigned key, bool down, unsigned mods) {
                     f->swipe = false;
                     f->arrived = false;
                     f->startedAt = 0;
-                    f->durationMs = static_cast<std::uint64_t>(c.durationMs);
+                    f->durationMs = static_cast<std::uint64_t>(duration);
                     f->want = f->latched = true;
                 }
                 m_controlHeld[idx] = down;
@@ -262,10 +270,31 @@ bool Mapper::Button(unsigned key, bool down, unsigned mods) {
                     f->want = false;
                 }
             }
+        } else if (c.kind == ControlKind::Fire && mine(c, idx)) {
+            taken = true;
+            if (down && !m_controlHeld[idx]) {
+                Finger* f = TapFinger(i);
+                if (!f) f = FreeTapFinger();
+                if (f) {
+                    f->owner = i;
+                    f->relift = f->down;  // the last shot's finger has not lifted yet: lift it first
+                    f->anchor = f->target = c.at;
+                    f->timed = f->swipe = f->arrived = false;
+                    f->want = f->latched = true;
+                }
+            } else if (!down) {
+                if (Finger* f = TapFinger(i)) f->want = false;
+            }
+            m_controlHeld[idx] = down;
         } else if (c.kind == ControlKind::Swipe && mine(c, idx)) {
             taken = true;
             if (down && !m_controlHeld[idx]) {
                 Finger* f = TapFinger(i);
+                if (f && WheelKey(key)) {
+                    f->again = std::min(f->again + 1, kMostNotches);
+                    m_controlHeld[idx] = true;
+                    continue;
+                }
                 if (!f) {
                     f = FreeTapFinger();
                     if (!f) {
@@ -312,12 +341,65 @@ bool Mapper::Button(unsigned key, bool down, unsigned mods) {
     return taken;
 }
 
+bool Mapper::TakesWheel(bool up) const noexcept {
+    // As with the mouse buttons, the free cursor in a game with a camera scrolls the game's menus.
+    if (!m_enabled || (LookControl() && !Looking())) return false;
+    return std::ranges::contains(m_profile.controls, up ? kWheelUp : kWheelDown, &Control::key);
+}
+
+bool Mapper::Wheel(bool up) {
+    const unsigned key = up ? kWheelUp : kWheelDown;
+    if (!TakesWheel(up)) return false;
+    const bool taken = Button(key, true);
+    Button(key, false);
+    return taken;
+}
+
+int Mapper::Firing() const noexcept {
+    if (!Looking()) return -1;
+    for (std::size_t s = kFirstTap; s < m_tapEnd; ++s) {
+        const Finger& f = m_fingers[s];
+        if (f.owner >= 0 && f.want && m_profile.controls[static_cast<std::size_t>(f.owner)].kind == ControlKind::Fire) return f.owner;
+    }
+    return -1;
+}
+
 void Mapper::Move(int dx, int dy) {
     if (!Looking()) return;
     m_lookWaits = false;
     const Control* look = LookControl();
-    m_lookX += dx * look->sensitivity;
-    m_lookY += dy * look->sensitivity;
+    const int fire = Firing();
+    const double speed = look->sensitivity * (fire < 0 ? 1.0 : m_profile.controls[static_cast<std::size_t>(fire)].sensitivity);
+    m_lookX += dx * speed;
+    m_lookY += dy * speed;
+}
+
+// The waiting motion, as far as the finger can go: it stops on the edge of its reach (a square
+// around its start, cut by the edges of the game) and the rest waits for the next drag. A fast turn
+// used to throw the motion away there, so the camera stood still (#137).
+void Mapper::Drag(const Point& at, const Control& look, double reach, double elapsed, double width, double height) {
+    const auto within = [reach](double room) { return reach > 0 ? std::min(reach, room) : std::max(room, 0.0); };
+    const double right = within((1.0 - kLookEdgeMargin - at.x) * width), left = -within((at.x - kLookEdgeMargin) * width);
+    const double bottom = within((1.0 - kLookEdgeMargin - at.y) * height), top = -within((at.y - kLookEdgeMargin) * height);
+    const auto room = [](double from, double step, double low, double high) {
+        return step > 0 ? (high - from) / step : step < 0 ? (low - from) / step : 1.0;
+    };
+    const double edge = std::clamp(std::min(room(m_lookAtX, m_lookX, left, right), room(m_lookAtY, m_lookY, top, bottom)), 0.0, 1.0);
+    // No faster than the profile's limit: the rest of a fast turn waits for the next frames.
+    const double pace = look.lookLimit > 0 ? std::min(1.0, look.lookLimit * height * elapsed / std::hypot(m_lookX, m_lookY)) : 1.0;
+    const double part = std::min(edge, pace);
+    m_lookAtX += m_lookX * part;
+    m_lookAtY += m_lookY * part;
+    m_lookX -= m_lookX * part;
+    m_lookY -= m_lookY * part;
+    m_lookEdge = edge < 1.0 && edge <= pace;
+    // At most one drag's worth waits. More piled up during a long fast turn, and the camera kept
+    // turning after the mouse had stopped (#143).
+    const double wait = kLookReach * height;
+    if (const double most = std::max(std::abs(m_lookX), std::abs(m_lookY)); most > wait) {
+        m_lookX *= wait / most;
+        m_lookY *= wait / most;
+    }
 }
 
 void Mapper::Pointer(bool down, Point at) {
@@ -406,14 +488,29 @@ std::vector<Touch::Contact> Mapper::Frame(const RECT& content, SIZE display) {
                 f->target = {c.at.x + stick.x * c.radius * height / width, c.at.y + stick.y * c.radius};
             }
         } else if (c.kind == ControlKind::Look) {
-            Finger& f = m_fingers[kLook];
-            f.want = Looking() && !m_lookWaits;
+            // The mouse drags the look finger, or a held fire button's; then the look finger is up.
+            // After a shot it comes down once the fire finger has lifted: one finger at a time, as a
+            // thumb does it. The motion meanwhile waits.
+            const int fire = Firing();
+            const bool lifting = fire < 0 && Looking() && std::ranges::any_of(m_fingers, [this](const Finger& x) {
+                return x.down && x.owner >= 0 && m_profile.controls[static_cast<std::size_t>(x.owner)].kind == ControlKind::Fire;
+            });
+            m_fingers[kLook].want = Looking() && !m_lookWaits && fire < 0 && !lifting;
+            Finger& f = fire < 0 ? m_fingers[kLook] : *TapFinger(fire);
+            const Point start = fire < 0 ? c.at : m_profile.controls[static_cast<std::size_t>(fire)].at;
+            if (fire != m_fire) {  // another finger has the mouse: it goes on from where it is
+                m_lookAtX = f.down ? (f.target.x - start.x) * width : 0;
+                m_lookAtY = f.down ? (f.target.y - start.y) * height : 0;
+                m_lookEdge = false;
+                m_lookTime = 0;
+                m_fire = fire;
+            }
             LARGE_INTEGER tick;
             QueryPerformanceCounter(&tick);
             const double elapsed = m_lookTime ? std::clamp(Seconds(tick.QuadPart - m_lookTime), 0.0, kLookLongestStep) : kLookLongestStep;
             m_lookTime = f.want ? tick.QuadPart : 0;
             if (!f.want) {
-                m_lookX = m_lookY = 0;  // nothing waits once the mouse stops looking around
+                if (!lifting) m_lookX = m_lookY = 0;  // nothing waits once the mouse stops looking around
                 m_lookAtX = m_lookAtY = 0;
                 m_lookEdge = false;
             } else if (!f.down || f.relift) {
@@ -425,35 +522,9 @@ std::vector<Touch::Contact> Mapper::Frame(const RECT& content, SIZE display) {
                 m_lookAtX = m_lookAtY = 0;
                 m_lookEdge = false;
             } else if (m_lookX != 0 || m_lookY != 0) {
-                // The waiting motion, as far as the finger can go: it stops on the edge of its reach
-                // (a square around its start, cut by the edges of the game) and the rest waits for
-                // the next drag. A fast turn used to throw the motion away there, so the camera
-                // stood still (#137).
-                const double reach = kLookReach * height;
-                const double right = std::min(reach, (1.0 - kLookEdgeMargin - c.at.x) * width);
-                const double left = -std::min(reach, (c.at.x - kLookEdgeMargin) * width);
-                const double bottom = std::min(reach, (1.0 - kLookEdgeMargin - c.at.y) * height);
-                const double top = -std::min(reach, (c.at.y - kLookEdgeMargin) * height);
-                const auto room = [](double at, double step, double low, double high) {
-                    return step > 0 ? (high - at) / step : step < 0 ? (low - at) / step : 1.0;
-                };
-                const double edge = std::clamp(std::min(room(m_lookAtX, m_lookX, left, right), room(m_lookAtY, m_lookY, top, bottom)), 0.0, 1.0);
-                // No faster than the profile's limit: the rest of a fast turn waits for the next frames.
-                const double pace = c.lookLimit > 0 ? std::min(1.0, c.lookLimit * height * elapsed / std::hypot(m_lookX, m_lookY)) : 1.0;
-                const double part = std::min(edge, pace);
-                m_lookAtX += m_lookX * part;
-                m_lookAtY += m_lookY * part;
-                m_lookX -= m_lookX * part;
-                m_lookY -= m_lookY * part;
-                m_lookEdge = edge < 1.0 && edge <= pace;
-                // At most one drag's worth waits. More piled up during a long fast turn, and the
-                // camera kept turning after the mouse had stopped (#143).
-                if (const double most = std::max(std::abs(m_lookX), std::abs(m_lookY)); most > reach) {
-                    m_lookX *= reach / most;
-                    m_lookY *= reach / most;
-                }
+                Drag(start, c, fire < 0 ? kLookReach * height : 0, elapsed, width, height);
             }
-            f.target = {c.at.x + m_lookAtX / width, c.at.y + m_lookAtY / height};
+            f.target = {start.x + m_lookAtX / width, start.y + m_lookAtY / height};
         }
     }
     for (std::size_t s = kFirstTap; s < m_fingers.size(); ++s) {
@@ -488,7 +559,7 @@ std::vector<Touch::Contact> Mapper::Frame(const RECT& content, SIZE display) {
             contact.y = Scale(content.top + std::clamp(p.y, 0.0, 1.0) * height, display.cy);
             f.sent = p;
         };
-        if (s == kLook && f.down && f.relift && f.want) {
+        if ((s == kLook || (m_fire >= 0 && f.owner == m_fire)) && f.down && f.relift && f.want) {
             // Lifted where it is and down at its start in one frame: Android sees the touch end
             // and a new one begin at once (touch.cpp writes them in order). The move follows in
             // the next frame, as after every touch that begins.
@@ -527,6 +598,12 @@ std::vector<Touch::Contact> Mapper::Frame(const RECT& content, SIZE display) {
             if (f.down) f.aimed = f.aim;  // a skill aimed where it came down (the cursor on the hero)
         }
         if (s >= kFirstTap && !f.down && !f.want && !f.latched) {  // the tap's slot is free again
+            if (f.again > 0) {  // the next wheel notch
+                --f.again;
+                f.target = f.anchor;
+                f.want = f.latched = true;
+                continue;
+            }
             f.owner = -1;
             f.timed = f.swipe = f.arrived = f.aim = f.aimed = false;
         }
@@ -539,7 +616,10 @@ bool Mapper::Busy() const noexcept {
 }
 
 void Mapper::Reset() {
-    for (Finger& f : m_fingers) f.want = f.latched = f.timed = f.swipe = f.arrived = false;
+    for (Finger& f : m_fingers) {
+        f.want = f.latched = f.timed = f.swipe = f.arrived = false;
+        f.again = 0;
+    }
     for (Finger& f : m_fingers) f.aimed = true;  // a skill that aims lifts in the next frame too
     std::ranges::fill(m_controlHeld, false);
     for (Stick& stick : m_sticks) stick.up = stick.left = stick.down = stick.right = false;
@@ -550,6 +630,7 @@ void Mapper::Reset() {
     m_free = m_camera = false;
     m_lookX = m_lookY = 0;
     m_lookAtX = m_lookAtY = 0;
+    m_fire = -1;
     m_lookEdge = false;
     m_lookTime = 0;
 }

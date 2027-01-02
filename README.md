@@ -317,6 +317,7 @@ Microsoft's Android 13 vendor partition, SELinux **enforcing** and no manual twe
 | USB devices | one device at a time through **Android › USB devices** (Ctrl+U, from 0.3.9): USB serial adapters, FIDO security keys and WinUSB devices; tested with a CH341A serial adapter (WSA 2407 has no USB) |
 | SIM, SMS and MMS | in testing: a PC with a mobile broadband modem gives Android its SIM, its phone number when Windows knows it, network, SMS and MMS (messages in Android's SMS app, such as Google Messages; codes read by apps that sign in with a phone number; pictures in and out through the operator's MMS access point, opened by Windows next to the PC's own connection). No calls and no mobile data in Android: the PC has its own network. Without a modem Android shows no SIM (WSA 2407 has no telephony) |
 | Root for apps | `0` - root is uid 0 - confirmed on Windows with Windows Hello for every request, off by default; no Magisk needed, the images stay signed and unchanged. Optional instead: the official Magisk, or **KernelSU-Next** (from 0.3.7, x64; ARM64 as a preview: `su`, App Profiles and modules, see [KernelSU-Next mode](#kernelsu-next-mode)) |
+| Keyboard on the screen | the Windows touch keyboard opens when an Android app wants one and closes after it, when Windows' **Show the touch keyboard** is **Always** (#326); from WSA-Next 0.6.8 with the next Android image |
 | Keyboard and mouse in games | built-in kernel-level keymapper through `/dev/uinput` over Hyper-V socket (`wsa-touch`, 10 fingers, multi-monitor display association) and a Direct2D overlay on Windows; press `Ctrl+Shift+K` over any Android game to open the live editor and place tap buttons (hold or timed short press via scroll wheel), swipe gestures (draggable direction/distance and scroll-wheel duration), WASD joystick, up to four keyboard joysticks for local multiplayer, camera look and MOBA controls (the right mouse button walks the hero to the cursor, skills aim from the hero on the ground, corrected for the camera's slant, and cast on release) onto the screen, with `Ctrl+key` and `Shift+key` combinations, saved as per-package JSON profiles; camera toggles on `` ` ``, `LAlt` frees the cursor temporarily, `F12` toggles the key map; games that capture the cursor can get Android's own relative mouse (#140); `Ctrl+Shift+S` saves a screenshot at Android's resolution and `Ctrl+Shift+M` mutes WSA over any Android window (#216); managed under **Android › Keys and mouse in games** or `WSA-Next.exe keymapper on|off` |
 | Hide Android apps from Windows | **Android › Windows integration › Android apps in the Start menu and Settings** (`WSA-Next.exe apps-in-windows on\|off`): moves Android shortcuts out of the Start menu (Android Settings and Android Files included) and hides Android entries from **Settings › Apps › Installed apps** and Default apps while keeping apps installed and launchable from WSA-Next's Apps panel; turning it back on restores everything cleanly |
 | Android apps in one Start menu folder | **Android › Windows integration › Start menu folder for Android apps** (`WSA-Next.exe apps-folder <name>\|off`, #53): keeps the Start menu entries of all Android apps, including ones installed later, in one Start menu folder (default name `WSA-Next`, editable); `off` puts them back in the Start menu itself and removes the empty folder |
@@ -381,7 +382,10 @@ The package keeps Microsoft's identity (`MicrosoftCorporationII.WindowsSubsystem
 `WsaClient` and `WsaService` depend on it for `wsa://` links, notifications, Start menu entries
 of Android apps and the user data disk in the package's `LocalCache`. An existing WSA (from the
 Microsoft Store or another unpacked build) is replaced and the Android apps and their data stay.
-The install folder is `%ProgramFiles%\WSA-Next` unless another one is chosen.
+The install folder is `%ProgramFiles%\WSA-Next` unless another one is chosen. The first installation
+shows that folder and the place of Android's data before it downloads anything, and both can go to
+another drive (`--dir` and `--data-dir` on the command line, #321). The link that leads WSA to the
+data is made right after the package is registered, before Android's first start.
 
 Windows lets one user at a time register an unpacked package. When WSA is registered for
 another Windows user of the PC, an installation from that user's install folder updates the
@@ -398,8 +402,9 @@ WSA-Next.exe                         graphical interface (asks an administrator 
 WSA-Next.exe status                  Windows, Virtual Machine Platform, developer mode, installed WSA
 WSA-Next.exe check  [--source s]     what the release offers and what would be downloaded, and
                                      whether a newer WSA-Next is out
-WSA-Next.exe install [--source s] [--dir folder] [--yes] [--files-only] [--keep-downloads] [--older]
-                     [--nogapps|--google-play]
+WSA-Next.exe install [--source s] [--dir folder] [--data-dir folder] [--yes] [--files-only]
+                     [--keep-downloads] [--older] [--nogapps|--google-play]
+                                     --data-dir: where a new Android keeps its data
                                      --older: go back to a release older than the installed one
                                      (without it an older source is reported, not installed)
                                      --nogapps, --google-play: the variant without Google apps, or
@@ -445,6 +450,9 @@ WSA-Next.exe return-memory [on|off]  Android gives unused memory back to Windows
 WSA-Next.exe keymapper [on|off]      native /dev/uinput keymapper and live editor Ctrl+Shift+K
 WSA-Next.exe native-mouse [on|off]   Android's own mouse for games that capture the cursor (#140)
 WSA-Next.exe keep-camera [on|off]    a key map's camera stays as you left it when you return to the game (#317)
+WSA-Next.exe fullscreen-button [on|off]
+                                     a full screen button on the title bar of Android windows (on by default)
+WSA-Next.exe windows-share [on|off]  Android apps in Windows' own Share window (on by default)
 WSA-Next.exe screenshot              PNG of the Android app in front at Android's own resolution
 WSA-Next.exe screenshot-key [<key>|none|default]
                                      its key over Android windows (Ctrl+Shift+S); screenshot-folder [<folder>|default]
@@ -853,6 +861,25 @@ app…** (or `share --clipboard`, `share --text <text>`) does the same with a li
 that takes no shared text but opens such links, as YouTube does, opens the link. This needs
 Android 15.0.20261220.
 
+Windows' own **Share** window, the one Edge, File Explorer and Photos open, has **Android app** too:
+files, pictures, links and text go the same way, to the app you choose next. Windows lists only
+programs with a package identity there, so the background host registers a small package for your
+account, `wesmar.WSA-Next.Share`, that holds nothing but this entry and points at the installed
+`WSA-Next.exe`. A picture without a file, a screenshot for example, is saved as PNG in
+`%LOCALAPPDATA%\WSA-Next\Shared` first and stays there for a day, because an Android app reads it
+when it likes. The entry needs Windows 10 2004 or newer. **Android › Windows integration › Android
+apps in Windows' Share window** or `windows-share off` removes it, and so does uninstalling WSA-Next.
+
+#### A full screen button on Android windows
+
+F11 takes an Android window to full screen and back. The button beside the minimize button does the
+same with the mouse. `WsaClient.exe` draws the title bar itself, so the button is a small window of
+the background host laid over it: it asks the bar where its own buttons begin (`WM_NCHITTEST`),
+takes its colours from the bar, follows the window in front and sends it F11. In full screen WSA
+shows its own button to leave when the mouse is at the top edge. A window too narrow for it goes
+without. **Android › Windows integration › Full screen button on Android windows** or
+`fullscreen-button off` turns it off.
+
 #### Apps see files that other apps save
 
 An app that watches a folder in Android's storage, with `FileObserver` or `inotify`, got no word
@@ -1141,6 +1168,17 @@ flowchart LR
   modifier while pressing the key in the editor. `Ctrl+Q` and `Q` then do different things; while
   `Ctrl` is held, `Q` is only the combination's. A key with no combination for what is held stays
   the plain one's, so `Shift` held for running stops nothing.
+* **Mouse wheel** (D#223). A tap or a swipe can have the wheel as its key, `WheelUp` or `WheelDown`
+  in the file. Every notch is one touch; without a duration of its own it lasts 30 ms. Notches that
+  come while a touch is still down wait for it, four at most, so a fast spin does not keep tapping
+  after it ended. In the editor the wheel gives itself to a control without a key, with `Shift` held
+  to one that has a key. With the camera off, a game with a camera gets the wheel for its menus.
+* **Fire** (D#134). Many shooters turn no camera for a second finger while the first one rests on
+  the fire button. **+ Fire** goes on that button: while its key is down, the left mouse button at
+  first, the look finger is up and the mouse drags the fire finger instead. It can go to the edges
+  of the game, where it is lifted and put back on the button in one frame. The sensitivity is a
+  factor of the camera's. With the camera off it is an ordinary held button. WSA-Next 0.6.7 and
+  older can't read a key map with a fire control or the wheel in it.
 * **Several players at one keyboard** (#229). **+ Joystick** can be used up to four times, for games
   like local versus and party games that show a stick for every player. Each joystick has its own
   position, radius, keys and finger, so all of them move at the same time. The first gets `W A S D`.
@@ -1196,8 +1234,11 @@ flowchart LR
 * **Displays.** WSA gives every monitor an Android display of its own, one to one with its
   physical pixels, and the mapper follows the display the game's window is on.
 * **Key maps.** One JSON file per Android package in `%LOCALAPPDATA%\WSA-Next\keymaps`, removed
-  with "Remove everything". **Import a key map…**, **Open the key maps folder** and **How it
-  works** are in the same submenu.
+  with "Remove everything". A game can have up to four (D#223): **+ Key map** in the editor copies the
+  one on the screen, `Ctrl+Shift+1` to `Ctrl+Shift+4` in the game choose one, and the last choice is
+  remembered. The others are `<package>-2.json` to `<package>-4.json`, and a deleted one stays as
+  `.bak`. A game with a single key map has those combinations for itself. **Import a key map…**,
+  **Open the key maps folder** and **How it works** are in the same submenu.
 * **Screenshot and mute keys** (discussion #216). Two keys work over every Android window, with
   the keymapper on or off, and the app never gets them: `Ctrl+Shift+S` saves a PNG of the app in
   front at Android's own resolution, without WSA's title bar (the window's pixels are Android's
@@ -2007,17 +2048,17 @@ in [android/tools/asm](android/tools/asm), with comments, so you can read what g
 
 | Layer | Patches | Size |
 |---|---|---|
-| Android 15 (AOSP) | [88 in 25 projects](android/patches) | 4,497 changed lines, and new time zone data |
+| Android 15 (AOSP) | [89 in 25 projects](android/patches) | 4,532 changed lines, and new time zone data |
 | Linux 6.18 kernel | [9, and 4 for KernelSU-Next](android/tools/kernel) | 3,368 changed lines |
 | ANGLE and Mesa's Dozen | [8](graphics/patches) | 5,103 changed lines |
-| Google's ARM64 translator | `libndk_translation.so`: 16 patches in x86_64 assembly | 1240 instructions in 65 places |
+| Google's ARM64 translator | `libndk_translation.so`: 17 patches in x86_64 assembly | 1251 instructions in 66 places |
 | WSA's 32-bit video decoder | `libstagefrighthw.so`: i386 assembly | 218 instructions in 13 places |
 | WSA's codecs on Windows | `WSACodecs.dll`: x86_64 assembly | 52 instructions in 2 places |
 | WSA's graphics host | `gfxstream_backend.dll`: x86_64 and ARM64 assembly, a few shader words, one feature name | 144 instructions in 14 places on x64, 106 in 10 on ARM64 |
 | WSA's device host | `wsldevicehost.dll`: x86_64 and ARM64 assembly | 21 instructions in 8 places on x64, 21 in 9 on ARM64 |
 | WSA's own program | `WsaClient.exe`: x86_64 and ARM64 assembly | 212 instructions in 14 places on x64, 201 in 21 on ARM64 |
 
-The assembly sources come to 2215 instructions in 156 places (counted on 2026-12-31). This is how
+The assembly sources come to 2226 instructions in 157 places (counted on 2027-01-02). This is how
 they get into a release:
 
 ```mermaid
@@ -2160,6 +2201,7 @@ where possible.
 | `frameworks/base` 0023 WindowManager: say when a task can be neither seen nor touched | Some apps start a short-lived activity that is meant to be invisible, with a transparent theme and `FLAG_NOT_TOUCHABLE`, for work Android allows only while an activity of the app is visible. WSA gave each such task a Windows window of its own, all black (#196). `TaskInfo.isPassThrough` is true while every activity in a task is transparent and none of its visible windows takes touches, and the task organizer hears when that changes. WSA's SystemUI makes no Windows window for such a task until then; Android still treats the activity as visible, so its work goes on. |
 | `frameworks/base` 0024 Fingerprint: the lock screen is known without a session | A fingerprint request says `KEYGUARD` only while there is a keyguard session. SystemUI can listen without one, and its request then had no reason at all. The HAL waits for the lock screen to be shown only for `KEYGUARD`, so Windows Hello was asked before the lock screen was there. Noticed by @Merlinox95 in discussion #24. SystemUI's own requests now always say `KEYGUARD`; the requests of apps stay as they are. |
 | `frameworks/base` 0025 WM: an empty window takes no touches from its task | The menu of a modified game was a window of its own, 0 px wide while hidden, and it took every click in the game unless the game was in full screen (#298, reported by @glassedguy-spec). In a freeform task Android 15 takes the touchable region of a window from its surface, and a surface without a buffer has the bounds of its parent, the whole task. A window without a width or height now keeps the region of its frame, which is empty. A modal window still takes the touches of the whole task, as on a phone. |
+| `frameworks/base` 0026 IME: tell WSA-Next when an app wants a keyboard | WSA's input method passes on what is typed on Windows and has no keys of its own, so the keyboard on the screen is the Windows touch keyboard, and nothing asked for it (#326). `ImeVisibilityStateComputer` knows when an app wants a keyboard and sets `sys.wsa.keyboard`; `wsa-touch` waits for that property and tells the background host, which opens and closes the Windows keyboard when its setting is **Always** |
 | `frameworks/native` 0007 EGL: core OpenGL ES names from their extension, no garbage from unimplemented calls | Firefox flashed its page white a few times after every start (#123): WebRender loads the OpenGL ES 3.2 name `glGetGraphicsResetStatus`, WSA's driver has only `glGetGraphicsResetStatusEXT`, and the loader's stand-in `gl_unimplemented` returned nothing, so Firefox read a garbage status as a GPU reset. The loader now tries the `EXT` and `KHR` postfixes as it does `OES`, and the stand-in returns zero. |
 | `frameworks/native` 0008 EGL: `GL_EXT_multisampled_render_to_texture` for Unity, emulated as ANGLE does | MONOPOLY GO stayed black: Unity 6 URP antialiases only through `GL_EXT_multisampled_render_to_texture`, and WSA's OpenGL ES driver multisamples renderbuffers but does not have the extension, so every frame failed ("Attachment 0 was created with 1 samples but 2 samples were requested"). libEGL now emulates it in Unity's contexts (threads `UnityMain`, `UnityGfxDeviceW`), the way ANGLE does on GPUs without tiles: a multisample renderbuffer stands in for the texture, and a blit resolves it into the texture when the app binds another framebuffer, reads from it, deletes it or calls `glFinish`; `glInvalidateFramebuffer` skips the resolve. Other apps keep the driver as it is. `debug.wsa.msrtt=1` turns it on for every OpenGL ES 3 context, `0` off. |
 | `external/angle` 0001 Vulkan: `GL_EXT_multisampled_render_to_texture` on Dozen | Android's ANGLE emulates the extension only on tilers. An app put on ANGLE over Vulkan for apps (Dozen) now gets it too, resolved at the end of each render pass as on desktop GPUs, so Unity 6 URP games draw there as well. |
@@ -2752,6 +2794,13 @@ Android 16 (API 36), which apps call only after checking the Android version.
   room. It cannot go higher, because translated code reaches the translator's entry points with 32-bit
   jumps. A small ARM64 program that rewrites one function over and over brings the same end within
   seconds, and runs through with the patch.
+* A seventeenth patch answers an app that asks for a seccomp filter (#338, Free Fire). Before the
+  translator hands such a filter to Linux, it replaces the number in every comparison with the x86_64
+  number of that ARM64 system call, in the app's own memory. Most filters first compare the processor
+  architecture, the translator took that constant for a system call as well, found no such call and
+  ended the app with `Unsupported guest syscall number in PR_SET_SECCOMP`. A filter for ARM64 cannot
+  work on an x86_64 kernel anyway, so Android already answers "not implemented" to translated apps
+  (`frameworks/base` 0004). Now the translator gives that answer itself and leaves the filter alone.
 * Apps that bundle their own arm64 Chromium WebView (Alipay and other Ant apps) load the
   platform's `libwebviewchromium_plat_support.so`. Google's proxy for it stubs every function,
   because only webview.apk is expected to load it, so `JNI_OnLoad` aborted the app. Our proxy

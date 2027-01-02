@@ -146,6 +146,8 @@
 #define IDS_MI_DEBUG_MODE                11117
 #define IDS_MI_KEEP_CAMERA               11118
 #define IDS_MI_ARM32                     11119
+#define IDS_MI_FULLSCREEN_BUTTON         11120
+#define IDS_MI_WINDOWS_SHARE             11121
 // Buttons and labels
 #define IDS_BTN_INSTALL                  12000
 #define IDS_BTN_UPDATE                   12001
@@ -388,6 +390,7 @@
 #define IDS_PLACE_ANDROID                15104
 #define IDS_PLACE_DATA                   15105
 #define IDS_PLACE_USUAL                  15106
+#define IDS_KEYMAP_KEEP_BOTH             15107
 // Installation (core)
 #define IDS_PHASE_CHECKING               16000
 #define IDS_PHASE_DOWNLOAD               16001
@@ -562,6 +565,10 @@
 #define IDS_LOG_ARM32_OFF                17131
 #define IDS_LOG_ARM32_UNSUPPORTED        17132
 #define IDS_LOG_ARM32_FAILED             17133
+#define IDS_LOG_FULLSCREEN_BUTTON_ON     17134
+#define IDS_LOG_FULLSCREEN_BUTTON_OFF    17135
+#define IDS_LOG_WINDOWS_SHARE_ON         17136
+#define IDS_LOG_WINDOWS_SHARE_OFF        17137
 // Errors (network, files, archives)
 #define IDS_HTTPS_ONLY                   18000
 #define IDS_HTTP_STATUS                  18001
@@ -714,6 +721,8 @@
 #define IDS_SHARE_TEXT_LONG              19142
 #define IDS_SHARE_TEXT_OLD               19143
 #define IDS_SHARE_TEXT_REFUSED           19144
+#define IDS_SHARE_NOTHING                19147
+#define IDS_FULLSCREEN_TIP               19148
 #define IDS_APK_ARM32_OFF                19145
 
 // The apps panel (gui/AppsPanel)
@@ -807,6 +816,17 @@
 #define IDS_KM_PAD_HELP                  19445
 #define IDS_KM_TUNE_TURN_LIMIT           19446
 #define IDS_KM_CAMERA_OFF                19447
+#define IDS_KM_FIRE                      19448
+#define IDS_KM_FIRE_HELP                 19449
+#define IDS_KM_FIRE_MORE                 19450
+#define IDS_KM_NEW_KEY_HELP              19451
+#define IDS_KM_WHEEL_HELP                19452
+#define IDS_KM_WHEEL_KEY_HELP            19453
+#define IDS_KM_MAP                       19454
+#define IDS_KM_ADD_MAP                   19455
+#define IDS_KM_DELETE_MAP                19456
+#define IDS_KM_MAP_HELP                  19457
+#define IDS_KM_TUNE_FIRE                 19458
 
 // USB devices (gui/UsbDialog)
 #define IDC_USB_LIST                     4203

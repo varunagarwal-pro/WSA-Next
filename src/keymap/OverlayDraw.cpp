@@ -38,9 +38,9 @@ std::wstring Label(const Control& ctl) {
     return label + KeyLabel(ctl.key);
 }
 
-// Drawn as a small mouse: a button with no modifiers.
+// Drawn as a small mouse: a button or the wheel, with no modifiers.
 bool MouseIcon(const Control& ctl) noexcept {
-    return !ctl.mods && (ctl.key == VK_LBUTTON || ctl.key == VK_RBUTTON || ctl.key == VK_MBUTTON);
+    return !ctl.mods && (ctl.key == VK_LBUTTON || ctl.key == VK_RBUTTON || ctl.key == VK_MBUTTON || WheelKey(ctl.key));
 }
 
 }  // namespace
@@ -68,8 +68,17 @@ D2D1_RECT_F Overlay::Impl::TapRect(Canvas& c, const Control& ctl) {
     return {at.x - half, at.y - r, at.x + half, at.y + r};
 }
 
-// A small mouse with the button that is pressed filled in.
+// A small mouse with the button that is pressed filled in; the wheel with an arrow its way.
 void Overlay::Impl::DrawMouse(Canvas& c, D2D1_POINT_2F at, unsigned button, float alpha) {
+    if (WheelKey(button)) {
+        const float way = button == kWheelUp ? -1.0f : 1.0f, x = at.x + fonts.F(9), head = fonts.F(3.5f);
+        const D2D1_POINT_2F tip{x, at.y + way * fonts.F(7)};
+        c.Line({x, at.y - way * fonts.F(7)}, tip, kGreen, fonts.F(1.8f));
+        c.Line(tip, {x - head, tip.y - way * head}, kGreen, fonts.F(1.8f));
+        c.Line(tip, {x + head, tip.y - way * head}, kGreen, fonts.F(1.8f));
+        at.x -= fonts.F(4);
+        button = VK_MBUTTON;
+    }
     const float w = fonts.F(12), h = fonts.F(17), split = fonts.F(7);
     const D2D1_RECT_F body{at.x - w / 2, at.y - h / 2, at.x + w / 2, at.y + h / 2};
     const D2D1_COLOR_F white = Ui::White(alpha);
@@ -168,6 +177,21 @@ void Overlay::Impl::DrawControl(Canvas& c, const Control& ctl, float alpha, bool
                {at.x - radius, at.y - radius, at.x + radius, at.y + radius}, Font::Caption, Ui::White(alpha), Ui::Align::Center);
         break;
     }
+    case ControlKind::Fire: {
+        // Its key on the button, and four arrowheads around it: this finger also turns the camera.
+        const D2D1_RECT_F rect = TapRect(c, ctl);
+        c.Fill(rect, Ui::Black(0.5f * alpha), r);
+        target->DrawRoundedRectangle(D2D1::RoundedRect(rect, r, r), Brush(edge), stroke);
+        DrawKey(c, ctl, rect, alpha);
+        const float half = (rect.right - rect.left) / 2, head = fonts.F(4.5f), gap = fonts.F(5);
+        const auto arrow = [&](float dx, float dy) {
+            const D2D1_POINT_2F tip{at.x + dx * (half + gap + head), at.y + dy * (r + gap + head)};
+            c.Line(tip, {tip.x - dx * head + dy * head, tip.y - dy * head + dx * head}, edge, fonts.F(1.8f));
+            c.Line(tip, {tip.x - dx * head - dy * head, tip.y - dy * head - dx * head}, edge, fonts.F(1.8f));
+        };
+        arrow(0, -1), arrow(1, 0), arrow(0, 1), arrow(-1, 0);
+        break;
+    }
     case ControlKind::Look: {
         c.Circle(at, r, Ui::Black(0.45f * alpha));
         Ring(at, r, edge, stroke);
@@ -261,12 +285,17 @@ void Overlay::Impl::LayoutToolbar(Canvas& c) {
     toolbar.push_back({{}, Action::AddSwipe, L"+  " + Text::Get(IDS_KM_SWIPE)});
     toolbar.push_back({{}, Action::AddJoystick, L"+  " + Text::Get(IDS_KM_JOYSTICK), p.Joysticks() < kMaxJoysticks});
     toolbar.push_back({{}, Action::AddLook, L"+  " + Text::Get(IDS_KM_LOOK), !has(ControlKind::Look)});
+    toolbar.push_back({{}, Action::AddFire, L"+  " + Text::Get(IDS_KM_FIRE)});
     toolbar.push_back({{}, Action::AddMoba, L"+  " + Text::Get(IDS_KM_MOBA), !p.Walks()});
     toolbar.push_back({{}, Action::AddSkill, L"+  " + Text::Get(IDS_KM_SKILL)});
     toolbar.push_back({{}, Action::AddPad, L"+  " + Text::Get(IDS_KM_PAD), !has(ControlKind::PadLeft) || !has(ControlKind::PadRight)});
     toolbar.push_back({{}, Action::Tune, Text::Get(IDS_KM_TUNE), heroChosen || selected >= 0, tuning.has_value()});
     toolbar.push_back({{}, Action::Hints, Text::Get(IDS_KM_HINTS), true, p.hints, true});
     toolbar.push_back({{}, Action::Delete, Text::Get(IDS_KM_DELETE), selected >= 0});
+    const std::size_t count = maps.maps.size();
+    if (count > 1) toolbar.push_back({{}, Action::NextMap, Text::Format(IDS_KM_MAP, std::format(L"{}/{}", maps.shown + 1, count))});
+    toolbar.push_back({{}, Action::AddMap, L"+  " + Text::Get(IDS_KM_ADD_MAP), count < static_cast<std::size_t>(kMaxMaps)});
+    if (count > 1) toolbar.push_back({{}, Action::DeleteMap, Text::Format(IDS_KM_DELETE_MAP, maps.shown + 1)});
     toolbar.push_back({{}, Action::Cancel, Text::Get(IDS_CANCEL)});
     toolbar.push_back({{}, Action::Save, Text::Get(IDS_KM_SAVE), true, false, false, true});
     const float pad = fonts.F(14), gap = fonts.F(6), height = fonts.F(34), box = fonts.F(14), margin = fonts.F(8);
@@ -327,13 +356,18 @@ std::wstring Overlay::Impl::HelpText() const {
     const Control& ctl = edit->controls[static_cast<std::size_t>(selected)];
     switch (ctl.kind) {
     case ControlKind::Tap:
+        if (!ctl.key) return Text::Get(IDS_KM_NEW_KEY_HELP);
+        if (WheelKey(ctl.key)) return Text::Get(IDS_KM_WHEEL_HELP);
         return Text::Format(IDS_KM_TAP_HELP, ctl.durationMs > 0 ? std::format(L"{} ms", ctl.durationMs) : Text::Get(IDS_KM_HOLD));
     case ControlKind::Swipe:
+        if (!ctl.key) return Text::Get(IDS_KM_NEW_KEY_HELP);
+        if (WheelKey(ctl.key)) return Text::Get(IDS_KM_WHEEL_HELP);
         return Text::Format(IDS_KM_SWIPE_HELP, ctl.durationMs > 0 ? ctl.durationMs : kDefaultSwipeMs);
     case ControlKind::Joystick:
         if (assign >= 0) return Text::Get(IDS_KM_PRESS_UP + static_cast<UINT>(assign));
         return Text::Get(ctl.walk ? IDS_KM_WALK_HELP : IDS_KM_JOYSTICK_HELP);
     case ControlKind::Look: return Text::Format(IDS_KM_LOOK_HELP, KeyLabel(ctl.key), std::format(L"{:.1f}", ctl.sensitivity));
+    case ControlKind::Fire: return Text::Format(IDS_KM_FIRE_HELP, std::format(L"{:.2f}", ctl.sensitivity));
     case ControlKind::Skill: return Text::Format(IDS_KM_SKILL_HELP, std::format(L"{:.2f}", ctl.radius));
     case ControlKind::PadLeft:
     case ControlKind::PadRight: return Text::Get(IDS_KM_PAD_HELP);
@@ -344,11 +378,18 @@ std::wstring Overlay::Impl::HelpText() const {
 // More lines of help for the chosen control, under the first.
 std::vector<std::wstring> Overlay::Impl::MoreHelp() const {
     if (heroChosen) return {};
-    if (selected < 0) return {Text::Get(IDS_KM_TUNE_HELP)};
+    if (selected < 0) {
+        if (const std::size_t count = maps.maps.size(); count > 1)
+            return {Text::Format(IDS_KM_MAP_HELP, std::format(L"Ctrl+Shift+1…{}", count)), Text::Get(IDS_KM_TUNE_HELP)};
+        return {Text::Get(IDS_KM_TUNE_HELP)};
+    }
     const Control& ctl = edit->controls[static_cast<std::size_t>(selected)];
     std::vector<std::wstring> more;
     if (ctl.kind == ControlKind::Skill) more.push_back(Text::Format(IDS_KM_SLANT_HELP, std::format(L"{:.2f}", edit->perspective)));
-    if (Keyed(ctl)) more.push_back(Text::Get(IDS_KM_CHORD_HELP));
+    if (ctl.kind == ControlKind::Fire) more.push_back(Text::Get(IDS_KM_FIRE_MORE));
+    if ((ctl.kind == ControlKind::Tap || ctl.kind == ControlKind::Swipe) && ctl.key && !WheelKey(ctl.key))
+        more.push_back(Text::Get(IDS_KM_WHEEL_KEY_HELP));
+    if (Keyed(ctl) && !WheelKey(ctl.key)) more.push_back(Text::Get(IDS_KM_CHORD_HELP));
     else if (ctl.kind == ControlKind::Joystick && ctl.walk && assign < 0)
         more.push_back(Text::Get(HasKeys(ctl) ? IDS_KM_JOYSTICK_HELP : IDS_KM_WALK_KEYS_HELP));
     return more;
@@ -423,7 +464,8 @@ void Overlay::Impl::DrawPlay(Canvas& c) {
             Oval(Pos(play.hero), RangeRadii(play, play.controls[static_cast<std::size_t>(aiming)]), green, fonts.F(1.6f));
         }
     }
-    if (cameraOff) DrawCameraOff(c);
+    if (!notice.empty()) DrawLine(c, notice);
+    else if (cameraOff) DrawCameraOff(c);
 }
 
 // The game came to the front and its camera is off: until a click or the camera's key, which key
@@ -433,7 +475,11 @@ void Overlay::Impl::DrawCameraOff(Canvas& c) {
     if (look == play.controls.end() || !look->key) return;
     std::wstring key = KeyLabel(look->key);
     if (key == L"`") key += L" (~)";  // alone it looks like a speck, and the key has both on it
-    const std::wstring text = Text::Format(IDS_KM_CAMERA_OFF, key);
+    DrawLine(c, Text::Format(IDS_KM_CAMERA_OFF, key));
+}
+
+// One line of text at the top of the game.
+void Overlay::Impl::DrawLine(Canvas& c, const std::wstring& text) {
     const float margin = fonts.F(8), inset = fonts.F(12);
     const float width = std::min(c.Width(text, Font::Body) + 2 * inset + fonts.F(8), W() - 2 * margin), span = width - 2 * inset;
     if (span <= 0) return;

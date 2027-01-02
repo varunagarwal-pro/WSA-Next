@@ -371,7 +371,7 @@ void Shortcuts::ToggleMute() { m_worker->Queue({true, {}}); }
 Chord ShortcutChord(std::wstring_view name) {
     const Chord chord = ChordFromName(name);
     const unsigned key = chord.key;
-    const bool usable = key && !PadKey(key) && !ModifierKey(key) && key != VK_MENU && key != VK_LMENU && key != VK_RMENU &&
+    const bool usable = key && !PadKey(key) && !WheelKey(key) && !ModifierKey(key) && key != VK_MENU && key != VK_LMENU && key != VK_RMENU &&
                         key != VK_LBUTTON && key != VK_RBUTTON && key != VK_MBUTTON && key != VK_XBUTTON1 && key != VK_XBUTTON2 &&
                         !(key == 'K' && chord.mods == (kCtrl | kShift));  // the key map editor's
     return usable ? chord : Chord{};

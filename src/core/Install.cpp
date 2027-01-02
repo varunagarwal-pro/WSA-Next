@@ -5,6 +5,7 @@
 #include "core/Update.h"
 #include "install/Package.h"
 #include "install/Setup.h"
+#include "install/ShareTarget.h"
 #include "install/Thumbnails.h"
 #include "install/Traces.h"
 #include "install/Unpack.h"
@@ -200,6 +201,7 @@ Result<> InstallHost(const fs::path& folder, InstalledState& state, bool thisUse
         }
         InstallThumbnails(self.parent_path() / Install::kThumbnailDll, host);
     }
+    Install::MakeSharePicture(host);
     Install::CancelPendingDeletions(host);  // left by an older WSA-Next removed before this installation
     if (fs::equivalent(folder, host, ec)) {
         state.entries[L"host"] = {Config::kExeName, L"language"};

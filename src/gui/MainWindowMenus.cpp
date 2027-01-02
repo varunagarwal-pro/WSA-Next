@@ -97,6 +97,8 @@ void MainWindow::BuildMenus() {
     item(integration, CmdAppsInWindows, IDS_MI_APPS_IN_WINDOWS);
     item(integration, CmdAppsFolder, IDS_MI_APPS_FOLDER);
     item(integration, CmdWebLinks, IDS_MI_WEB_LINKS);
+    item(integration, CmdFullScreenButton, IDS_MI_FULLSCREEN_BUTTON);
+    item(integration, CmdWindowsShare, IDS_MI_WINDOWS_SHARE);
     m.AddSeparator(integration);
     item(integration, CmdShareClipboard, IDS_MI_SHARE_CLIPBOARD);
     item(integration, CmdAndroidProxy, IDS_MI_ANDROID_PROXY);
@@ -324,6 +326,8 @@ void MainWindow::ApplyMenuState(HMENU menu) const {
             case CmdRunNeeded: checked = running == Install::SubsystemResources::AsNeeded; break;
             case CmdKeymapper: checked = Host::KeymapperEnabled(); break;
             case CmdNativeMouse: checked = Host::NativeMouseEnabled(); break;
+            case CmdFullScreenButton: checked = Host::FullScreenButtonEnabled(); break;
+            case CmdWindowsShare: checked = Host::WindowsShareEnabled(); break;
             case CmdKeepCamera: checked = Host::KeepCameraEnabled(); break;
             case CmdAppsInWindows: checked = Host::AppsInWindowsEnabled(); break;
             case CmdAppsFolder: checked = !Host::AppsFolder().empty(); break;

@@ -4,6 +4,7 @@
 #include "keymap/Pad.h"
 #include "bluetooth/Log.h"
 #include "support/Json.h"
+#include "support/Settings.h"
 #include <algorithm>
 #include <array>
 #include <cwctype>
@@ -41,6 +42,7 @@ constexpr std::array kNamedKeys{
     NamedKey{L"Comma", VK_OEM_COMMA},     NamedKey{L"Minus", VK_OEM_MINUS},     NamedKey{L"Period", VK_OEM_PERIOD},
     NamedKey{L"Slash", VK_OEM_2},         NamedKey{L"Grave", VK_OEM_3},         NamedKey{L"LBracket", VK_OEM_4},
     NamedKey{L"Backslash", VK_OEM_5},     NamedKey{L"RBracket", VK_OEM_6},      NamedKey{L"Quote", VK_OEM_7},
+    NamedKey{L"WheelUp", kWheelUp},       NamedKey{L"WheelDown", kWheelDown},
 };
 
 const wchar_t* KindName(ControlKind kind) {
@@ -49,13 +51,24 @@ const wchar_t* KindName(ControlKind kind) {
     case ControlKind::Joystick: return L"joystick";
     case ControlKind::Look: return L"look";
     case ControlKind::Skill: return L"skill";
+    case ControlKind::Fire: return L"fire";
     case ControlKind::PadLeft: return L"padLeft";
     case ControlKind::PadRight: return L"padRight";
     default: return L"tap";
     }
 }
 
-std::filesystem::path ProfilePath(std::wstring_view package) { return ProfileFolder() / (std::wstring(package) + L".json"); }
+// The value with the games that play another key map than their first: "package=2" each.
+constexpr wchar_t kActiveSetting[] = L"KeymapActive";
+
+std::filesystem::path ProfilePath(std::wstring_view package, int number) {
+    return ProfileFolder() / (number > 1 ? std::format(L"{}-{}.json", package, number) : std::format(L"{}.json", package));
+}
+
+std::string FileText(const std::filesystem::path& path) {
+    std::ifstream in(path, std::ios::binary);
+    return {std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
+}
 
 // A package name can be a file name only when it is one (it comes from a window class).
 bool SafeFileName(std::wstring_view package) {
@@ -69,18 +82,19 @@ Result<Point> PointOf(const Json::Value& control, std::size_t index) {
     return Point{*x, *y};
 }
 
+// A key that is held or switches something: the wheel cannot, its notches are taps and swipes only.
 Result<unsigned> KeyOf(const Json::Value& value, std::wstring_view what) {
     const auto name = value.String();
     const unsigned key = name ? KeyFromName(*name) : 0;
-    if (!key) return Fail(std::format(L"{}: unknown key \"{}\"", what, name.value_or(L"")));
+    if (!key || WheelKey(key)) return Fail(std::format(L"{}: unknown key \"{}\"", what, name.value_or(L"")));
     return key;
 }
 
-// A tap's, a swipe's or a skill's key, maybe with Ctrl and Shift ("Ctrl+Q").
-Result<Chord> ChordOf(const Json::Value& value, std::wstring_view what) {
+// The key of a control with one (Keyed), maybe with Ctrl and Shift ("Ctrl+Q").
+Result<Chord> ChordOf(const Json::Value& value, std::wstring_view what, bool wheel = false) {
     const auto name = value.String();
     const Chord chord = name ? ChordFromName(*name) : Chord{};
-    if (!chord.key) return Fail(std::format(L"{}: unknown key \"{}\"", what, name.value_or(L"")));
+    if (!chord.key || (WheelKey(chord.key) && !wheel)) return Fail(std::format(L"{}: unknown key \"{}\"", what, name.value_or(L"")));
     return chord;
 }
 
@@ -91,7 +105,8 @@ bool Profile::Looks() const noexcept {
 }
 
 bool Keyed(const Control& control) noexcept {
-    return control.kind == ControlKind::Tap || control.kind == ControlKind::Swipe || control.kind == ControlKind::Skill;
+    return control.kind == ControlKind::Tap || control.kind == ControlKind::Swipe || control.kind == ControlKind::Skill ||
+           control.kind == ControlKind::Fire;
 }
 
 bool HasKeys(const Control& joystick) noexcept { return joystick.up || joystick.left || joystick.down || joystick.right; }
@@ -163,7 +178,7 @@ Chord ChordFromName(std::wstring_view name) {
     }
     chord.key = KeyFromName(name);
     // A combination is Ctrl or Shift with another key: "Ctrl+Shift" alone is two modifiers.
-    if (chord.mods && (ModifierKey(chord.key) || PadKey(chord.key))) return {};
+    if (chord.mods && (ModifierKey(chord.key) || PadKey(chord.key) || WheelKey(chord.key))) return {};
     return chord;
 }
 
@@ -225,7 +240,7 @@ Result<Profile> ParseProfile(std::string_view utf8) {
         if (!at) return Fail(at.error());
         control.at = *at;
         if (type == L"tap") {
-            auto key = ChordOf(item[L"key"], std::format(L"control {}", i + 1));
+            auto key = ChordOf(item[L"key"], std::format(L"control {}", i + 1), true);
             if (!key) return Fail(key.error());
             control.key = key->key;
             control.mods = key->mods;
@@ -237,7 +252,7 @@ Result<Profile> ParseProfile(std::string_view utf8) {
             }
         } else if (type == L"swipe") {
             control.kind = ControlKind::Swipe;
-            auto key = ChordOf(item[L"key"], std::format(L"control {}", i + 1));
+            auto key = ChordOf(item[L"key"], std::format(L"control {}", i + 1), true);
             if (!key) return Fail(key.error());
             control.key = key->key;
             control.mods = key->mods;
@@ -310,6 +325,17 @@ Result<Profile> ParseProfile(std::string_view utf8) {
                     return Fail(std::format(L"control {}: range from {} to {}", i + 1, kMinSkillRange, kMaxSkillRange));
                 control.range = *r;
             }
+        } else if (type == L"fire") {
+            control.kind = ControlKind::Fire;
+            control.sensitivity = kDefaultFireSensitivity;
+            auto key = ChordOf(item[L"key"], std::format(L"control {}", i + 1));
+            if (!key) return Fail(key.error());
+            control.key = key->key;
+            control.mods = key->mods;
+            if (const auto s = item[L"sensitivity"].Double(); s && *s != 0) {
+                if (*s < 0 || *s > 20) return Fail(std::format(L"control {}: sensitivity above 0, at most 20", i + 1));
+                control.sensitivity = *s;
+            }
         } else if (type == L"look") {
             control.kind = ControlKind::Look;
             control.key = kCameraKey;
@@ -368,6 +394,10 @@ std::string WriteProfile(const Profile& profile) {
             item[L"radius"] = Json::Value::Real(c.radius);
             item[L"range"] = Json::Value::Real(c.range);
         }
+        if (c.kind == ControlKind::Fire) {
+            item[L"key"] = ChordName(c.key, c.mods);
+            item[L"sensitivity"] = Json::Value::Real(c.sensitivity);
+        }
         if (AnalogStick(c.kind)) item[L"radius"] = Json::Value::Real(c.radius);
         if (c.kind == ControlKind::Look) {
             item[L"key"] = KeyName(c.key);
@@ -390,15 +420,16 @@ std::string WriteProfile(const Profile& profile) {
     return Json::Write(root);
 }
 
-Result<Profile> LoadProfile(std::wstring_view package) {
+Result<Profile> LoadProfile(std::wstring_view package, int number) {
     if (!SafeFileName(package)) return Fail(std::format(L"\"{}\" is not a package name", package));
-    const auto path = ProfilePath(package);
+    const auto path = ProfilePath(package, number);
     std::ifstream in(path, std::ios::binary);
     if (!in) return Fail(std::format(L"no key map for {} ({})", package, path.wstring()));
     const std::string text{std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
     auto profile = ParseProfile(text);
     if (!profile) return Fail(std::format(L"{}: {}", path.wstring(), profile.error()));
     profile->package = package;
+    profile->number = number;
     // WSA-Next up to 0.2.7 wrote every fraction as 0 (#89): all its controls sit in the corner. Their
     // keys stay; they are spread across the game, to be moved into place in the editor.
     auto& controls = profile->controls;
@@ -416,7 +447,7 @@ Result<> SaveProfile(const Profile& profile) {
     if (!SafeFileName(profile.package)) return Fail(std::format(L"\"{}\" is not a package name", profile.package));
     std::error_code ec;
     std::filesystem::create_directories(ProfileFolder(), ec);
-    const auto path = ProfilePath(profile.package);
+    const auto path = ProfilePath(profile.package, profile.number);
     auto temp = path;
     temp += L".new";
     {
@@ -430,6 +461,69 @@ Result<> SaveProfile(const Profile& profile) {
     if (ReplaceFileW(path.c_str(), temp.c_str(), backup.c_str(), REPLACEFILE_IGNORE_MERGE_ERRORS, nullptr, nullptr)) return {};
     // The first save (nothing to replace yet), or a replace that failed part way: the plain move.
     if (!MoveFileExW(temp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING)) return Fail(ErrorText(path.wstring(), GetLastError()));
+    return {};
+}
+
+std::vector<int> ProfileNumbers(std::wstring_view package) {
+    std::vector<int> numbers;
+    if (!SafeFileName(package)) return numbers;
+    for (int n = 1; n <= kMaxMaps; ++n) {
+        if (GetFileAttributesW(ProfilePath(package, n).c_str()) != INVALID_FILE_ATTRIBUTES) numbers.push_back(n);
+    }
+    return numbers;
+}
+
+int ActiveProfile(std::wstring_view package) {
+    const auto numbers = ProfileNumbers(package);
+    const std::wstring name = std::wstring(package) + L"=";
+    for (const std::wstring& item : Settings::ReadList(kActiveSetting)) {
+        if (!item.starts_with(name) || item.size() != name.size() + 1) continue;
+        if (const int number = item.back() - L'0'; std::ranges::contains(numbers, number)) return number;
+    }
+    return numbers.empty() ? 1 : numbers.front();
+}
+
+void SetActiveProfile(std::wstring_view package, int number) {
+    if (ActiveProfile(package) == number) return;
+    const std::wstring name = std::wstring(package) + L"=";
+    auto items = Settings::ReadList(kActiveSetting);
+    std::erase_if(items, [&name](const std::wstring& item) { return item.starts_with(name); });
+    if (number != 1) items.push_back(name + std::to_wstring(number));
+    Settings::WriteList(kActiveSetting, items);
+}
+
+KeyMaps LoadProfiles(std::wstring_view package) {
+    KeyMaps all;
+    const int active = ActiveProfile(package);
+    for (const int number : ProfileNumbers(package)) {
+        auto profile = LoadProfile(package, number);
+        if (!profile) {
+            Bt::Log("keymapper: {}", ToUtf8(profile.error()));
+            continue;
+        }
+        if (number == active) all.shown = all.maps.size();
+        all.maps.push_back(std::move(*profile));
+    }
+    if (all.maps.empty()) all.maps.emplace_back().package = package;
+    return all;
+}
+
+Result<> SaveProfiles(KeyMaps& all) {
+    int number = 0;
+    for (Profile& profile : all.maps) {
+        profile.number = ++number;
+        if (FileText(ProfilePath(profile.package, number)) == WriteProfile(profile)) continue;
+        if (auto r = SaveProfile(profile); !r) return r;
+    }
+    const std::wstring& package = all.maps.front().package;
+    for (const int left : ProfileNumbers(package)) {
+        if (left <= number) continue;
+        const auto path = ProfilePath(package, left);
+        auto backup = path;
+        backup += L".bak";
+        if (!MoveFileExW(path.c_str(), backup.c_str(), MOVEFILE_REPLACE_EXISTING)) return Fail(ErrorText(path.wstring(), GetLastError()));
+    }
+    SetActiveProfile(package, static_cast<int>(all.shown) + 1);
     return {};
 }
 

@@ -9,6 +9,9 @@
 // Text and links (D#120): share [--package <package>] --text <text>, or --clipboard for the text on the
 // Windows clipboard (the window's Android > Windows integration). WsaClient /share takes files only, so
 // the background host hands them to Android (Apk::ShareText), which sends them as its Share does.
+//
+// Windows' own Share window (D#120, install/ShareTarget.h) starts the program without arguments; what
+// was shared is asked of Windows then: files, a picture, a link or text.
 #pragma once
 
 namespace WN::Ui {
@@ -16,5 +19,7 @@ namespace WN::Ui {
 // `argv`: the arguments after "share". Exit code: 0 handed over, 1 failed (said in a message box),
 // 2 the menu was closed without a choice.
 int ShareWithAndroid(int argc, wchar_t** argv);
+// The same for a process that Windows' Share window started (Install::StartedByWindowsShare).
+int ShareFromWindows();
 
 }  // namespace WN::Ui

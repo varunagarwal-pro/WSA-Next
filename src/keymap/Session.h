@@ -4,18 +4,19 @@
 // into the game's Mapper, and its frames go to Android's touchscreen (keymap/TouchLink.h), at most
 // one per display frame (the compositor's clock), at once when no finger is down. The hooks exist
 // only while such a game is in front; everything else reaches Windows untouched. While any Android
-// app is in front the keyboard hook also takes the screenshot and mute keys (keymap/Shortcuts.h).
+// app is in front the keyboard hook also takes the screenshot and mute keys (keymap/Shortcuts.h), and
+// its title bar has a full screen button (keymap/FullScreenButton.h).
 #pragma once
 #include <stop_token>
 
 namespace WN::Keymap {
 
 // Runs on the calling thread until `stop`. Administrator (the Hyper-V socket to Android).
-// `mapping`: the keymapper is on; off, only the screenshot and mute keys work.
+// `mapping`: the keymapper is on; off, only the screenshot and mute keys and the full screen button work.
 void RunKeymapper(std::stop_token stop, bool mapping);
 // Repaint and remeasure any visible editor after the host reloads its language.
 void NotifyLanguageChanged(unsigned long threadId);
-// The screenshot or mute key changed in the settings.
+// The screenshot or mute key, the mouse or the full screen button changed in the settings.
 void NotifyKeysChanged(unsigned long threadId);
 
 }  // namespace WN::Keymap
