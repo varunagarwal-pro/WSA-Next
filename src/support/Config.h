@@ -12,7 +12,7 @@ inline constexpr wchar_t kAppTitle[] = L"WSA-Next";
 // published build of WSA-Next.exe raises it, or the update does not reach anyone. WSA-Next Setup's
 // ProductVersion has the first three (Windows Installer compares no more, the third at most 65535), and
 // Setup also replaces an installed version with the same three.
-inline constexpr wchar_t kAppVersion[] = L"0.6.7.1";
+inline constexpr wchar_t kAppVersion[] = L"0.6.8";
 inline constexpr wchar_t kCopyright[] = L"© 2027 Marek Wesołowski - wesmar";
 inline constexpr wchar_t kExeName[] = L"WSA-Next.exe";
 inline constexpr wchar_t kRegKey[] = L"Software\\KVC\\WSA-Next";
