@@ -9,11 +9,13 @@ When reporting a problem, `WSA-Next.exe status` shows both versions. Until 1.0 e
 
 ## WSA-Next, the Windows app
 
-### 0.6.8 (unreleased)
+### 0.6.8 (2027-01-02)
+
+For x64, Windows on ARM and Windows 10, with Android `15.0.20270102`.
 
 - **The first installation asks where Android goes** - issue #321. The install folder could be changed only in a menu, and Android's data only after the first start. Now **Install** first shows both places, and both can go to another drive in one step. When Android goes to another drive, its data is offered the same one. WSA-Next checks the drive, the free space and the folder before the download. On the command line it is `WSA-Next.exe install --dir <folder> --data-dir <folder>`. Data from an earlier WSA stays where it is. WSA-Next itself is still in Program Files, because its background program runs with administrator rights and must not be in a folder everyone can write to.
 - **A new window for installing an APK** - issue #210 and discussion #279. The question before an installation was a plain Windows message box, white also in dark mode. It is a window of WSA-Next now, light or dark like the rest of Windows. It shows the app's icon, name and version, says whether the app is new, an update or an older version, follows the installation and ends with **Open**. When Android refuses an app, the reason stays in the window and can be copied with Ctrl+C.
-- **The Windows touch keyboard opens for Android text fields** - issue #326 by @abdullah01854. WSA told Windows that text can be typed in its window, but never asked for the keyboard on the screen, so after a mouse click into a text field it stayed away. If the Windows setting **Show the touch keyboard** is **Always**, the keyboard now opens when an Android app wants one and goes away when it no longer does. With the other settings nothing changes, and a finger or a pen opens the keyboard as before. This needs the next Android image.
+- **The Windows touch keyboard opens for Android text fields** - issue #326 by @abdullah01854. WSA told Windows that text can be typed in its window, but never asked for the keyboard on the screen, so after a mouse click into a text field it stayed away. If the Windows setting **Show the touch keyboard** is **Always**, the keyboard now opens when an Android app wants one and goes away when it no longer does. With the other settings nothing changes, and a finger or a pen opens the keyboard as before. This needs Android `15.0.20270102`.
 - **The mouse wheel in a key map** - asked for by @Majhool in discussion #223. A button or a swipe can have the wheel as its key, with a direction of its own, and every notch is one touch, such as the next weapon. In the editor, choose a button that has no key yet and scroll, or hold Shift and scroll when it has one. In a game with a camera the wheel belongs to the key map only while the camera is on, so menus still scroll.
 - **Several key maps for one game** - also from discussion #223. A game can have up to four, for example one for each of its modes. **+ Key map** in the editor makes a copy of the one on the screen. In the game, Ctrl+Shift and its number choose one, a line at the top says which one plays, and WSA-Next remembers it. Importing a key map for a game that already has one can now keep both.
 - **A fire control that also turns the camera** - asked for in discussion #134. Some shooters turn no camera for a second finger while the first one holds the fire button. **+ Fire** holds the game's button and turns the camera with that same finger, like a thumb on a phone. Its speed can be set apart from the camera's.
@@ -395,7 +397,9 @@ With Android `15.0.20261207`.
 
 ## Android 15 image
 
-### Next image (unreleased)
+### 15.0.20270102 (2027-01-02)
+
+For x64 and Windows on ARM.
 
 - **Windows hears when an app wants a keyboard** - issue #326 by @abdullah01854. Android knows when an app asks for the keyboard on the screen and when it no longer needs it, but that stayed inside Android. It now goes to WSA-Next, which opens and closes the Windows touch keyboard. This needs WSA-Next 0.6.8.
 - **ARM games that ask for a seccomp filter keep running** - issue #338 by @JeessonYman, with Free Fire. A seccomp filter tells Linux which system calls a program may make. Google's ARM64 translator rewrites the system call numbers in it, took the processor architecture in the filter for such a number too, and ended the game about a minute after the start. Now the game gets the answer that this kernel has no filter for it, the same answer Android already gives to translated apps, and goes on.
