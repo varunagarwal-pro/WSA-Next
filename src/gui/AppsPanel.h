@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The apps panel: a card beside the others, at the window's right (the window grows for it), lists the
 // Android apps - the ones the user installed (green) apart from those that came with Android
 // (blue). Launch, uninstall, clear data, the app's Google Play page, a desktop shortcut, the

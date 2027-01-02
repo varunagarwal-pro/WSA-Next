@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Code patch for Microsoft's x64 wsldevicehost.dll (WSA 2407). ../patch-wsldevicehost.py says what
    it fixes, under the same number. */
     .include "patch.inc"

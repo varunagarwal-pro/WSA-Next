@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android's storage as a drive in Windows: what WSA-Next on Windows (src/host/Share.cpp) and
 // wsa-smbd say over vsock port "WSSM". Only the Windows host may connect (peer CID 2).
 //

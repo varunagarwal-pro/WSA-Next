@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Bluetooth HCI HAL of WSA (device/wsa/wsa_x86_64/bluetooth): a platform process that serves
 # android.hardware.bluetooth.IBluetoothHci/default and forwards HCI packets to the Bluetooth
 # bridge on the Windows host over a Hyper-V socket (vsock).

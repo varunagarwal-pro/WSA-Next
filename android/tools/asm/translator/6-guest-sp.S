@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 6: a guest call that returns with another stack pointer goes on with the one it was called
    with (#99). berberis::ExecuteGuestCall in libndk_translation.so, x86_64-36_r07.
 

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // One LE connection to a remote device, made by Windows (WinRT BluetoothLEDevice + GattSession).
 //
 // Android's GATT client speaks ATT over the emulated link; LeLink answers from the device's real

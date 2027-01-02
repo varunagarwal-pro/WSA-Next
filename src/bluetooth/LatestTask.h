@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Windows usually starts or stops a Bluetooth watcher in milliseconds, but up to 15 s were measured
 // on a busy PC. Android's stack gives an HCI command 2 s and then aborts (#270), so whatever answers
 // Android never waits for Windows itself: it hands the work to a thread of its own here. Only the

@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Android 15 system images for the Windows Subsystem for Android 2407 host, on PCs with Intel and
 # AMD processors. The common part is wsa_common.mk; this adds the x86 side.
 

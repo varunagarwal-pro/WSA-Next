@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 5: the guest's /proc/self/maps shows one linker, as on a phone (#94).
    The emulation in berberis::OpenatForGuest, libndk_translation.so, x86_64-36_r07.
 

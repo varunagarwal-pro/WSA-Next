@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 15: an app's own handler gets every memory fault, not only those of plain loads and stores.
    berberis in libndk_translation.so, x86_64-36_r07.
 

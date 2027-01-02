@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The Windows host's Wi-Fi for Android: WSA-Next.exe sends the connection and the scans Windows
 // reports over vsock (port "WSWF"); wsa-wifi hands them to the Wi-Fi service (packages/modules/Wifi
 // patch 0001).

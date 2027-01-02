@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "gui/Tooltip.h"
 #include <dwmapi.h>
 #include <windowsx.h>

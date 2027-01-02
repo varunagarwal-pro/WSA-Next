@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The AT side of the bridge: answers the commands of Cuttlefish's reference RIL (27.007 / 27.005,
 // SMS in PDU mode) from the PC's modem. Formats follow Cuttlefish's modem simulator, which that
 // RIL is written against. No calls and no packet data: dialing and data contexts answer

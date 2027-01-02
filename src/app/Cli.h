@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Command-line mode: any argument on the command line selects it. Always English (scripts parse it).
 #pragma once
 #include <string>

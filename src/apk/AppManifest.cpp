@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The manifest's few attributes WSA-Next needs, read from Android's binary XML (apk/BinaryXml.h).
 #include "apk/AppManifest.h"
 #include "apk/BinaryXml.h"

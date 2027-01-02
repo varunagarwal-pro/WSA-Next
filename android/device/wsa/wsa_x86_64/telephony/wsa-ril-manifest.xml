@@ -1,4 +1,4 @@
-<!-- WSA-Next © 2026 Marek Wesołowski - wesmar
+<!-- WSA-Next © 2027 Marek Wesołowski - wesmar
      The radio HAL instances published by libril (Cuttlefish's android.hardware.radio@2.1.xml),
      declared in the framework manifest because the RIL is a system_ext HAL. -->
 <manifest version="1.0" type="framework">

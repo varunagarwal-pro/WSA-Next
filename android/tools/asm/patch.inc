@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Shared by the machine code patches in this directory (assembled by ../asmpatch.py).
 
    A source file stands for the whole file it patches: an offset in its section is an address in

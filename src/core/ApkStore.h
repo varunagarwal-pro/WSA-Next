@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // An APK that a root mode hands to Android: Magisk (core/Magisk.h) or KernelSU-Next's manager
 // (core/KernelSu.h). WSA-Next does not ship them. It downloads one from its publisher's release on
 // GitHub, checks it against the SHA-256 GitHub lists for the file, and keeps it in a folder of

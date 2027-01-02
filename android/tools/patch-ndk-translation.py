@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Patches Google's ARM64 translator (vendor/ndk_translation/system/lib64/libndk_translation.so,
 # berberis from the Android 16 emulator image x86_64-36_r07, see fetch_gms.sh step 4) in place.
 # Sixteen patches, applied in this order. Their code is in asm/translator, one source file each:

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The mobile broadband COM API (mbnapi.h) is marked deprecated in favour of WinRT; it stays the
 // plain Win32 way to the modem, so the deprecation warning is off for this file.
 #pragma warning(disable : 4995)

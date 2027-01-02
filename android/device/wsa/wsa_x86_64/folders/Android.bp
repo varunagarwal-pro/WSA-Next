@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Windows drives and folders in Android: wsa-folders mounts the shares WSA-Next on Windows serves
 // with Windows' Plan9 file server at /sdcard/PC (vsock port "WSFD", protocol.h).
 

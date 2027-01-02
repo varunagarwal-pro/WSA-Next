@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android's data on another drive (D#235). WSA keeps it per user in the package's LocalCache
 // (userdata.<n>.vhdx - apps, accounts, files - metadata.<n>.vhdx and WSA's shared folders), on the
 // system drive. Move copies that folder to a chosen one while WSA is stopped and leaves a junction (a

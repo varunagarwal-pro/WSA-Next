@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // H4 framing over the vsock stream: one packet indicator byte, then the HCI packet. The host
 // sends commands, ACL, SCO and ISO data; the bridge answers with events and ACL data.
 #pragma once

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The installation's own identity in Android: a serial number (ro.serialno) of its own on every PC
 // and for every Windows user, so WSA-Next installations are not one device many times over.
 //

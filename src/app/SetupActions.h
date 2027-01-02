@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // What WSA-Next Setup (WSA-Next.msi) asks WSA-Next.exe to do. Windows Installer runs these as
 // LocalSystem (deferred custom actions without impersonation), because its impersonated actions
 // get the user's limited token when Setup was started without elevation, and the background host

@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 3: AttachCurrentThread, GetEnv and AttachCurrentThreadAsDaemon return JNI_ERR for a null
    JNIEnv**, as ART does. libndk_translation.so, x86_64-36_r07.
 

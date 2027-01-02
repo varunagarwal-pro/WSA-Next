@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Connections from the Windows host into WSA's Android over Hyper-V sockets (vsock in the guest).
 //
 // Android's HALs listen on vsock ports; the bridges here connect to them as soon as WSA's VM is

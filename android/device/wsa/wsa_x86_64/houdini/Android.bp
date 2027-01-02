@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Houdini (ARM -> x86 translation) ships entirely in the WSA vendor partition:
 // /vendor/lib*/libhoudini.so, /vendor/bin/houdini*, /vendor/lib*/arm* and the binfmt_misc
 // registration in vendor init. The system image only provides the paths that native

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The WSA package in Windows: finding it, its dependencies, registering the unpacked folder,
 // shutting WSA down and starting it. Calls block; run them on a worker thread (not the UI's STA).
 #pragma once

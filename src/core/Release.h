@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Official WSA-Next releases. A release is official when a catalog signed by WSA-Next's publisher
 // (manifest.cat, next to manifest.json) lists the SHA-256 of its manifest. The manifest lists the
 // SHA-256 of every Android disk and boot file as installed, so the signature also vouches for the

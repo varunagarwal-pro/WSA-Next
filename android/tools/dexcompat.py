@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 """Static API compatibility scan: Microsoft WSA code (built for Android 13) vs a newer Android.
 
 For every target APK/JAR it reports what resolved against the Android 13 platform but no

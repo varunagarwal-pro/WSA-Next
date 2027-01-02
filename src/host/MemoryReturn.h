@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Unused memory back to Windows (setting "ReturnMemory", on by default).
 //
 // WSA's VM gives Windows back the memory Android leaves free: WSA turns on Hyper-V's cold discard

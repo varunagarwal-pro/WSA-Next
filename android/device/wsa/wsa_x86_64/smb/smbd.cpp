@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android's storage as a drive in Windows (github.com/wesmar/wsa-next/discussions/90).
 //
 // The kernel's SMB server (ksmbd, CONFIG_SMB_SERVER) does the protocol, the signing and the file

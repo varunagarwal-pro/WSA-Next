@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Wire protocol between the Windows Hello bridge (host) and Android's fingerprint HAL (guest)
 // over a Hyper-V socket: the HAL listens on vsock port "WSFP", the bridge connects whenever WSA
 // runs and keeps the connection.

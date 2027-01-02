@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 #
 # Windows drives and folders in Android (device/wsa/wsa_x86_64/folders): wsa-folders takes the list of
 # shares from WSA-Next on Windows (vsock port "WSFD", the Windows host only) and mounts each one, a 9p

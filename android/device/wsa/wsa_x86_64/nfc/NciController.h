@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The reader/writer subset of NCI 2.0. No PC/SC, sockets or threads in the controller.
 #pragma once
 #include <array>

@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 2: zero-argument JNI calls and CheckMachineIR failures (#29, zoutao212).
    libndk_translation.so, x86_64-36_r07.
 

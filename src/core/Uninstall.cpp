@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "core/Uninstall.h"
 #include "core/DataMove.h"
 #include "core/KernelSu.h"

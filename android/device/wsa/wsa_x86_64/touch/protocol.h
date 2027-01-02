@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Marek Wesołowski - wesmar
+ * Copyright 2027 Marek Wesołowski - wesmar
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.

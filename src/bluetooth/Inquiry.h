@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Classic (BR/EDR) discovery through Windows: a device watcher on Bluetooth association
 // endpoints that makes the adapter run an inquiry, and also lists the devices already paired with
 // Windows that are in reach (connected or seen). Android gets them as inquiry results.

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android's disks kept still while WSA-Next changes them: a move to another drive (core/DataMove.h),
 // a backup or its return (core/Backup.h), a bigger data disk (core/DataSize.h). WSA lets go of the
 // disks only some moments after its VM ends, and a WSA that starts meanwhile (an Android app opened

@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # KernelSU-Next mode (device/wsa/wsa_x86_64/kernelsu): in the debug mode init runs wsa-kernelsu before
 # zygote; it enters su, the root domain AOSP keeps for debuggable builds (permissive there), loads kernelsu.ko
 # from this image and starts ksud in KernelSU's own domain. wsa_elevated stores the KernelSU-Next

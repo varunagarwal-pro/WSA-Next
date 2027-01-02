@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 #
 # Magisk mode: root for apps through Magisk (su for the apps granted in the Magisk app, Zygisk,
 # modules such as LSPosed), chosen in WSA-Next on Windows next to "0" confirmed with Windows Hello.

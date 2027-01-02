@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 #
 # The Windows host's Wi-Fi (device/wsa/wsa_x86_64/wifi): wsa-wifi takes the connection and the scans
 # WSA-Next.exe reads from Windows over vsock (port "WSWF", the Windows host only). The connection goes

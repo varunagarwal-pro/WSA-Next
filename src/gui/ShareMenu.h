@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Windows files to an Android app as Android shares files (github.com/wesmar/wsa-next/discussions/93).
 // Explorer's "Send to > Android app" runs WSA-Next.exe share <file>... with every selected file in
 // one process. A menu of the Android apps (WSA's Start menu entries, also those WSA-Next moved, with

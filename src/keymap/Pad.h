@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Local game-controller input for the touch keymapper. This does not emulate a Windows device.
 #pragma once
 #include <cstdint>

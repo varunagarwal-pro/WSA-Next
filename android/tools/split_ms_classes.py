@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 """Split Microsoft classes of a WSA app into "binary" and "port" sets.
 
 binary  com.microsoft.* (and WSA glue) classes that only use the public/hidden framework.

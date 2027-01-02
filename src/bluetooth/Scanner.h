@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // BLE advertisements from the PC's adapter (WinRT BluetoothLEAdvertisementWatcher). Works for
 // any device in range - no pairing, no Windows driver - and delivers the advertising data
 // itself (manufacturer data, service data: what scales, sensors and beacons broadcast).

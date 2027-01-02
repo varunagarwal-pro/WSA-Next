@@ -22,7 +22,7 @@ BEGIN
             VALUE "FileDescription", "WSA-Next thumbnails of Android app files"
             VALUE "FileVersion", WSA_NEXT_VERSION_TEXT
             VALUE "InternalName", "WsaApkThumb"
-            VALUE "LegalCopyright", "© 2026 Marek Wesołowski - wesmar"
+            VALUE "LegalCopyright", "© 2027 Marek Wesołowski - wesmar"
             VALUE "OriginalFilename", "WsaApkThumb.dll"
             VALUE "ProductName", "WSA-Next"
             VALUE "ProductVersion", WSA_NEXT_VERSION_TEXT

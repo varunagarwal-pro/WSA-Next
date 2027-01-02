@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The editor's tuning panel: sliders for the chosen control or the MOBA hero.
 #include <Windows.h>
 #include "keymap/OverlayDetail.h"

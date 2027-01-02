@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # The OpenGL ES version the host really offers (WSA's D3D11 path 3.0, its Vulkan path
 # 3.1). SurfaceFlinger publishes it once its RenderEngine knows the GL version
 # (frameworks/native 0003); the framework reports it to apps instead of the vendor's fixed

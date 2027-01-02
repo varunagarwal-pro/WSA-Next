@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Proxy bridge for libwebviewchromium_plat_support.so under Google's ndk_translation.
 // Implements JNI_OnLoad, RegisterDrawFunctor/GLFunctor/GraphicsUtils, RaiseFileNumberLimit,
 // and bidirectional trampolines for AwDrawFnFunctionTable so arm64-only bundled WebViews

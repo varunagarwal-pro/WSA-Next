@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The keymapper's touchscreen: WSA-Next.exe on Windows sends fingers over vsock (port "WSKM") and
 // wsa-touch plays them through a uinput multi-touch device, so games see a real touchscreen.
 

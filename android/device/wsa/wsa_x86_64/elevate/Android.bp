@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Root for apps, every request confirmed on Windows with Windows Hello (the elevation bridge of
 // WSA-Next.exe, vsock port "WSEV"). Instead of Magisk-style root: the images stay as built and
 // signed, SELinux stays enforcing, nothing has to be hidden from apps, and nothing is rooted

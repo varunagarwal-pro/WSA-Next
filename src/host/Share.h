@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android storage in Windows, with or without a drive letter (discussions #90 and #286). Setting
 // "AndroidDrive", off by default, applied to the running host like Bluetooth: 1 for a drive letter, the
 // text "unc" for the path alone.

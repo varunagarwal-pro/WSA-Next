@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Minimal JSON reader and writer for the release manifest and the install state (RFC 8259,
 // UTF-8). Numbers keep their text, so 64-bit sizes are read exactly.
 #pragma once

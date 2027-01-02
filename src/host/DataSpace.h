@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Room for Android's data on its Windows drive (D#309). Android sees a disk of 128 GB or more, but its
 // file on Windows (userdata.<n>.vhdx) is sparse and takes space only as Android writes. With no room
 // left on that drive Windows cannot store what Android writes: its file system then reads zeros where

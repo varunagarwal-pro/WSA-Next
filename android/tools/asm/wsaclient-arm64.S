@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Code patches for Microsoft's ARM64 WsaClient.exe (WSA 2407). ../patch-wsaclient.py says what
    they fix, wsaclient-x64.S how, under the same numbers.
 

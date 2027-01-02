@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // An idle NFC controller when Windows is not connected; the same NCI controller on Windows
 // takes over the RF link through PC/SC when the connection appears.
 #define LOG_TAG "android.hardware.nfc.wsa"

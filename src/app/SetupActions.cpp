@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "app/SetupActions.h"
 #include "install/Thumbnails.h"
 #include "support/Common.h"

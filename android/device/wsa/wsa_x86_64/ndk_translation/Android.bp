@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Source-built Berberis proxy for libwebviewchromium_plat_support.so, replacing the stock
 // DoBadTrampoline-only stub from vendor/ndk_translation so bundled arm64 WebViews can
 // initialize via JNI_OnLoad and invoke AwDrawFnFunctionTable callbacks.

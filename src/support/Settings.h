@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Per-user settings in HKCU\Software\KVC\WSA-Next (shared by the GUI and the command line).
 #pragma once
 #include <Windows.h>

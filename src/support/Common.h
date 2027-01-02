@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Shared helpers: Result type and error formatting.
 #pragma once
 #include <cstddef>

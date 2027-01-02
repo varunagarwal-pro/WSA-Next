@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Magisk mode: root for Android apps through the official Magisk (su for the apps granted in the
 // Magisk app's Superuser tab, Zygisk, modules such as LSPosed) next to "0" confirmed with Windows
 // Hello. Magisk 31 asks nothing when an app runs su: root is granted per app ahead of time.

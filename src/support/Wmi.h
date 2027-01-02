@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Minimal WMI client over COM (no comdef.h / comsupp): connect to a namespace, query, call methods.
 // Used for BitLocker (root\CIMV2\Security\MicrosoftVolumeEncryption), the Windows Storage
 // Management API (root\Microsoft\Windows\Storage) and the BCD store (root\WMI).

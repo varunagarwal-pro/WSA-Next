@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- WSA-Next © 2026 Marek Wesołowski - wesmar -->
+<!-- WSA-Next © 2027 Marek Wesołowski - wesmar -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.wsanext.overlay.googleservices">
     <overlay android:targetPackage="android"

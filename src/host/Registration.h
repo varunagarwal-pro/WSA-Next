@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Google Play registration of a new installation (Google Play variant). Google knows a new
 // installation as an uncertified device until its Google Services Framework ID is entered on
 // Google's page. Android's notifications reach Windows, but a click on one does not come back to

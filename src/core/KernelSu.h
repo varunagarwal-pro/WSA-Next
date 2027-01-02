@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // KernelSU-Next mode: root for Android apps through KernelSU-Next (su for the apps granted in its
 // manager, App Profiles, modules such as Zygisk Next and LSPosed), the other choice next to Magisk
 // mode; one of the two at a time. "0" confirmed with Windows Hello stays as it is.

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Opening a web page from WSA-Next, which runs elevated (the window and the background host):
 // the page opens with the desktop's rights, through Explorer, so the browser never runs as
 // administrator. Explorer may be missing (a shell replacement): then the page opens directly.

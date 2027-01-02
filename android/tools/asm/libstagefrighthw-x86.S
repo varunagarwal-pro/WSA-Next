@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Code patches for Microsoft's 32-bit libstagefrighthw.so (WSA 2407, its OMX decoder; #186, based
    on gua835's #187). ../patch-libstagefrighthw.py describes the fix, the private header fields and
    the registers at each hook. */

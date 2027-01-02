@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Magisk mode (wsa-magisk.sh): Magisk starts where a patched boot image would start it - before
 # zygote. The script does nothing unless WSA-Next on Windows put Magisk and the flag "enabled"
 # into /data/adb/wsa-magisk, and it runs in the debug mode only (elevate/protocol.h, kDebugMagic):

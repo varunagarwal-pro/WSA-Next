@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // English strings - the reference for every translation.
 #pragma code_page(65001)  // UTF-8: any script (Cyrillic, CJK ...) without UTF-16 files
 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US

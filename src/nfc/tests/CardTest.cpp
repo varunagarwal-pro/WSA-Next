@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Fake PC/SC card. No reader, card or Android is used: every APDU stays in this process.
 #include <winsock2.h>
 #include <Windows.h>

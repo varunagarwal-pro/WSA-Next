@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Main window: creation, message loop and window procedure.
 #include "gui/MainWindow.h"
 #include "gui/MainWindowDetail.h"

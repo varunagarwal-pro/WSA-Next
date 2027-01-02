@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Android 15 for WSA with Google Mobile Services, on PCs with Intel and AMD processors.
 #
 # The GMS packages are not part of this repository. Check out MindTheGapps

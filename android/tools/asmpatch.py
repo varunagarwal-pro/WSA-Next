@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Assembles the machine code patches in asm/ for the patch-*.py scripts.
 #
 # assemble() returns the ranges a source file marks with patch and end_patch (asm/patch.inc) as

@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # MMS relay of WSA (device/wsa/wsa_x86_64/telephony): joins MmsService's connection on
 # /dev/socket/wsa_mms with WSA-Next's on vsock port "WSMM"; Windows opens the operator's MMS APN
 # on the PC's modem. It only passes bytes: no network access of its own.

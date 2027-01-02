@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Wire protocol between the elevation bridge (host) and Android's elevation daemon
 // (wsa-elevated, guest) over a Hyper-V socket: the daemon listens on vsock port "WSEV", the bridge
 // connects while WSA runs and root for Android apps is turned on in WSA-Next.

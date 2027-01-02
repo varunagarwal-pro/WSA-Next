@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // PC/SC delivers card and reader changes on one thread. The vsock thread owns the card handle,
 // NCI state, and socket: card removal cannot race a transmit or reorder NCI notifications.
 #include <winsock2.h>

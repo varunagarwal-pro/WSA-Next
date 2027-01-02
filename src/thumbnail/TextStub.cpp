@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The thumbnail handler shows no text: the messages of the APK code it shares with WSA-Next.exe
 // (src/apk) never reach anyone, so they are just their string ids, and the DLL carries neither the
 // string table nor the language files.

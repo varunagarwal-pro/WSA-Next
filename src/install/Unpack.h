@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Unpacking of downloaded components: one zstd stream, written either to one file (a disk image,
 // the kernel) or, for a tar inside, to a folder tree (the Windows part of WSA).
 //

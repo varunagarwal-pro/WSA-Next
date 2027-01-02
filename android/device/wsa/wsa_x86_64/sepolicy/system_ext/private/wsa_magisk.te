@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Magisk mode (device/wsa/wsa_x86_64/magisk): in the debug mode init runs wsa-magisk before zygote; it
 # enters su, the root domain AOSP keeps for debuggable builds (permissive there), unpacks Magisk and
 # starts it. wsa_elevated stores the Magisk APK that WSA-Next sends from Windows, and the flag; it does

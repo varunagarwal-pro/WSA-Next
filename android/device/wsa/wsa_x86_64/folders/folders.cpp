@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Windows drives and folders in Android (github.com/wesmar/wsa-next/discussions/90): /sdcard/PC/<name>.
 //
 // WSA-Next on Windows serves the folders with Windows' own Plan9 file server, started for WSA's VM as

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "gui/Accessibility.h"
 #include <ole2.h>  // `interface`, which WIN32_LEAN_AND_MEAN leaves out of Windows.h
 #include <UIAutomation.h>

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Updates: what the release source offers beyond what runs and is installed, and WSA-Next's own
 // update through WSA-Next Setup.
 //

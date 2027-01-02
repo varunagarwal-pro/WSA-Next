@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // WsaApkThumb.dll: Explorer's thumbnail handler for Android app files. Windows loads it in its own
 // isolated process (a dllhost surrogate), hands it the file as a stream (IInitializeWithStream)
 // and keeps the pictures in its thumbnail cache. WSA-Next Setup registers it for .apk, .apks,

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Main window: what is known about Windows and the release, what is possible right now,
 // status and log.
 #include "install/Package.h"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Keeps the Authenticode signatures of the Windows files true while a release is packed.
 #
 # The patch-*.py scripts change four of Microsoft's files. A signature made before the last change

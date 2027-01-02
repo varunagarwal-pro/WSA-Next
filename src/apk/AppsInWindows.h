@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android apps in Windows (#51, #53). WsaClient puts every Android app in the Start menu, in
 // Settings > Apps (Installed apps, Default apps) and in Programs and Features.
 //

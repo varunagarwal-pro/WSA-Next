@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Main window: compact, Per-Monitor-V2 aware, Mica backdrop, every action also in the menus.
 //
 //   Release card     what the source offers, the install folder, progress and the main buttons

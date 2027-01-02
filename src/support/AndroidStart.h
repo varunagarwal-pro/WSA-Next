@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // How far Android's start is. The background host sees it (host/AndroidLock.cpp): WSA's VM appears,
 // Android answers, its boot is complete, Microsoft's SystemApp is ready. It keeps the step in
 // HKCU and signals the window (support/HostEvents.h), which shows it after a Launch.

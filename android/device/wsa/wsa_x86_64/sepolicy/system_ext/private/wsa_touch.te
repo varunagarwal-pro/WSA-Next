@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 #
 # The keymapper's touchscreen (device/wsa/wsa_x86_64/touch): wsa-touch takes fingers from the
 # keymapper of WSA-Next.exe over vsock (port "WSKM", the Windows host only) and plays them through

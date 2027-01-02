@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Build Android system images for WSA and convert them to VHDX.
 #
 # Usage: build.sh <aosp_dir> [vendor_wsa_dir] [variant] [targets...]

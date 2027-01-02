@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Bluetooth for WSA: an HCI HAL whose controller is the Bluetooth bridge on the Windows host
 // (the PC's own adapter through WinRT), reached over a Hyper-V socket. The HAL publishes whether
 // the bridge runs (sys.wsa.bluetooth.bridge); without it Android offers no Bluetooth.

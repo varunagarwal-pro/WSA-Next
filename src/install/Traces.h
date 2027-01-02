@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // What WSA leaves in Windows outside its package registration. Removing the package takes its own
 // registry and files with it, but WsaClient also writes, per user and on its own:
 //   - a Start menu shortcut for every Android app (WsaClient.exe /launch wsa://<app>)

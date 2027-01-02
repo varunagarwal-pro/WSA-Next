@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // android.R.color values an app's resources may point to (@android:color/...): they live in
 // framework-res.apk, not in the APK. Generated from AOSP android-15.0.0_r36 - the public ids of
 // platforms/android-35/data/res/values/public-final.xml, the values of core/res/res/values/colors*.xml

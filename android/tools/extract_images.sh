@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Extract WSA (Android 13) and AOSP GSI (Android 14) partition images into plain
 # directory trees, then unpack every APEX payload, so the DEX tools can work on files.
 #

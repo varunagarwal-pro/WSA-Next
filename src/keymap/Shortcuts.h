@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Two keys of the user's over an Android window in front (D#216): a picture of the app, saved as
 // PNG at Android's own resolution, and WSA's sound turned off and on again in Windows. The
 // keymapper's keyboard hook (keymap/Session.cpp) takes the keys; the work runs on a thread of its

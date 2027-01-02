@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // MMS through the PC's modem. Android has no cellular network here: MmsService (patched,
 // android/patches/packages/services/Mms) connects to /dev/socket/wsa_mms, and WSA-Next on Windows
 // keeps a connection open on vsock port "WSMM". This daemon joins one of each and passes the

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Fixes nine faults of Microsoft's gfxstream_backend.dll (WSA 2407) that hit games, most of them
 # with Vulkan for apps on, and apps. Patches the file in place: x64 gets all nine, ARM64 gets 2, 3,
 # 5, 6, 7, 8 and 9.

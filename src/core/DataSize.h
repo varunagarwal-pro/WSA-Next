@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // A bigger Android data disk (#129). WSA keeps /data in userdata.<n>.vhdx in the package's LocalCache
 // (or where core/DataMove.h moved it): a dynamic VHDX of 128 GB, the file NTFS sparse and often
 // compressed, which Hyper-V's Resize-VHD refuses. Grow makes the virtual disk bigger through the

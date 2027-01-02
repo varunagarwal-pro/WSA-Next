@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 7: the guest's /proc/self/auxv holds the ARM64 values (D#117).
    berberis::OpenatForGuest in libndk_translation.so, x86_64-36_r07.
 

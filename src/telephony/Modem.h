@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The PC's modem through the Windows mobile broadband API (mbnapi.h, plain COM): the card, the
 // network, the signal and SMS in PDU form. One modem: the first mobile broadband interface.
 #pragma once

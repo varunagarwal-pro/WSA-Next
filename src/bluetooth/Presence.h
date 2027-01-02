@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The classic audio devices that Windows has connected (#12): a lasting device watcher on the
 // Bluetooth association endpoints paired with Windows reports their set whenever a connection comes
 // or goes (System.Devices.Aep.IsConnected), event-driven. The controller hands the set to Android,

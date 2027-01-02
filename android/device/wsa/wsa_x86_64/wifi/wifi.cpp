@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // wsa-wifi: the Windows host's Wi-Fi for Android. WSA's VM has no Wi-Fi adapter, so Android's Wi-Fi
 // stays disabled. WSA-Next.exe reads Windows' Wi-Fi (WlanApi) and sends it here over vsock
 // (protocol.h):

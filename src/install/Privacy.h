@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Windows' privacy switches for WSA's microphone and camera. Android asks its own permission, but an
 // app that has it still gets nothing while Windows blocks the device for the WSA package: WsaClient
 // opens the PC's microphone and camera only with Windows' consent (Settings > Privacy & security >

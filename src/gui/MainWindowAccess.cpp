@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Main window: what screen readers find in it (gui/Accessibility.h) and what they are told - the
 // status line as it changes, a job's phase and every tenth of its progress.
 #include "gui/MainWindow.h"

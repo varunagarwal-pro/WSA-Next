@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // A game's key map: which keys and mouse buttons touch where. One JSON file per Android package in
 // %LOCALAPPDATA%\WSA-Next\keymaps (<package>.json), removed with "Remove everything":
 //

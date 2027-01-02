@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 8: libnativebridge's state queries work from ARM64 code (#147).
    berberis_HandleNoExec in libndk_translation.so, x86_64-36_r07.
 

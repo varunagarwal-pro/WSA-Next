@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "core/ApkStore.h"
 #include "core/Install.h"
 #include "net/Downloader.h"

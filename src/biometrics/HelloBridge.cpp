@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Windows Hello bridge: Android's fingerprint HAL in WSA <-> Hyper-V socket ("WSFP") <-> Windows Hello.
 #include <winsock2.h>
 #include <Windows.h>

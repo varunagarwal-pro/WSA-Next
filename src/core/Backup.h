@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // A copy of Android's data and its return: the disks WSA keeps per user in the package's
 // LocalCache (userdata.<n>.vhdx - apps, accounts, files - and metadata.<n>.vhdx), copied while WSA
 // is stopped. For a new PC, a reinstallation, or before an experiment (Magisk, a test release).

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The Bluetooth bridge: Android's HCI HAL in WSA <-> Hyper-V socket <-> emulated controller <->
 // the PC's adapter through WinRT. Runs in the background host (src/host) while Bluetooth for
 // Android is on; "WSA-Next.exe bluetooth" runs it in the console for diagnostics.

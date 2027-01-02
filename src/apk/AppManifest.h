@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // What an APK says about itself: AndroidManifest.xml in Android's binary XML, and the app's name
 // from resources.arsc when the manifest names a string resource. The icon is the thumbnail
 // handler's (src/thumbnail).

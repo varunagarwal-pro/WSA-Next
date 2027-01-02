@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android's debug mode. The Android images are a user build, as Microsoft's were: no root, no
 // "adb root", ro.debuggable=0. They carry the SELinux policy of a debuggable build as well, and
 // Android's init takes that one, with ro.debuggable=1, at a start for which the switch is on

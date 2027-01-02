@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The key map's overlay: its window over the game and the calls Session.cpp makes.
 #include <Windows.h>
 #include "keymap/OverlayDetail.h"

@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * WSA-Next © 2026 Marek Wesołowski - wesmar
+ * WSA-Next © 2027 Marek Wesołowski - wesmar
  * Test of the host-mount guard (0002-kernel_umount-keep-WSA-s-host-mounts.patch), on the build host:
  *   cc -std=c11 -I <kernelsu-next>/kernel/feature -o mount-guard-test mount-guard-test.c && ./mount-guard-test
  */

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android's path data (android:pathData of vector drawables, config_icon_mask): SVG's path syntax
 // as frameworks/base/libs/hwui/PathParser.cpp reads it, made a Direct2D geometry.
 #pragma once

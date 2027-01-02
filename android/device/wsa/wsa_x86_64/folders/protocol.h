@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Windows drives and folders in Android: what WSA-Next on Windows (src/host/Folders.cpp) and
 // wsa-folders say over vsock port "WSFD". Only the Windows host may connect (peer CID 2).
 //

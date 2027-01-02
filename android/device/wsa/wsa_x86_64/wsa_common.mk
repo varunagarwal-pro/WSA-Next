@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Android 15 system images for the Windows Subsystem for Android 2407 host: everything that does
 # not depend on the processor. wsa_x86_64.mk (PCs with Intel and AMD processors) and
 # device/wsa/wsa_arm64/wsa_arm64.mk (Windows on ARM) inherit it and add their own.

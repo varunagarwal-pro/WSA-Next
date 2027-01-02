@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Derive the NoGApps system_ext and product VHDX images from the Google Play build's images.
 # Removes Google's apps, overlays, permissions, sysconfig and the GSF/Feedback/registration packages
 # (WsaTalkBack, the screen reader Microsoft ships in WSA, stays),

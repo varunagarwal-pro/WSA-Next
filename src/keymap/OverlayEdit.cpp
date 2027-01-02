@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The editor: choosing, dragging and binding controls, adding and removing them.
 #include <Windows.h>
 #include <windowsx.h>

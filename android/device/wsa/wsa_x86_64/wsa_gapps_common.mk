@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # The Google Play variant's part that does not depend on the processor, inherited by
 # wsa_x86_64_gapps.mk and device/wsa/wsa_arm64/wsa_arm64_gapps.mk after MindTheGapps.
 # GOOGLE_APPS_DIR is set by the product that inherits this: Google's apps are prebuilt for one

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Internal to the Overlay*.cpp files: the overlay's state and the types its parts share.
 // Overlay.cpp: the window and the public calls; OverlayDraw.cpp: what is drawn over the game;
 // OverlayTuning.cpp: the tuning panel's sliders; OverlayEdit.cpp: the editor's mouse and keys.

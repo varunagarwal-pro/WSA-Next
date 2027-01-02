@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // RFCOMM (Bluetooth RFCOMM 1.2 over TS 07.10) as the remote device's side of one session:
 // Android's stack is the initiator, the bridge answers for the device. Each data link connection
 // (DLC, one per server channel) is carried by Windows through its own RFCOMM socket to the real

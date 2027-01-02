@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // String and icon identifiers, shared by the .rc files and the C++ code.
 // The numbers are the keys of language\<code>.lng files: never renumber an existing string.
 #ifndef WSANext_RESOURCE_H

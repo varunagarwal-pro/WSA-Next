@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/wsa_x86_64.mk \
     $(LOCAL_DIR)/wsa_x86_64_gapps.mk

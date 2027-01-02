@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Telephony bridge: Android's RIL in WSA (Cuttlefish's AT-command RIL, listening on vsock) <->
 // Hyper-V socket <-> the PC's modem through the Windows mobile broadband API. The bridge plays the
 // modem: it answers the AT commands the RIL sends (27.007 / 27.005, PDU mode for SMS).

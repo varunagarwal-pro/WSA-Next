@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // L2CAP over HCI ACL for LE links: reassembly of what the host sends, fragmentation of what the
 // bridge answers (Bluetooth Core Vol 3 Part A; LE uses the basic frame format only).
 #pragma once

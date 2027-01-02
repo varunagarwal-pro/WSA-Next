@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Explorer shows Android apps (.apk, .apks, .apkm, .xapk) with their own icons through
 // WsaApkThumb.dll (src/thumbnail), a thumbnail handler that runs in Explorer's dllhost surrogates.
 // WSA-Next Setup installs and registers it itself (build_msi.ps1). Without Setup (WSA-Next.zip),

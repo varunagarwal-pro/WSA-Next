@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // One classic (BR/EDR) connection to a remote device, carried by Windows.
 //
 // Android's stack sees an ACL link and talks L2CAP over it; ClassicLink answers for the device:

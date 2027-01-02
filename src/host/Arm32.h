@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // 32-bit ARM apps on Windows on ARM. The ARM64 images carry Android's 32-bit part, for older apps that
 // have no 64-bit code. A Snapdragon 8cx runs it, a Snapdragon X has no 32-bit mode at all, so Android
 // starts 64-bit only unless the user turned this on (the setting "Arm32", off by default) and Android's

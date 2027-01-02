@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // User-visible text. English is built in (STRINGTABLE, src/resources/lang/en.rc) and always works;
 // every other language is a separate file next to the executable (like IrfanView's language files),
 // in the format of the SFTP plugin:

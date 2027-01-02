@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Named events between the background host (src/host) and the window, instead of polling:
 // the host and its bridges signal "something changed" (Bluetooth bridge started or stopped,
 // Android connected or gone, WSA's VM up or down, host ending); the window waits for it and

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Removing WSA-Next, in one of two ways:
 //
 //   KeepData    the package registration and the install folder go. The Android data disk in the

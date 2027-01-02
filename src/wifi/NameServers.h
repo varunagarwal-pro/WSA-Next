@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The DNS servers Windows uses now, for Android while WSA mirrors Windows' network into it (WSA
 // Settings, Local network access). WSA's network device answers Android's DHCP with the network Windows
 // had when WSA started, for as long as WSA runs: after Windows moved to another network, Android

@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 #Requires -Version 7.0
 # Builds WSA-Next.vcxproj - GUI and command line in one executable, C++23 - and WsaApkThumb.vcxproj -
 # Explorer's thumbnails of Android app files - for x64 (bin\), or for Windows on ARM with

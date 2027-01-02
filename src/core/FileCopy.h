@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Copying Android's data files: a move to another drive (core/DataMove.h), a backup and its return
 // (core/Backup.h). WSA's disks are sparse files: a 128 GB userdata.vhdx may hold a few GB, the rest
 // reading as zeros and taking no space. CopyFileExW writes those zeros out (a backup of 10.5 GB for

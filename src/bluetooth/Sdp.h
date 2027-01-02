@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // SDP (Bluetooth Core Vol 3 Part B) for classic links: the remote device's service records, as
 // Windows read them from the device, served to Android's SDP client. Attribute values stay in
 // their encoded form (data elements, header included); the server answers Service Search,

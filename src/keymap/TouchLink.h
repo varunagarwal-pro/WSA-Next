@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The keymapper's fingers: Hyper-V socket ("WSKM") to wsa-touch in Android, which plays them through
 // a uinput touchscreen (keymap/TouchProtocol.h).
 #pragma once

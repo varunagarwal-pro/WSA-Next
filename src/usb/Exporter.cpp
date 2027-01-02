@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // USB/IP (docs.kernel.org/usb/usbip_protocol.html) over an already connected Hyper-V socket.
 // Safe HID and serial export synthesized interfaces; WinUSB exports the real descriptors
 // only when every advertised interface belongs to that WinUSB function.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 """Checks the 32-bit part of an ARM64 release before it is packaged (package-release.sh).
 
 The ARM64 images carry 32-bit ARM code for apps, which stays unused unless the user turns it on and the

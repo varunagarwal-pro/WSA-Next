@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // wsa-proxy: the proxy Windows uses, for Android (D#112). While Windows uses a proxy, WSA-Next.exe
 // keeps a control connection here over vsock (protocol.h). wsa-proxy listens on
 // 127.0.0.1:kLocalPort and publishes that port in sys.wsa.proxy, which WSA-Next's service in

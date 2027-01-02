@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Incremental SHA-256 (Windows CNG / bcrypt).
 #pragma once
 #include <cstddef>

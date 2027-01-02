@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android's start with a screen lock (#172). After a start Android keeps the user locked until its
 // PIN, password or pattern is entered, and starts no app that is not direct-boot aware until then:
 // Microsoft's SystemApp among them, without which WSA shows no Android window at all. Android's

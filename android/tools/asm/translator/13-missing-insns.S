@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 13: the ARMv8.0 instructions the translator does not know.
    berberis::UndefinedInsn, and UndefinedInsn of LiteTranslator and HeavyOptimizerFrontend, in
    libndk_translation.so, x86_64-36_r07.

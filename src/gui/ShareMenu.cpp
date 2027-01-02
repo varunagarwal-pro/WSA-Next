@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "gui/ShareMenu.h"
 #include "apk/Transfer.h"
 #include "gui/AppsPanel.h"

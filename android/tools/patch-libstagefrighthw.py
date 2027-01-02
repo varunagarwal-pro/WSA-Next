@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next (c) 2026 Marek Wesołowski - wesmar
+# WSA-Next (c) 2027 Marek Wesołowski - wesmar
 #
 # Microsoft's 32-bit WSA 2407 OMX decoder (#186, based on gua835's #187).
 # This patch works on a single known ELF, without growing or relocating any segment.

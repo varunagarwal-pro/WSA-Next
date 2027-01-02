@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Integrate the Google apps collected from Google Play (tools/collect-play-apps.ps1) into the
 # Google Play variant's images, so a new installation starts with this month's versions instead
 # of downloading them in its first minutes.

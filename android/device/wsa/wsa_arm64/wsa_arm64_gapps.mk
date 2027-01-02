@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Android 15 for WSA with Google Mobile Services, on Windows on ARM.
 # MindTheGapps' arm64 set in vendor/gapps (branch "vic", see wsa_x86_64_gapps.mk) and Google's
 # apps for ARM64 in vendor/google_apps_arm64 (tools/fetch_gms.sh), neither part of this repository.

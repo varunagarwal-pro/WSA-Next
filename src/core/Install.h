@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Installing and updating WSA-Next: compares the release manifest with what is installed,
 // downloads the changed components (resumable), unpacks them, prepares Windows and registers
 // the package.

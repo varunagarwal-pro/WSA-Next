@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # KernelSU-Next mode (wsa-kernelsu.sh): kernelsu.ko and ksud start where KernelSU-Next's own init
 # script starts them - before zygote. The script does nothing unless WSA-Next on Windows put the
 # KernelSU-Next manager and the flag "enabled" into /data/adb/wsa-kernelsu, and it runs in the debug

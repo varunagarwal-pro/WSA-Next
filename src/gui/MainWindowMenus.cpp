@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Main window: menu bar, context menus, accelerators and the enabled / checked state of items.
 #include "gui/MainWindow.h"
 #include "gui/MainWindowDetail.h"

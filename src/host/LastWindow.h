@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // "Stop WSA when the last Android window closes" (setting "StopWithLastWindow", off by default; #28).
 // WSA's own "As needed" mode ends Android only after a long idle time. The host follows the
 // top-level windows WsaClient shows for Android apps (their class is the app's package name, e.g.

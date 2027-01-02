@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 <#
 .SYNOPSIS
     Launch installed Android apps on WSA one by one and report how each one runs.

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Controls drawn with the Direct2D canvas: owner-drawn push buttons and the log view. All of them are real child windows, so Tab, focus and keyboard work as usual.
 #pragma once
 #include "gui/Accessibility.h"

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The SIM files Android reads through AT+CRSM. Windows does not give raw access to the card, so
 // the bridge serves a small USIM: the file layouts (FCP templates) of the Android emulator's test
 // card (Cuttlefish modem simulator, iccprofile_for_sim0.xml, Apache 2.0) with the real card's

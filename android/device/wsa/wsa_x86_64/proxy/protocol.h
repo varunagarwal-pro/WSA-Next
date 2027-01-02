@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The Windows proxy bridge between WSA-Next.exe (src/proxy) and wsa-proxy (D#112). Kept in step with
 // src/proxy/Protocol.h.
 //

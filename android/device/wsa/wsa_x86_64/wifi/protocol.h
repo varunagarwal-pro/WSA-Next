@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The Wi-Fi bridge between WSA-Next.exe (src/wifi) and wsa-wifi, over vsock port "WSWF". Frames: a
 // Header, then `length` bytes. The host sends the Wi-Fi connection Windows reports (kConnection: a
 // Connection) whenever it changes, and the access points Windows knows after each scan (kScan: Bss

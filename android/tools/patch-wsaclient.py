@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Lets WSA start on a PC where Windows refuses a setting for WSA's crash report helper, and makes a
 # touchpad scroll by as much as the fingers move, and gives Android the time zone of British Columbia.
 # Patches Microsoft's WsaClient.exe of the WSA 2407 package (x64 and ARM64) in place.

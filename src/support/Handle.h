@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // RAII owners for Win32 resources. Every handle the program opens is owned by one of these.
 #pragma once
 #include <Windows.h>

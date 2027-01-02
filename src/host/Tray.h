@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The background host's icon in the notification area: the state at a glance (Android, Bluetooth,
 // root), quick switches, and a notification whenever an Android app was granted root - so every
 // grant stays visible after the fact. A newer WSA-Next or Android release puts a small dot on the

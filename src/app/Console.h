@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Console output for the command-line mode of a GUI-subsystem executable.
 //
 //  * stdout / stderr redirected to a file or a pipe (`> log.txt`, `| findstr`, ssh without a

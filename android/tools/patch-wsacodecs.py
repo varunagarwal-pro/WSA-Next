@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Two fixes in the host side of hardware video: interlaced video does not hang Android any more, and
 # video keeps its full picture when the resolution changes in the middle of a stream.
 # Patches Microsoft's WSACodecs.dll of the WSA 2407 package (x64) in place.

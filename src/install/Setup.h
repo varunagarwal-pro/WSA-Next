@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // WSA-Next Setup (WSA-Next.msi). The same WSA-Next.exe is published in the setup package and in
 // WSA-Next.zip; it finds out by itself which way it came:
 //

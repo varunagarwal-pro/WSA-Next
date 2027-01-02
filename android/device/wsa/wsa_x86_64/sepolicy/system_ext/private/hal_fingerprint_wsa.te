@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Fingerprint HAL of WSA (device/wsa/wsa_x86_64/fingerprint): a platform process that serves
 # android.hardware.biometrics.fingerprint.IFingerprint/default with Windows Hello as the sensor,
 # reached over a Hyper-V socket (vsock).

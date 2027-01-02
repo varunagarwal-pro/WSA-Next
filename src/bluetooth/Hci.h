@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // HCI constants used by the bridge (Bluetooth Core Specification, Vol 4 Part E).
 #pragma once
 #include <cstdint>

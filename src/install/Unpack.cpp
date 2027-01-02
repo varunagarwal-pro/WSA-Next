@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "install/Unpack.h"
 #include "support/Handle.h"
 #include "support/Sha256.h"

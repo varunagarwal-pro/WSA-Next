@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 12: SWPB, SWPH, CASB and CASH give a clean 32-bit result.
    berberis::LiteTranslator::SwapImpl and CompareAndSwapImpl, and the heavy optimizer's Xchg and
    LockCmpXchg instructions, in libndk_translation.so, x86_64-36_r07.

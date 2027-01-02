@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The keymapper's touch protocol between WSA-Next.exe and wsa-touch in Android
 // (android/device/wsa/wsa_x86_64/touch/protocol.h, kept identical). Little-endian, over the
 // Hyper-V socket "WSKM"; the host connects.

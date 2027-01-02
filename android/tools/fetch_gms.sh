@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Prepare vendor/gapps for the wsa_x86_64_gapps product.
 #
 # MindTheGapps (branch "vic", Android 15) provides the makefiles and the common GMS

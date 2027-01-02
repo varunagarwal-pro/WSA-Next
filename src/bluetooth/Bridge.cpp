@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Bluetooth bridge: Android's HCI HAL in WSA <-> Hyper-V socket <-> emulated controller <-> WinRT.
 #include <winsock2.h>
 #include <Windows.h>

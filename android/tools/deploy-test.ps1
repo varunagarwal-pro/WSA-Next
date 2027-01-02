@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 <#
 .SYNOPSIS
     Deploy freshly built system images into an installed (registered) WSA 2407 package

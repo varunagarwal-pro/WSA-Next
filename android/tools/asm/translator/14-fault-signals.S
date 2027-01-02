@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 14: the signal an app gets after a fault says what an ARM64 kernel would say.
    berberis in libndk_translation.so, x86_64-36_r07.
 

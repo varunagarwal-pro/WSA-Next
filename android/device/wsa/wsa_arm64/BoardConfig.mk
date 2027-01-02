@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Board configuration for Android 15 on the WSA 2407 host, Windows on ARM.
 # Generic ARMv8-A like AOSP's generic_arm64. The vendor sets the processor variant ART and bionic tune
 # for at run time (dalvik.vm.isa.arm64.variant, ro.bionic.cpu_variant).

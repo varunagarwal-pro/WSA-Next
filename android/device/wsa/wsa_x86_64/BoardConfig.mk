@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Board configuration for Android 15 on the WSA 2407 host.
 
 TARGET_ARCH := x86_64

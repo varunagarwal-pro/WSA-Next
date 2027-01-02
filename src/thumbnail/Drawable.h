@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android drawables drawn with Direct2D, as WSA shows an app's icon: an adaptive icon's layers
 // (108 dp, the middle 72 dp seen) under AOSP's default config_icon_mask - the square with corners
 // of 8/100 that WsaClient's Start menu icons have - and any other drawable over the whole square.

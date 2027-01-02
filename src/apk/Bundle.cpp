@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "apk/Bundle.h"
 #include "apk/AppManifest.h"
 #include "host/Arm32.h"

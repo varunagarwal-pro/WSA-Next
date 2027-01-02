@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "gui/Dialogs.h"
 #include "gui/Accessibility.h"
 #include "gui/Theme.h"

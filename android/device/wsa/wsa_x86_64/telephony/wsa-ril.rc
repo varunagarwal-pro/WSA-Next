@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # The RIL daemon with Cuttlefish's AT-command RIL, listening on vsock port 0x5753524C ("WSRL")
 # for WSA-Next's modem bridge on Windows. Without a modem on the PC nothing connects, and Android
 # shows no SIM, as a phone without one.

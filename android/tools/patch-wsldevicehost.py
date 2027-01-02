@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Fixes four faults of Microsoft's wsldevicehost.dll (WSA 2407, x64 and ARM64) that stop Android's
 # picture and network or damage files. Patches the file in place.
 #

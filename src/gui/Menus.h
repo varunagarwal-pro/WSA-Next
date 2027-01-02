@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Menus in the dark palette: a menu bar drawn in the client area (it sits on the Mica backdrop,
 // where a native menu bar cannot draw correctly) and owner-drawn popup menus.
 //

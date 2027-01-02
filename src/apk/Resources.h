@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // An APK's resource table (resources.arsc): the values one resource (0xPPTTEEEE) has in each
 // configuration it is defined for, and the configurations' qualifiers that matter here.
 #pragma once

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Windows drives and folders in Android (the other direction of github.com/wesmar/wsa-next/discussions/90):
 // settings "WindowsDrives" (every local drive, off by default) and "WindowsFolders" (the folders the
 // user added), applied to the running host like Bluetooth.

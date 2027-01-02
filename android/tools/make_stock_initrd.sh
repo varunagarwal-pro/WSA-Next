@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Rebuild Microsoft's original WSA initrd (a single /init) from a WSABuilds/MagiskOnWSA
 # initrd, where the original init is kept as /wsainit next to Magisk's loaders.
 # Usage: make_stock_initrd.sh <initrd.img in> <initrd.img out>

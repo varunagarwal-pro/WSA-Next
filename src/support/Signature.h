@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // WSA-Next's publisher signature. An official WSA-Next.exe carries a valid Authenticode signature
 // by the publisher; the binary's bytes change when it is signed, so a build from the sources is
 // recognizable as such - it works, but without the features that only official builds offer

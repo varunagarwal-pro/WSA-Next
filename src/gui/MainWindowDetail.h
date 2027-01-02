@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Internal to the MainWindow*.cpp files: command identifiers, worker messages, layout constants.
 #pragma once
 #include "core/DataSize.h"

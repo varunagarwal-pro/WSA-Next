@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 1: translated code that opens the host linker gets the ARM64 one (#67).
    berberis::OpenatForGuest in libndk_translation.so, x86_64-36_r07.
 

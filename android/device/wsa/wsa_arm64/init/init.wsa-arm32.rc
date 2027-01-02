@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 #
 # 32-bit ARM apps, when the user turned them on (system/core, patch 0008). init counts the starts with them
 # before it lets one go on, and after two that did not get here it starts Android 64-bit only.

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The keymapper's window over the game (on the session's watch thread, keymap/Session.cpp).
 //
 // In play it draws the key map's controls over the game, click-through; while the mouse looks

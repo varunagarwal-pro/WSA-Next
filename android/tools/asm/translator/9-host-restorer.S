@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 9: a previous host sigaction converts to the ARM64 one without a look at its restorer
    (#188). berberis::GuestSignalAction::Change in libndk_translation.so, x86_64-36_r07. */
     .include "patch.inc"

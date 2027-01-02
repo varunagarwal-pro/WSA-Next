@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Timestamped log lines to the console and to %LOCALAPPDATA%\WSA-Next\bluetooth.log; past 2 MB it
 // becomes bluetooth.old.log and a new one starts. Thread-safe; the bridge logs from the socket
 // thread and from WinRT callbacks.

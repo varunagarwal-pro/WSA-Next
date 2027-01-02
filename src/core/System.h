@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // What this Windows offers WSA: version, the Virtual Machine Platform feature, developer mode
 // (needed to register an unpacked package) and the WSA package already registered, if any.
 #pragma once

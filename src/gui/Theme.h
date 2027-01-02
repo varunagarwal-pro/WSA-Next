@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Rendering foundation: palette, DPI-scaled DirectWrite fonts and a Direct2D canvas.
 //
 // Mica needs per-pixel alpha in the window's redirection surface, which GDI cannot produce

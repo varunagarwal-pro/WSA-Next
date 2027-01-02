@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Google Play variant: Google knows a new installation as a new, uncertified device. Instead of
 // adb and command lines, this small system app shows the device's Google Services Framework ID
 // in a notification (a Windows notification on WSA) as soon as Play services have it, with

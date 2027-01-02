@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 #
 # Builds WSA-Next's kernel and the modules it ships, including USB/IP and optional KernelSU-Next.
 # All are linked against this very build (modversions).

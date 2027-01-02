@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Updates that install themselves (Help > Install updates automatically, off by default; D#299).
 //
 // The background host's look for updates (host/Updates.h) starts this as a process of its own,

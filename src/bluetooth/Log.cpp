@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "bluetooth/Log.h"
 #include "bluetooth/Bridge.h"
 #include <Windows.h>

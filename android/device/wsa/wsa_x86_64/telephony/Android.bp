@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // SIM, network and SMS for Android from the PC's modem. Android runs Cuttlefish's AT-command RIL
 // as a platform HAL that listens on a Hyper-V socket (android/patches/device/google/cuttlefish);
 // on Windows, WSA-Next's modem bridge (src/telephony) connects to it and answers the AT commands

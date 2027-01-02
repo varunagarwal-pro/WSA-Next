@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Bluetooth security functions on Windows CNG (Core Vol 3 Part H 2.2): values are 128-bit and,
 // as on the wire, least significant octet first.
 #pragma once

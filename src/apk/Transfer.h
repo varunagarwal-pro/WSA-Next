@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Installing an Android app from Windows, without developer mode or adb:
 //
 //   WSA-Next.exe (the user's, not elevated) --named pipe--> background host (elevated)

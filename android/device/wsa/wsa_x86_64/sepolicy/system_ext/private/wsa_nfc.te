@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 type hal_nfc_wsa, domain, coredomain;
 type hal_nfc_wsa_exec, system_file_type, exec_type, file_type;
 init_daemon_domain(hal_nfc_wsa)

@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 4: the ARM64 signal ucontext carries a full fpsimd_context record (#88).
    berberis::ProcessGuestSignal in libndk_translation.so, x86_64-36_r07.
 

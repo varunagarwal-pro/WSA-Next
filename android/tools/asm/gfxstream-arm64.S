@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Code patches for Microsoft's ARM64 gfxstream_backend.dll (WSA 2407). ../patch-gfxstream.py says
    what they fix, under the same numbers. */
     .include "patch.inc"

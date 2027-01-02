@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 10: the guest's files are the same ones through their folder and in stat() (#288).
    berberis::OpenatForGuest, ReadLinkAtForGuest and the guest's newfstatat in
    libndk_translation.so, x86_64-36_r07.

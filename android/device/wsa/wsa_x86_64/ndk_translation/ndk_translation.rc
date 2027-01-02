@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # ARM64 programs run through Google's ndk_translation; 32-bit ARM programs keep WSA's Houdini.
 # The vendor init script registers Houdini for both from a property trigger; replace its
 # ARM64 entries at boot, after all property triggers have run.

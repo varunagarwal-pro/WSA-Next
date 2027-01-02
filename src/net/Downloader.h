@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // HTTP downloads (WinHTTP). HTTPS everywhere; plain HTTP only to this computer (a test server on
 // localhost). https -> http redirects are refused.
 #pragma once

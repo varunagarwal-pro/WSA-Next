@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The PC's Wi-Fi for Android. WSA's VM has no Wi-Fi adapter (its network is eth0), so Android's
 // WifiManager said Wi-Fi was off, and apps that check it before they go online, or read the SSID
 // to set up a device, stopped there. This bridge sends wsa-wifi in Android the connection Windows

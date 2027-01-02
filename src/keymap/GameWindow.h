@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The keymapper's game window: the Android app's window in the foreground and the part of it that
 // is Android's.
 //

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The background host's look for updates (core/Update.h): no timer, no polling. It waits for
 // Windows to report the network (once at the start, then on every change of connectivity) and
 // reads the release manifest only when the last check is old enough and the PC has Internet access

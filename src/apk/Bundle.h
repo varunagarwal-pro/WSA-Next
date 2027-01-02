@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // An Android app as a file on Windows: an APK, an .apks or .apkm (split APKs: bundletool, SAI, APKMirror) or an .xapk
 // (APKPure: split APKs and expansion files with a manifest.json). Recognized by its content.
 #pragma once

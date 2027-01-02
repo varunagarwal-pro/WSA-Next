@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 #
 # The proxy Windows uses, for Android (device/wsa/wsa_x86_64/proxy, D#112): wsa-proxy listens on
 # 127.0.0.1 for the connections apps make to Android's global proxy and hands each one to WSA-Next.exe

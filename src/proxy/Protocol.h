@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The Windows proxy bridge between WSA-Next.exe and wsa-proxy in Android (D#112). Kept in step with
 // android/device/wsa/wsa_x86_64/proxy/protocol.h, which describes the exchange.
 #pragma once

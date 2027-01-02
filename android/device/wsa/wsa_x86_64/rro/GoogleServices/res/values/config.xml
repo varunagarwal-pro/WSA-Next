@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- WSA-Next © 2026 Marek Wesołowski - wesmar -->
+<!-- WSA-Next © 2027 Marek Wesołowski - wesmar -->
 <resources>
     <!-- Google Play services is the system activity recognizer, as on phones with Google's
          apps: the role grants it ACTIVITY_RECOGNITION. Without it Play services refuses every

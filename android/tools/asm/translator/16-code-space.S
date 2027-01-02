@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 16: translated code gets the free address space below 3 GB (#323).
    berberis in libndk_translation.so, x86_64-36_r07.
 

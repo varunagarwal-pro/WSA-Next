@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Android's binary formats (frameworks/base/libs/androidfw/include/androidfw/ResourceTypes.h):
 // every chunk starts with a type (uint16), its header size (uint16) and its size (uint32).
 // The shared readers: bounds-checked bytes, string pools, typed values (Res_value) and compiled XML

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The proxy Windows uses, for Android (D#112; setting "AndroidProxy", off by default). Android's own
 // connections went around a proxy set in Windows, so apps could not reach what only the proxy reaches
 // (behind a firewall that blocks Google, or a company's proxy). While the setting is on and WSA runs,

@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # The proxy Windows uses, for Android (device/wsa/wsa_x86_64/proxy). It waits on vsock; Android has
 # no global proxy until WSA-Next.exe connects and Windows uses one. inet: sockets of its own on
 # 127.0.0.1.

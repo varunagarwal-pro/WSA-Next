@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Project-wide constants.
 #pragma once
 #include <array>
@@ -13,7 +13,7 @@ inline constexpr wchar_t kAppTitle[] = L"WSA-Next";
 // ProductVersion has the first three (Windows Installer compares no more, the third at most 65535), and
 // Setup also replaces an installed version with the same three.
 inline constexpr wchar_t kAppVersion[] = L"0.6.7.1";
-inline constexpr wchar_t kCopyright[] = L"© 2026 Marek Wesołowski - wesmar";
+inline constexpr wchar_t kCopyright[] = L"© 2027 Marek Wesołowski - wesmar";
 inline constexpr wchar_t kExeName[] = L"WSA-Next.exe";
 inline constexpr wchar_t kRegKey[] = L"Software\\KVC\\WSA-Next";
 inline constexpr wchar_t kRegParent[] = L"Software\\KVC";  // shared with other KVC tools

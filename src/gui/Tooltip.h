@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Text a window draws cut short ("…") shows whole in a quiet tooltip: when the pointer rests on it
 // for Windows' hover time, the full text appears just under it - small, in the colours of the
 // menus, never taking the keyboard or a click. Canvas::Text reports what it shortens while the

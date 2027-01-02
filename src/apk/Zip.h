@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // Reading ZIP archives (an APK is one; .apks and .xapk files hold APKs): the central directory,
 // ZIP64 included, and entries stored or deflated (Mark Adler's puff, third_party/puff).
 #pragma once

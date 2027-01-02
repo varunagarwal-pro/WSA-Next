@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The keymapper at work. It follows the foreground window (keymap/GameWindow.h); while an Android
 // game with a key map (keymap/Profile.h) is in front, keyboard and mouse go through low-level hooks
 // into the game's Mapper, and its frames go to Android's touchscreen (keymap/TouchLink.h), at most

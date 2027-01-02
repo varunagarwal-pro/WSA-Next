@@ -1,4 +1,4 @@
-﻿// WSA-Next © 2026 Marek Wesołowski - wesmar
+﻿// WSA-Next © 2027 Marek Wesołowski - wesmar
 #include "app/Cli.h"
 #include "app/Console.h"
 #include "apk/Bundle.h"

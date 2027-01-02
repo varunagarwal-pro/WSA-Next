@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 """Minimal DEX reader: class model + per-method code references.
 
 No third-party dependencies. Parses just enough of the DEX format to:

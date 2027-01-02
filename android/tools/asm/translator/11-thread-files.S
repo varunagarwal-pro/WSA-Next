@@ -1,4 +1,4 @@
-/* WSA-Next © 2026 Marek Wesołowski - wesmar
+/* WSA-Next © 2027 Marek Wesołowski - wesmar
    Patch 11: the CPU's features and the memory map are ARM64's by every name (#288).
    berberis::PrctlForGuest and OpenatForGuest in libndk_translation.so, x86_64-36_r07.
 

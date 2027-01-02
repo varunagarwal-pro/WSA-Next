@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Package a WSA-Next release: every component as one zstd stream plus manifest.json, the file the
 # installer (WSA-Next.exe) reads. See src/core/Manifest.h for the format.
 #

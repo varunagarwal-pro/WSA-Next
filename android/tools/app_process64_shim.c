@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The translator's guest /system/bin/arm64/app_process64 (pull requests #61 and #62 by zoutao212).
 //
 // Google's binary does nothing but native_bridge_post_init() from the translator's guest vdso. This

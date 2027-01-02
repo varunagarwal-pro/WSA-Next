@@ -1,4 +1,4 @@
-# WSA-Next © 2026 Marek Wesołowski - wesmar
+# WSA-Next © 2027 Marek Wesołowski - wesmar
 # Android 15 system images for the Windows Subsystem for Android 2407 host on Windows on ARM.
 # Everything but the processor is shared with the x86_64 product (wsa_common.mk). ARM apps run
 # natively here, so there is no Houdini and no ndk_translation; the HALs, services and init

@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // adb for WSA's developer mode, switched on and off while Android runs (#7): the background host
 // listens on 127.0.0.1:58526 - this PC only - and relays each connection to adbd in Android,
 // which WSA's vendor init makes listen on vsock port 5555.

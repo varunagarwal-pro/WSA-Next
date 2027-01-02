@@ -1,4 +1,4 @@
-// WSA-Next © 2026 Marek Wesołowski - wesmar
+// WSA-Next © 2027 Marek Wesołowski - wesmar
 // The picture Explorer shows for an Android app file (.apk, .apks, .apkm, .xapk): the app's icon as
 // WSA shows it once installed (thumbnail/Drawable.h), from the base APK's resources; a container's
 // own icon.png when the base APK has none that can be drawn.
