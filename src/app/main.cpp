@@ -96,7 +96,7 @@ int WINAPI wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE, _In_ LPWSTR, _I
     if (argv && argc == 3 && _wcsicmp(argv.get()[1], L"open-apk") == 0) {
         WN::Text::UseSaved();
         const ComApartment com;
-        const INITCOMMONCONTROLSEX controls{sizeof controls, ICC_STANDARD_CLASSES | ICC_PROGRESS_CLASS};
+        const INITCOMMONCONTROLSEX controls{sizeof controls, ICC_STANDARD_CLASSES};
         InitCommonControlsEx(&controls);
         return WN::Ui::InstallApkDialog(argv.get()[2]);
     }

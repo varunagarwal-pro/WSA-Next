@@ -144,7 +144,7 @@ void DrawButton(const DRAWITEMSTRUCT& dis, const Fonts& f, const ButtonLook& loo
     const bool hot = g_hotButton == dis.hwndItem && !disabled;
     wchar_t label[160]{};
     GetWindowTextW(dis.hwndItem, label, static_cast<int>(std::size(label)));
-    const std::wstring_view text(label);
+    const std::wstring text = Access::Plain(label);  // "&Install": the mark is for Alt+I
     auto& g = Graphics::Get();
 
     Paint(dis.hDC, dis.rcItem, f, [&](Canvas& c) {
