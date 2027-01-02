@@ -238,9 +238,18 @@ case $ARCH in
     x64) attest_known=c58e24bc67dd52550e43bacb0bd0944f42cda85a2edfd46030056f0bd0cdf116 ;;
     arm64) attest_known=247ef7e6e2211f5d14c5220bff3dc9a4a26e941cb6c4130f7d8cf7bb9bd25a26 ;;
 esac
+# Microsoft's EGL driver keeps its syncs in a map without a lock (see patch-libegl.py). On ARM64 the
+# 64-bit one: the 32-bit one only serves the optional 32-bit ARM apps.
+EGL_PATCH=$(dirname "${BASH_SOURCE[0]}")/patch-libegl.py
+case $ARCH in
+    x64) egl_paths=(/lib64/egl/libEGL_emulation.so /lib/egl/libEGL_emulation.so) egl_targets='x86_64 i686' ;;
+    arm64) egl_paths=(/lib64/egl/libEGL_emulation.so) egl_targets=aarch64 ;;
+esac
+egl_result=$(python3 -I "$EGL_PATCH" --patched | awk -v want=" $egl_targets " 'index(want, " " $1 " ") { printf "%s%s", sep, substr($2, 1, 16); sep = "-" }')
+[[ $egl_result =~ ^[0-9a-f]{16}(-[0-9a-f]{16})?$ ]] || { echo "vendor: no digests from $EGL_PATCH" >&2; exit 1; }
 if [[ $ARCH == arm64 ]]; then
     [[ -f $VENDOR_AUDIO ]] || { echo "--vendor-audio (64-bit android.hardware.audio.service) is required for arm64" >&2; exit 2; }
-    vendor_key="$vendor_in $(sha256sum "$VENDOR_AUDIO" | cut -d' ' -f1) $attest_result arm64-vendor-2"
+    vendor_key="$vendor_in $(sha256sum "$VENDOR_AUDIO" | cut -d' ' -f1) $attest_result arm64-vendor-2 egl-$egl_result"
 else
     for tool in qemu-img debugfs; do
         command -v "$tool" >/dev/null || { echo "vendor: $tool is required for the x64 OMX patch" >&2; exit 1; }
@@ -252,7 +261,7 @@ else
     # The key names the patched decoder, not the script: a change that gives the same decoder must
     # not give every user another vendor disk to download.
     omx_result=$(sed -n 's/^PATCHED = "\([0-9a-f]\{64\}\)"$/\1/p' "$OMX_PATCH")
-    vendor_key="$vendor_in ${omx_result:?no PATCHED digest in $OMX_PATCH} $attest_result x64-omx-2"
+    vendor_key="$vendor_in ${omx_result:?no PATCHED digest in $OMX_PATCH} $attest_result x64-omx-2 egl-$egl_result"
 fi
 # Replaces a file and keeps the original's mode, owner and SELinux label.
 vendor_replace() {
@@ -293,6 +302,24 @@ vendor_refresh_attestation() {
         cmp -s "$WORK/attest-label" "$WORK/attest-label-after" ||
         { echo "vendor: verification failed for $attest_path" >&2; exit 1; }
     log "vendor: refreshed $ARCH EC software attestation chain"
+}
+# The image must be writable already.
+vendor_patch_egl() {
+    local img=$1 path file
+    for path in "${egl_paths[@]}"; do
+        file=$WORK/egl$(tr / - <<< "${path%/*}")
+        debugfs -R "dump $path $file.so" "$img" >/dev/null 2>&1
+        debugfs -R "ea_get -f $file.label $path security.selinux" "$img" >/dev/null 2>&1
+        [[ -s $file.so && $(tr -d '\000' < "$file.label") == u:object_r:same_process_hal_file:s0 ]] ||
+            { echo "vendor: cannot extract $path, or unexpected label" >&2; exit 1; }
+        python3 -I "$EGL_PATCH" "$file.so"
+        vendor_replace "$img" "$path" "$file.so"
+        debugfs -R "dump $path $file-verify.so" "$img" >/dev/null 2>&1
+        debugfs -R "ea_get -f $file.label-after $path security.selinux" "$img" >/dev/null 2>&1
+        cmp -s "$file.so" "$file-verify.so" && cmp -s "$file.label" "$file.label-after" ||
+            { echo "vendor: verification failed for $path" >&2; exit 1; }
+    done
+    log "vendor: EGL driver with a lock for its syncs (${egl_targets// /, })"
 }
 vendor_enable_arm64_codec2() {
     local img=$1 written
@@ -349,6 +376,7 @@ EOF
             if [[ $sha_before != "$sha_after" ]]; then
                 vendor_replace "$WORK/vendor.img" "$omx_path" "$WORK/omx.so"
             fi
+            vendor_patch_egl "$WORK/vendor.img"
             debugfs -R "dump $omx_path $WORK/omx-verify.so" "$WORK/vendor.img" >/dev/null 2>&1
             debugfs -R "ea_get -f $WORK/omx-label-after $omx_path security.selinux" "$WORK/vendor.img" >/dev/null 2>&1
             cmp -s "$WORK/omx.so" "$WORK/omx-verify.so" &&
@@ -376,6 +404,7 @@ EOF
             debugfs -w -R "rm $f" "$WORK/vendor.img" >/dev/null 2>&1
         done
         vendor_enable_arm64_codec2 "$WORK/vendor.img"
+        vendor_patch_egl "$WORK/vendor.img"
         attest_before=$(vendor_attestation_digest "$WORK/vendor.img")
         [[ $attest_before == "$attest_result" ]] || vendor_refresh_attestation "$WORK/vendor.img"
         # Back to the original size plus 2 MB, so that the disk stays as small as Microsoft's.

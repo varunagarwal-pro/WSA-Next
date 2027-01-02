@@ -1836,6 +1836,8 @@ android/                      everything that builds the Android images
                               itself on a virtiofs request it cannot read or serve, and gives
                               Android a network behind a TUN proxy or VPN (#330)
     patch-libstagefrighthw.py  x64 OMX HEVC: native chroma layout and coded size (#186, #187)
+    patch-libegl.py           Microsoft's EGL driver in Android: one lock for its list of syncs,
+                              which Firefox uses from two threads on pages with WebGL
     patch-wsacodecs.py        hardware video keeps its full picture when its size changes (#189),
                               interlaced TV no longer stops Android (#287)
     patch-gfxstream.py        closed video decoders freed, whole ETC2 textures, no old frames and
@@ -1856,7 +1858,7 @@ android/                      everything that builds the Android images
     asm/                      the machine code these scripts put into the files, as assembly
                               sources: x86_64 and ARM64 for gfxstream, wsldevicehost and
                               WsaClient, x86_64 for the translator and WSACodecs.dll, i386 for
-                              the OMX decoder
+                              the OMX decoder, all three for the EGL driver
     asmpatch.py               assembles them with clang; each script then checks the SHA-256 of the
                               file it wrote
     app_process64_shim.c      the translator's guest app_process64 with FindNamespaceByClassLoader
@@ -2053,12 +2055,13 @@ in [android/tools/asm](android/tools/asm), with comments, so you can read what g
 | ANGLE and Mesa's Dozen | [8](graphics/patches) | 5,103 changed lines |
 | Google's ARM64 translator | `libndk_translation.so`: 17 patches in x86_64 assembly | 1251 instructions in 66 places |
 | WSA's 32-bit video decoder | `libstagefrighthw.so`: i386 assembly | 218 instructions in 13 places |
+| WSA's EGL driver in Android | `libEGL_emulation.so`: x86_64, i386 and ARM64 assembly | 113 instructions in 8 places, 132 in 8 in the 32-bit one, 103 in 8 on ARM64 |
 | WSA's codecs on Windows | `WSACodecs.dll`: x86_64 assembly | 52 instructions in 2 places |
 | WSA's graphics host | `gfxstream_backend.dll`: x86_64 and ARM64 assembly, a few shader words, one feature name | 144 instructions in 14 places on x64, 106 in 10 on ARM64 |
 | WSA's device host | `wsldevicehost.dll`: x86_64 and ARM64 assembly | 21 instructions in 8 places on x64, 21 in 9 on ARM64 |
 | WSA's own program | `WsaClient.exe`: x86_64 and ARM64 assembly | 212 instructions in 14 places on x64, 201 in 21 on ARM64 |
 
-The assembly sources come to 2226 instructions in 157 places (counted on 2027-01-02). This is how
+The assembly sources come to 2574 instructions in 181 places (counted on 2027-01-02). This is how
 they get into a release:
 
 ```mermaid
